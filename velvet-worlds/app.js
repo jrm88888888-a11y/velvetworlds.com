@@ -36,8 +36,8 @@
   var VW_ENGINE_SITE = BASE + "game/index";                                                          // the same files on this site, used if Bunny cannot be reached
   var VW_ENGINE = VW_ENGINE_CDN;
   var VW_PACK = BASE + "game/index.pck";
-  var VW_BUILD = "20261204d";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
-  var VW_SIZES = { wasm: 39514754, pck: 12876164, worlds: { "2": 1079608, "3": 781816, "4": 4287288, "5": 1844068, "6": 929804, "7": 2242496, "8": 1992072, "9": 2835576, "10": 1915700, "11": 525396, "12": 2181076, "13": 1954832, "14": 782596, "15": 673424, "16": 1804584, "17": 893076, "18": 648928, "19": 826872, "20": 833736, "21": 892628, "22": 2223100, "23": 884956, "24": 766012 },   // each world after the first has its own pack, fetched when it is opened
+  var VW_BUILD = "20261204e";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
+  var VW_SIZES = { wasm: 39514754, pck: 12907460, worlds: { "2": 1079608, "3": 781816, "4": 4287288, "5": 1844068, "6": 929804, "7": 2242496, "8": 1992072, "9": 2835576, "10": 1915700, "11": 525396, "12": 2181076, "13": 1954832, "14": 782596, "15": 673424, "16": 1804584, "17": 893076, "18": 648928, "19": 826872, "20": 833736, "21": 892628, "22": 2223100, "23": 884956, "24": 766012 }, guns: { "foamer": 729128, "quartz": 789924, "catnip": 1078236, "caffeine": 874708, "melatonin": 870120, "chlorophyll": 884704 },   // each world after the first has its own pack, fetched when it is opened
     voice: {"common": 892719, "subject-biology": 588834, "subject-chemistry": 546722, "subject-physics": 704295, "world-01": 351811, "world-02": 358427, "world-03": 401542, "world-04": 463966, "world-05": 494303, "world-06": 345887, "world-07": 370316, "world-08": 447381, "world-09": 378403, "world-10": 313617, "world-11": 338998, "world-12": 463656, "world-13": 478437, "world-14": 335934, "world-15": 338837, "world-16": 479738, "world-17": 314797, "world-18": 316774, "world-19": 324960, "world-20": 481034, "world-21": 331513, "world-22": 426335, "world-23": 327041, "world-24": 337347},   // bytes of each voice bundle (game/voice/<name>.zip)
     ambience: {"airfield": 291505, "bones": 399308, "castle": 358983, "cave": 252803, "chip": 295328, "desert": 338798, "fair": 330231, "farm": 351373, "garage": 366957, "harbour": 366054, "island": 349150, "jungle": 379059, "match": 363359, "moon": 298011, "neon": 350261, "reef": 217051, "scrap": 346810, "spring": 391524, "stadium": 350076, "swamp": 350777, "tundra": 353828, "volcano": 269993, "water": 351656, "weld": 396631},   // bytes of each world ambience loop (game/ambience/<theme>.ogg)
     music: { "sailors-chant": 822794, "spacelife-14": 781949, "town-theme": 898921, "lasso-lady": 736725, "snowfall": 490840, "underwater-theme": 1079810, "creepy": 946048, "midnight-drive": 947137, "carnival-rides": 271701, "rhythm-factory": 1174949, "chiptune-level-1": 870810, "factory-ambiance": 952644, "fire-level": 966584, "funky-house": 786640, "joyful-jungle": 1074353, "mysterious": 965289, "beach-sports-theme": 375654, "hyperflight-racing": 665883, "fridge-is-hungry": 915000, "winning-the-race": 1107855 } };   // bytes of each world music track (game/music/<name>.ogg)
@@ -92,8 +92,9 @@
     Na: { z: 11, n: 12 },
     S: { z: 16, n: 16 },
     Cl: { z: 17, n: 18 },
+    Si: { z: 14, n: 14 },
   };
-  var GAME_ATOM_NEEDS = { Mg: "12", N: "7", Na: "11", S: "16", Cl: "17" };   // an atom only an account owning its element can build
+  var GAME_ATOM_NEEDS = { Mg: "12", N: "7", Na: "11", S: "16", Cl: "17", Si: "14" };   // an atom only an account owning its element can build
   var GAME_WEAPONS = {
     "weapon-methane": { C: 1, H: 4 },
     "weapon-water": { H: 2, O: 1 },
@@ -104,7 +105,16 @@
     "weapon-h2so4": { H: 2, S: 1, O: 4 },
     "weapon-epibatidine": { C: 11, H: 13, Cl: 1, N: 2 },
     "weapon-capsaicin": { C: 18, H: 27, N: 1, O: 3 },
+    // Six more (4 Dec 2026); formulas checked against PubChem (CIDs 784, 24261, 92770, 2519, 896, 12085802).
+    "weapon-h2o2": { H: 2, O: 2 },
+    "weapon-sio2": { Si: 1, O: 2 },
+    "weapon-nepetalactone": { C: 10, H: 14, O: 2 },
+    "weapon-caffeine": { C: 8, H: 10, N: 4, O: 2 },
+    "weapon-melatonin": { C: 13, H: 16, N: 2, O: 2 },
+    "weapon-chlorophyll": { C: 55, H: 72, Mg: 1, N: 4, O: 5 },
   };
+  /* The guns kept in their own small packs (game/guns/gun-<pack>.pck): fetched only for an account that owns them. */
+  var GUN_PACKS = { "weapon-h2o2": "foamer", "weapon-sio2": "quartz", "weapon-nepetalactone": "catnip", "weapon-caffeine": "caffeine", "weapon-melatonin": "melatonin", "weapon-chlorophyll": "chlorophyll" };
   var PARTICLE_PRICE = 2;
   // The Shop (Nov 2026): the same table as GAME_ITEMS on the accounts server. Never rename an id.
   var GAME_ITEMS = {
@@ -235,8 +245,8 @@
     "24": { name: "The Chrome Garage", enemies: "shell robots", tip: "Cars cross the two lanes: look before you step out." }
   };
   var WORLD = "1";                               // the world being played (chosen in an element's panel, or by the top bar's Play / Continue)
-  var ATOM_OF = { 1: "H", 6: "C", 7: "N", 8: "O", 11: "Na", 16: "S", 17: "Cl" };      // atomic number -> key in GAME_ATOMS (thrown items are bought with coins since 23 Nov 2026, so magnesium atoms are no longer built)
-  var ATOM_ISO = { H: "hydrogen-1", C: "carbon-12", O: "oxygen-16", Mg: "magnesium-24", N: "nitrogen-14", Na: "sodium-23", S: "sulfur-32", Cl: "chlorine-35" };
+  var ATOM_OF = { 1: "H", 6: "C", 7: "N", 8: "O", 11: "Na", 12: "Mg", 14: "Si", 16: "S", 17: "Cl" };   // Mg again from 4 Dec 2026: the Chlorophyll Beam needs one      // atomic number -> key in GAME_ATOMS (thrown items are bought with coins since 23 Nov 2026, so magnesium atoms are no longer built)
+  var ATOM_ISO = { H: "hydrogen-1", C: "carbon-12", O: "oxygen-16", Mg: "magnesium-24", N: "nitrogen-14", Na: "sodium-23", S: "sulfur-32", Cl: "chlorine-35", Si: "silicon-28" };
   // The Shop's words. `swatch` is the colour shown beside a look (the game holds the same colours: game.gd).
   var SHOP_INFO = {
     "item-pop": { name: "Hydrogen Pop", formula: "H<sub>2</sub>", what: "hydrogen gas", blurb: "Throw it. Everything close to where it goes off takes 3 hits, and crates break. Hydrogen gas burns with a squeaky pop: that is the test for it." },
@@ -263,6 +273,12 @@
     "weapon-nacl": { name: "Salt Scatter", formula: "NaCl", blurb: "Fires six salt crystals at once in a spread. Strong up close, and each hit throws the enemy back. Each shot uses 2 ammo." },
     "weapon-co2": { name: "Dry Ice Blaster", formula: "CO<sub>2</sub>", blurb: "Breathes out freezing fog. Every enemy within 9 metres in front of you takes a hit and moves at half speed for 4 seconds. The fog sinks and lies on the floor for 8 seconds, slowing anything that walks into it. Each breath uses 2 ammo." },
     "weapon-h2s": { name: "Rotten Egg Blaster", formula: "H<sub>2</sub>S", blurb: "Lobs an egg that bursts into a huge stinking cloud for 18 seconds. Enemies will not go into it, and any inside run out. Light it with the Methane Flare. Each shot uses 2 ammo." },
+    "weapon-h2o2": { name: "Peroxide Foamer", formula: "H<sub>2</sub>O<sub>2</sub>", blurb: "Fires a blob of foam. Where it lands, a wall of foam rises for 10 seconds: monsters cannot walk through it and must go round. A direct hit also slows the enemy. Hydrogen peroxide breaks down into water and oxygen gas, and the gas makes the bubbles. Each shot uses 2 ammo." },
+    "weapon-sio2": { name: "Quartz Lance", formula: "SiO<sub>2</sub>", blurb: "A long-range lance: hold the right mouse button to look through its scope (F still throws). Each shot does 2 and goes on through every monster in a line. Quartz is silicon dioxide, a giant covalent structure. Each shot uses 2 ammo." },
+    "weapon-nepetalactone": { name: "Catnip Lure", formula: "C<sub>10</sub>H<sub>14</sub>O<sub>2</sub>", blurb: "Throws a toy mouse scented with catnip. For 6 seconds, monsters within 14 metres go to it and wait there, harmless. Bosses take no notice. Nepetalactone is the chemical in catnip that attracts cats. Each shot uses 3 ammo." },
+    "weapon-caffeine": { name: "Caffeine Repeater", formula: "C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>", blurb: "Fires coffee beans, faster the longer you hold the trigger, and you run faster while firing. Caffeine keeps you alert by blocking the receptors for adenosine, a molecule that makes you feel sleepy. Starts with 40 ammo and carries 120." },
+    "weapon-melatonin": { name: "Melatonin Snoozer", formula: "C<sub>13</sub>H<sub>16</sub>N<sub>2</sub>O<sub>2</sub>", blurb: "Fires sleep darts. A hit puts the enemy to sleep for 8 seconds: it stays still and cannot hurt you, and the next hit wakes it and does double damage. Bosses only nap. Your body makes melatonin in the dark to bring on sleep. Each shot uses 2 ammo." },
+    "weapon-chlorophyll": { name: "Chlorophyll Beam", formula: "C<sub>55</sub>H<sub>72</sub>MgN<sub>4</sub>O<sub>5</sub>", blurb: "A green beam that hurts for as long as you hold the trigger. Rest a moment and its ammo slowly comes back, like a leaf making food from light. Chlorophyll absorbs red and blue light and reflects green; a magnesium atom sits at its centre." },
     "blaster-supporter": { name: "Supporter Blaster", blurb: "A thank-you for supporting the site. Same power as the Starter." }
   };
   var PNAME = { p: "Protons", n: "Neutrons", e: "Electrons" };
@@ -991,13 +1007,17 @@
       Object.keys(voiceParts).forEach(function (part) { if (VW_SIZES.voice[voiceParts[part]]) sizes[voiceUrl(part)] = VW_SIZES.voice[voiceParts[part]]; });
       var friendUrl = function (k) { return BASE + "game/friends/friend-" + k + ".pck?v=" + VW_BUILD; };
       curFriends.forEach(function (k) { sizes[friendUrl(k)] = FRIEND_SIZES[k] || 0; });
+      var gunPacks = ownedWeapons().filter(function (id) { return GUN_PACKS[id] && VW_SIZES.guns && VW_SIZES.guns[GUN_PACKS[id]]; }).map(function (id) { return GUN_PACKS[id]; });
+      var gunUrl = function (p) { return BASE + "game/guns/gun-" + p + ".pck?v=" + VW_BUILD; };
+      gunPacks.forEach(function (p) { sizes[gunUrl(p)] = VW_SIZES.guns[p]; });
       engine = new window.Engine({ canvas: $("canvas"), executable: base, canvasResizePolicy: 2, focusCanvas: true, fileSizes: sizes, args: [],
         onProgress: function (cur, tot) { if (tot > 0) $("loadBar").value = Math.min(100, Math.round(100 * cur / tot)); } });
       await Promise.all([engine.init(base), engine.preloadFile(packUrl, "index.pck")].concat(worldPack ? [engine.preloadFile(worldUrl, worldPack)] : [])
         .concat(music ? [engine.preloadFile(musicUrl, "music-" + music + ".ogg").catch(function (e) { track("music failed", { track: music, world: WORLD }); })] : [])
         .concat(amb ? [engine.preloadFile(ambUrl, "ambience-" + amb + ".ogg").catch(function (e) { track("ambience failed", { theme: amb, world: WORLD }); })] : [])   // no ambience is better than no game
         .concat(Object.keys(voiceParts).filter(function (part) { return VW_SIZES.voice[voiceParts[part]]; }).map(function (part) { return engine.preloadFile(voiceUrl(part), "voice-" + part + ".zip").catch(function (e) { track("voice failed", { part: voiceParts[part], world: WORLD }); }); }))   // no voice is better than no game
-        .concat(curFriends.map(function (k) { return engine.preloadFile(friendUrl(k), "friend-" + k + ".pck").catch(function (e) { track("friend failed", { kind: k, world: WORLD }); }); })));   // a world without one of its characters is better than no game   // no music is better than no game
+        .concat(curFriends.map(function (k) { return engine.preloadFile(friendUrl(k), "friend-" + k + ".pck").catch(function (e) { track("friend failed", { kind: k, world: WORLD }); }); }))
+        .concat(gunPacks.map(function (p) { return engine.preloadFile(gunUrl(p), "gun-" + p + ".pck").catch(function (e) { track("gun pack failed", { pack: p, world: WORLD }); }); })));   // a run without that gun is better than no game   // a world without one of its characters is better than no game   // no music is better than no game
     };
     try {
       var from = "bunny";
