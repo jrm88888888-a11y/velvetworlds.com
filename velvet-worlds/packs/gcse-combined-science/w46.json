@@ -1,0 +1,353 @@
+{
+ "id": "gcse-combined-science-w46",
+ "title": "Biology — Reproduction",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "4.6.1.3 to 4.6.1.6",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: biology__4.6.1-c13 bank term, first sentence of the bank's definition; biology__4.6.1-c31 bank term, first sentence of the bank's definition; biology__4.6.1-c34 bank term, first sentence of the bank's definition; biology__4.6.1-c36 bank term, first sentence of the bank's definition. Questions: biology__4.6.1-q10, biology__4.6.1-q23, biology__4.6.1-q29, biology__4.6.1-q31, biology__4.6.1-q11, biology__4.6.1-q24, biology__4.6.1-q30, biology__4.6.1-q32, biology__4.6.1-q12, biology__4.6.1-q25, biology__4.6.1-q13, biology__4.6.1-q26, biology__4.6.1-q28.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "biology__4.6.1-c13",
+    "label": "DNA",
+    "symbol": "DNA",
+    "clue": "The chemical of which the genetic material in the nucleus of a cell is composed."
+   },
+   {
+    "id": "biology__4.6.1-c31",
+    "label": "Homozygous",
+    "symbol": "Homozygous",
+    "clue": "Describes an organism in which the two alleles present for a trait are the same."
+   },
+   {
+    "id": "biology__4.6.1-c34",
+    "label": "Phenotype",
+    "symbol": "Phenotype",
+    "clue": "The characteristics that the genotype develops and that are expressed in the organism."
+   },
+   {
+    "id": "biology__4.6.1-c36",
+    "label": "Punnett square",
+    "symbol": "Punnett square",
+    "clue": "A diagram used to set out a genetic cross by combining the alleles carried by the gametes of each parent."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "biology__4.6.1-q10",
+   "stem": "Which statement describes the structure of DNA?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A chemical loose in the cell's cytoplasm",
+     "correct": false
+    },
+    {
+     "text": "A polymer of four bases joined into two long strands",
+     "correct": false
+    },
+    {
+     "text": "A polymer of amino acids joined in one long chain",
+     "correct": false
+    },
+    {
+     "text": "A polymer of two strands forming a double helix",
+     "correct": true
+    }
+   ],
+   "explanation": "DNA is a polymer made up of two strands forming a double helix, contained in structures called chromosomes."
+  },
+  {
+   "id": "biology__4.6.1-q23",
+   "stem": "A mouse has two different alleles for fur colour. Which statement is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is homozygous, because two alleles are present here.",
+     "correct": false
+    },
+    {
+     "text": "It is heterozygous, so the recessive allele is expressed.",
+     "correct": false
+    },
+    {
+     "text": "It is heterozygous, so the dominant allele is shown.",
+     "correct": true
+    },
+    {
+     "text": "It is heterozygous, so genotype equals phenotype.",
+     "correct": false
+    }
+   ],
+   "explanation": "If the alleles are different the organism is heterozygous, and a dominant allele is always expressed even if only one copy is present."
+  },
+  {
+   "id": "biology__4.6.1-q29",
+   "stem": "Which alleles cause polydactyly and cystic fibrosis?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Polydactyly dominant; cystic fibrosis recessive",
+     "correct": true
+    },
+    {
+     "text": "Both are dominant, as these disorders are common.",
+     "correct": false
+    },
+    {
+     "text": "Both are recessive, since one single copy is enough.",
+     "correct": false
+    },
+    {
+     "text": "Polydactyly recessive; cystic fibrosis is dominant",
+     "correct": false
+    }
+   ],
+   "explanation": "Polydactyly (having extra fingers or toes) is caused by a dominant allele, and cystic fibrosis (a disorder of cell membranes) is caused by a recessive allele."
+  },
+  {
+   "id": "biology__4.6.1-q31",
+   "stem": "What do ordinary human body cells contain?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "23 pairs of chromosomes, one pair determining sex",
+     "correct": true
+    },
+    {
+     "text": "23 chromosomes in total, one of them determining sex",
+     "correct": false
+    },
+    {
+     "text": "23 pairs of chromosomes, with XY in every female",
+     "correct": false
+    },
+    {
+     "text": "23 pairs of chromosomes, all from the mother's egg",
+     "correct": false
+    }
+   ],
+   "explanation": "Ordinary human body cells contain 23 pairs of chromosomes: 22 pairs control characteristics only, but one of the pairs carries the genes that determine sex."
+  },
+  {
+   "id": "biology__4.6.1-q11",
+   "stem": "What is meant by the genome of an organism?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The amino acids that make up an organism's DNA",
+     "correct": false
+    },
+    {
+     "text": "The parts of DNA that code for proteins",
+     "correct": false
+    },
+    {
+     "text": "The genetic material in the cytoplasm",
+     "correct": false
+    },
+    {
+     "text": "The entire genetic material of an organism",
+     "correct": true
+    }
+   ],
+   "explanation": "The genome of an organism is the entire genetic material of that organism."
+  },
+  {
+   "id": "biology__4.6.1-q24",
+   "stem": "A plant has the genotype Tt, where T is the dominant allele. What is its phenotype?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It shows T only if T is the common allele.",
+     "correct": false
+    },
+    {
+     "text": "It shows the t allele's characteristic.",
+     "correct": false
+    },
+    {
+     "text": "Its phenotype is written as the full genotype Tt.",
+     "correct": false
+    },
+    {
+     "text": "It shows the characteristic of the T allele.",
+     "correct": true
+    }
+   ],
+   "explanation": "A dominant allele is always expressed, even if only one copy is present, so the alleles present develop the characteristic coded by T."
+  },
+  {
+   "id": "biology__4.6.1-q30",
+   "stem": "A couple are offered embryo screening. Which of these is an ethical issue they might consider?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Whether just one gene controls all of the embryo's traits",
+     "correct": false
+    },
+    {
+     "text": "Whether the screening test is medically accurate",
+     "correct": false
+    },
+    {
+     "text": "Whether rejecting an embryo with an allele is right",
+     "correct": true
+    },
+    {
+     "text": "Whether a gene codes for a trait or for a whole protein",
+     "correct": false
+    }
+   ],
+   "explanation": "Embryo screening raises economic, social and ethical issues, and whether it is right to reject an embryo because of the alleles it carries is an ethical judgement."
+  },
+  {
+   "id": "biology__4.6.1-q32",
+   "stem": "A genetic cross is carried out between XX and XY parents. What does it predict about the offspring?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "1 female to 1 male, so a 50% chance of each",
+     "correct": true
+    },
+    {
+     "text": "Exactly 2 girls and 2 boys in four babies",
+     "correct": false
+    },
+    {
+     "text": "All female, as the egg cell decides sex",
+     "correct": false
+    },
+    {
+     "text": "3 females to 1 male, as X is dominant here",
+     "correct": false
+    }
+   ],
+   "explanation": "The cross gives XX, XX, XY and XY, a simple ratio of 1 female to 1 male, so there is a 50% probability of each sex."
+  },
+  {
+   "id": "biology__4.6.1-q12",
+   "stem": "A gene in a mouse is linked to brown fur. What does that gene code for?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The brown fur characteristic directly",
+     "correct": false
+    },
+    {
+     "text": "A particular sequence of amino acids to make a protein",
+     "correct": true
+    },
+    {
+     "text": "One amino acid for each single base",
+     "correct": false
+    },
+    {
+     "text": "An entire chromosome in the cell nucleus",
+     "correct": false
+    }
+   ],
+   "explanation": "Each gene codes for a particular sequence of amino acids, to make a specific protein."
+  },
+  {
+   "id": "biology__4.6.1-q25",
+   "stem": "Two heterozygous mice (Bb) are crossed, where B is dominant. Which ratio of phenotypes does a Punnett square predict?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "3 showing the dominant characteristic to 1 not showing it",
+     "correct": true
+    },
+    {
+     "text": "1 with the dominant characteristic to 3 without",
+     "correct": false
+    },
+    {
+     "text": "4 with the dominant characteristic and none without",
+     "correct": false
+    },
+    {
+     "text": "2 with the dominant characteristic and 2 without",
+     "correct": false
+    }
+   ],
+   "explanation": "The Punnett square gives BB, Bb, Bb and bb. The dominant allele is expressed in the first three, so the predicted ratio is 3 to 1."
+  },
+  {
+   "id": "biology__4.6.1-q13",
+   "stem": "Which of these is one of the uses of understanding the human genome?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Finding the gene that directly builds a feature",
+     "correct": false
+    },
+    {
+     "text": "Removing non-coding DNA, which has no effect",
+     "correct": false
+    },
+    {
+     "text": "Searching for genes linked to some diseases",
+     "correct": true
+    },
+    {
+     "text": "Listing all genes that code for a protein",
+     "correct": false
+    }
+   ],
+   "explanation": "Understanding the human genome is important for the search for genes linked to different types of disease, the understanding and treatment of inherited disorders, and tracing human migration patterns from the past."
+  },
+  {
+   "id": "biology__4.6.1-q26",
+   "stem": "In a family tree, two parents who do not have cystic fibrosis have a child who does. What does this show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The allele causing the disorder is dominant.",
+     "correct": false
+    },
+    {
+     "text": "The parents' genotype matches their phenotype.",
+     "correct": false
+    },
+    {
+     "text": "Each parent carries one recessive allele.",
+     "correct": true
+    },
+    {
+     "text": "Only one parent carries the recessive allele.",
+     "correct": false
+    }
+   ],
+   "explanation": "Cystic fibrosis is caused by a recessive allele, which is only expressed if two copies are present, so each unaffected parent must carry one copy to pass on."
+  },
+  {
+   "id": "biology__4.6.1-q28",
+   "stem": "In mice, black fur (B) is dominant to brown (b). A black mouse is crossed with a brown mouse and some brown offspring are produced. What was the black parent's genotype?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "BB, since its two alleles are the same",
+     "correct": false
+    },
+    {
+     "text": "bb, since a b allele was expressed here",
+     "correct": false
+    },
+    {
+     "text": "Bb, since it passed on a b allele",
+     "correct": true
+    },
+    {
+     "text": "BB, since B is the more common allele",
+     "correct": false
+    }
+   ],
+   "explanation": "A brown offspring must be bb, so it received a b allele from each parent. The black parent expressed B but also carried b, so its genotype was Bb."
+  }
+ ]
+}

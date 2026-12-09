@@ -1,0 +1,329 @@
+{
+ "id": "gcse-combined-science-w6",
+ "title": "Physics — Domestic uses and safety",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.2.3.1 to 6.2.3.2",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: physics__4.2.3-c08 bank term, first sentence of the bank's definition; physics__4.2.3-c07 bank term, first sentence of the bank's definition; physics__4.2.3-c06 bank term, first sentence of the bank's definition; physics__4.2.3-c04 bank term, first sentence of the bank's definition. Questions: physics__4.2.3-q01, physics__4.2.3-q05, physics__4.2.3-q02, physics__4.2.3-q06, physics__4.2.3-q03, physics__4.2.3-q07, physics__4.2.3-q04, physics__4.2.3-q08, physics__4.2.3-q09, physics__4.2.3-q10, physics__4.2.3-q11, physics__4.2.3-q12.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "physics__4.2.3-c08",
+    "label": "Earth wire",
+    "symbol": "Earth wire",
+    "clue": "The green and yellow striped wire."
+   },
+   {
+    "id": "physics__4.2.3-c07",
+    "label": "Neutral wire",
+    "symbol": "Neutral wire",
+    "clue": "The blue wire, which completes the circuit."
+   },
+   {
+    "id": "physics__4.2.3-c06",
+    "label": "Live wire",
+    "symbol": "Live wire",
+    "clue": "The brown wire, which carries the alternating potential difference from the supply."
+   },
+   {
+    "id": "physics__4.2.3-c04",
+    "label": "Frequency",
+    "symbol": "Frequency",
+    "clue": "The number of complete cycles of an alternating supply each second, measured in hertz (Hz)."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "physics__4.2.3-q01",
+   "stem": "Which statement describes the electricity supply in a UK home?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "An alternating supply, of about 230 V, with a frequency of 50 Hz",
+     "correct": true
+    },
+    {
+     "text": "A direct supply, of about 230 V, with a frequency of 50 Hz",
+     "correct": false
+    },
+    {
+     "text": "An alternating supply, of 50 V, at a frequency of 230 Hz",
+     "correct": false
+    },
+    {
+     "text": "A direct supply, of a steady 230 V, with no frequency",
+     "correct": false
+    }
+   ],
+   "explanation": "Mains electricity is an ac supply; in the United Kingdom it has a frequency of 50 Hz and is about 230 V."
+  },
+  {
+   "id": "physics__4.2.3-q05",
+   "stem": "Most electrical appliances are connected to the mains using three-core cable. What are the three cores?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Two live wires together with one neutral wire",
+     "correct": false
+    },
+    {
+     "text": "The live wire, the neutral wire and the earth wire",
+     "correct": true
+    },
+    {
+     "text": "The live wire, the neutral wire and a fuse wire",
+     "correct": false
+    },
+    {
+     "text": "The live wire, the earth wire and a switch",
+     "correct": false
+    }
+   ],
+   "explanation": "Three-core cable contains a live wire, a neutral wire and an earth wire."
+  },
+  {
+   "id": "physics__4.2.3-q02",
+   "stem": "What is the difference between a direct and an alternating potential difference?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A direct pd stays the same size, but an alternating pd changes size",
+     "correct": false
+    },
+    {
+     "text": "A direct pd is always low, but an alternating pd is always big",
+     "correct": false
+    },
+    {
+     "text": "A direct pd acts one way only; an alternating pd keeps reversing",
+     "correct": true
+    },
+    {
+     "text": "A direct pd comes from the mains; an alternating pd from a cell",
+     "correct": false
+    }
+   ],
+   "explanation": "A direct potential difference is always in the same direction; an alternating one repeatedly changes direction."
+  },
+  {
+   "id": "physics__4.2.3-q06",
+   "stem": "The insulation on the wires in a three-core cable is colour coded. Which row gives the colours correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Live brown, neutral blue, earth is plain green",
+     "correct": false
+    },
+    {
+     "text": "Live blue, neutral brown, earth plain green",
+     "correct": false
+    },
+    {
+     "text": "Live blue, neutral brown, earth green and yellow stripes",
+     "correct": false
+    },
+    {
+     "text": "Live brown, neutral blue, earth green and yellow",
+     "correct": true
+    }
+   ],
+   "explanation": "The specified colour code: live wire brown, neutral wire blue, earth wire green and yellow stripes."
+  },
+  {
+   "id": "physics__4.2.3-q03",
+   "stem": "A student connects an oscilloscope first to a cell and then to a low-voltage supply at mains frequency. Which description of the two traces is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Both traces are flat lines, but the mains line sits much higher up",
+     "correct": false
+    },
+    {
+     "text": "The cell gives a flat line; the mains trace crosses zero",
+     "correct": true
+    },
+    {
+     "text": "The cell trace crosses the zero line; the mains gives a flat line",
+     "correct": false
+    },
+    {
+     "text": "The cell is flat; the mains trace rises and falls but never crosses zero",
+     "correct": false
+    }
+   ],
+   "explanation": "A cell gives a direct pd, drawn as a flat line; the mains pd reverses, so its trace goes above and below zero."
+  },
+  {
+   "id": "physics__4.2.3-q07",
+   "stem": "A wire inside a plug is covered in blue insulation. What is the job of this wire?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It completes the circuit back to the supply",
+     "correct": true
+    },
+    {
+     "text": "It carries the alternating pd from the supply",
+     "correct": false
+    },
+    {
+     "text": "It carries current away only if there is a fault",
+     "correct": false
+    },
+    {
+     "text": "It holds the case of the appliance at 0 V",
+     "correct": false
+    }
+   ],
+   "explanation": "Blue is the neutral wire, and the neutral wire completes the circuit."
+  },
+  {
+   "id": "physics__4.2.3-q04",
+   "stem": "The UK mains supply has a frequency of 50 Hz. What does this tell you?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The pd completes 50 full cycles every minute",
+     "correct": false
+    },
+    {
+     "text": "The supply frequency is actually 230 Hz",
+     "correct": false
+    },
+    {
+     "text": "The pd between live and neutral is about 50 V",
+     "correct": false
+    },
+    {
+     "text": "The pd goes through 50 cycles each second",
+     "correct": true
+    }
+   ],
+   "explanation": "Hertz means cycles per second, so a 50 Hz supply completes 50 complete cycles each second."
+  },
+  {
+   "id": "physics__4.2.3-q08",
+   "stem": "Why is the insulation covering each wire in a cable colour coded?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "So that each wire can carry a different sized current",
+     "correct": false
+    },
+    {
+     "text": "Because coloured plastics insulate at a higher voltage",
+     "correct": false
+    },
+    {
+     "text": "So that each wire can be identified easily",
+     "correct": true
+    },
+    {
+     "text": "So the colour shows which wire is at the highest pd",
+     "correct": false
+    }
+   ],
+   "explanation": "The insulation covering each wire is colour coded for easy identification."
+  },
+  {
+   "id": "physics__4.2.3-q09",
+   "stem": "What is the job of the live wire in a mains circuit?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It takes the current back to the supply after the appliance",
+     "correct": false
+    },
+    {
+     "text": "It carries a current only if a fault develops in the case",
+     "correct": false
+    },
+    {
+     "text": "It stops the metal case of the appliance becoming live",
+     "correct": false
+    },
+    {
+     "text": "It carries the alternating potential difference from the supply",
+     "correct": true
+    }
+   ],
+   "explanation": "The live wire carries the alternating potential difference from the supply."
+  },
+  {
+   "id": "physics__4.2.3-q10",
+   "stem": "What is the purpose of the earth wire in an appliance with a metal case?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is a safety wire that stops the appliance becoming live",
+     "correct": true
+    },
+    {
+     "text": "It completes the circuit so that a current can pass round",
+     "correct": false
+    },
+    {
+     "text": "It carries the used current away to the ground all the time",
+     "correct": false
+    },
+    {
+     "text": "It supplies the alternating pd to the metal case",
+     "correct": false
+    }
+   ],
+   "explanation": "The earth wire is a safety wire, there to stop the appliance becoming live."
+  },
+  {
+   "id": "physics__4.2.3-q11",
+   "stem": "A kettle is plugged in and working. Which row gives the potential differences correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Live to earth about 230 V; neutral to earth about 230 V",
+     "correct": false
+    },
+    {
+     "text": "Live to earth about 115 V; neutral to earth also 115 V",
+     "correct": false
+    },
+    {
+     "text": "Live to earth about 230 V; neutral to earth about 0 V",
+     "correct": true
+    },
+    {
+     "text": "Live to earth about 0 V; neutral to earth is 230 V",
+     "correct": false
+    }
+   ],
+   "explanation": "The pd between the live wire and earth (0 V) is about 230 V; the neutral wire is at, or close to, 0 V."
+  },
+  {
+   "id": "physics__4.2.3-q12",
+   "stem": "When does a current pass along the earth wire of an appliance?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Whenever the appliance is on",
+     "correct": false
+    },
+    {
+     "text": "Only when there is a fault",
+     "correct": true
+    },
+    {
+     "text": "All the time it is plugged in",
+     "correct": false
+    },
+    {
+     "text": "Whenever the current gets large",
+     "correct": false
+    }
+   ],
+   "explanation": "The earth wire is at 0 V and only carries a current if there is a fault."
+  }
+ ]
+}

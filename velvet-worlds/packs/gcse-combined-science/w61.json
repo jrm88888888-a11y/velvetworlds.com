@@ -1,0 +1,185 @@
+{
+ "id": "gcse-combined-science-w61",
+ "title": "Review: Chemistry — Key ideas; Physics — Conservation and dissipation of energy",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.11, 6.1.2.1 to 6.1.2.2",
+ "kind": "review",
+ "termsFrom": "",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: chemistry__4.11-c04 bank term, first sentence of the bank's definition; chemistry__4.11-c01 bank term, first sentence of the bank's definition; chemistry__4.11-c13 bank term, first sentence of the bank's definition; physics__4.1.2-c03 bank term, first sentence of the bank's definition. Questions: chemistry__4.11-q13, physics__4.1.2-q11, chemistry__4.11-q14, physics__4.1.2-q12, chemistry__4.11-q15, chemistry__4.11-q16.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "chemistry__4.11-c04",
+    "label": "Group",
+    "symbol": "Group",
+    "clue": "A vertical column of the periodic table."
+   },
+   {
+    "id": "chemistry__4.11-c01",
+    "label": "Atom",
+    "symbol": "Atom",
+    "clue": "The tiny particle from which all matter is composed."
+   },
+   {
+    "id": "chemistry__4.11-c13",
+    "label": "Proton transfer",
+    "symbol": "Proton transfer",
+    "clue": "A reaction in which a hydrogen ion, H+, moves from one substance to another."
+   },
+   {
+    "id": "physics__4.1.2-c03",
+    "label": "Dissipation",
+    "symbol": "Dissipation",
+    "clue": "The spreading out of energy into stores that are less useful, most often the thermal store of the surroundings."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "chemistry__4.11-q13",
+   "stem": "A strip of zinc is placed in copper sulfate solution. The blue colour fades and copper is deposited on the zinc. Which of the three ways of reacting is this?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Electron sharing, because zinc and copper share electrons here.",
+     "correct": false
+    },
+    {
+     "text": "Proton transfer, because zinc gives protons to copper ions.",
+     "correct": false
+    },
+    {
+     "text": "No transfer at all; the copper simply drops out of solution.",
+     "correct": false
+    },
+    {
+     "text": "Electron transfer, because zinc atoms lose electrons to copper ions.",
+     "correct": true
+    }
+   ],
+   "explanation": "Zn loses two electrons to become Zn2+, and Cu2+ gains them to become copper metal, so this is electron transfer."
+  },
+  {
+   "id": "physics__4.1.2-q11",
+   "stem": "A student investigates how the thickness of an insulating layer affects the cooling of hot water in a beaker. Which measurements should be taken?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The temperature of the water at the end of the run, and nothing else.",
+     "correct": false
+    },
+    {
+     "text": "The temperature of the room, measured at the start and again at the end.",
+     "correct": false
+    },
+    {
+     "text": "The thickness of the layer, and the water temperature at set times.",
+     "correct": true
+    },
+    {
+     "text": "The mass of the insulation and the volume of the water used.",
+     "correct": false
+    }
+   ],
+   "explanation": "AT 1 and AT 5 are exercised here: the length is measured with a ruler and the temperature is recorded against time."
+  },
+  {
+   "id": "chemistry__4.11-q14",
+   "stem": "Which of these changes is an example of electron sharing?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Two hydrogen atoms bond together to form a hydrogen molecule.",
+     "correct": true
+    },
+    {
+     "text": "Sodium and chlorine atoms react to form solid sodium chloride.",
+     "correct": false
+    },
+    {
+     "text": "A magnesium atom loses two electrons and becomes an ion.",
+     "correct": false
+    },
+    {
+     "text": "An acid reacts with an alkali to give a salt and water.",
+     "correct": false
+    }
+   ],
+   "explanation": "Two non-metal atoms bond by sharing a pair of electrons, which forms the covalent bond in H2."
+  },
+  {
+   "id": "physics__4.1.2-q12",
+   "stem": "The student repeats the cooling run three times for each material and calculates a mean temperature drop. Why is this done?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "So that the water is given more time in which to cool down properly.",
+     "correct": false
+    },
+    {
+     "text": "To reduce the effect of random error and give a more reliable result.",
+     "correct": true
+    },
+    {
+     "text": "To make every material finish at the same final temperature.",
+     "correct": false
+    },
+    {
+     "text": "So that the results appear more careful than one run would.",
+     "correct": false
+    }
+   ],
+   "explanation": "Repeat readings scatter because of random variation; a mean of several runs is more reliable and reveals anomalies."
+  },
+  {
+   "id": "chemistry__4.11-q15",
+   "stem": "What does it mean to say that energy is conserved in chemical reactions?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Reactions that give out heat create the energy that they release.",
+     "correct": false
+    },
+    {
+     "text": "Energy is neither created nor destroyed, only transferred.",
+     "correct": true
+    },
+    {
+     "text": "Energy is gradually used up, which is why reactions stop.",
+     "correct": false
+    },
+    {
+     "text": "Reactions that take energy in destroy some of what they absorb.",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the principle stated in the specification: energy is conserved, so a reaction can only move energy between stores."
+  },
+  {
+   "id": "chemistry__4.11-q16",
+   "stem": "During a reaction in an open beaker, the mixture and the beaker both become noticeably hotter. What has happened to the energy?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The reaction has created new energy as the products formed.",
+     "correct": false
+    },
+    {
+     "text": "Some of the energy was destroyed as the new bonds formed.",
+     "correct": false
+    },
+    {
+     "text": "It has all been transferred out to the surroundings.",
+     "correct": true
+    },
+    {
+     "text": "Some of it was used up as the reaction took place.",
+     "correct": false
+    }
+   ],
+   "explanation": "The reaction is exothermic: energy stored in the chemicals has been transferred out to the mixture, the beaker and the air, which is conservation, not creation."
+  }
+ ]
+}

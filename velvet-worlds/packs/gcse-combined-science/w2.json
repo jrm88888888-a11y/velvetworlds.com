@@ -1,0 +1,305 @@
+{
+ "id": "gcse-combined-science-w2",
+ "title": "Chemistry — A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.1.1.1",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: chemistry__4.1.1-c27 bank term, first sentence of the bank's definition; chemistry__4.1.1-c31 bank term, first sentence of the bank's definition; chemistry__4.1.1-c32 bank term, first sentence of the bank's definition; chemistry__4.1.1-c17 bank term, first sentence of the bank's definition. Questions: chemistry__4.1.1-q01, chemistry__4.1.1-q02, chemistry__4.1.1-q03, chemistry__4.1.1-q04, chemistry__4.1.1-q05, chemistry__4.1.1-q06, chemistry__4.1.1-q07, chemistry__4.1.1-q08, chemistry__4.1.1-q09, chemistry__4.1.1-q10, chemistry__4.1.1-q47.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "chemistry__4.1.1-c27",
+    "label": "Atomic number",
+    "symbol": "Atomic number",
+    "clue": "The number of protons in an atom of an element."
+   },
+   {
+    "id": "chemistry__4.1.1-c31",
+    "label": "Mass number",
+    "symbol": "Mass number",
+    "clue": "The sum of the protons and neutrons in an atom."
+   },
+   {
+    "id": "chemistry__4.1.1-c32",
+    "label": "Isotopes",
+    "symbol": "Isotopes",
+    "clue": "Atoms of the same element with different numbers of neutrons."
+   },
+   {
+    "id": "chemistry__4.1.1-c17",
+    "label": "Physical process",
+    "symbol": "Physical process",
+    "clue": "A separation method that involves no chemical reaction, so no new substances are made."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "chemistry__4.1.1-q01",
+   "stem": "Which statement describes what an atom is?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The smallest part of an element that can exist",
+     "correct": true
+    },
+    {
+     "text": "The smallest particle that can ever exist",
+     "correct": false
+    },
+    {
+     "text": "The smallest part of any compound that exists",
+     "correct": false
+    },
+    {
+     "text": "A particle made of two or more atoms joined",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the specification's definition of an atom."
+  },
+  {
+   "id": "chemistry__4.1.1-q02",
+   "stem": "Which option gives the chemical symbols correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "So is sodium and Ox is oxygen",
+     "correct": false
+    },
+    {
+     "text": "Na is sodium and O is oxygen",
+     "correct": true
+    },
+    {
+     "text": "N is sodium and O is oxygen",
+     "correct": false
+    },
+    {
+     "text": "Na is sodium, O2 is oxygen",
+     "correct": false
+    }
+   ],
+   "explanation": "Na represents an atom of sodium and O an atom of oxygen."
+  },
+  {
+   "id": "chemistry__4.1.1-q03",
+   "stem": "About how many different elements are there, and where are they shown?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About 100 elements and compounds, shown in the table",
+     "correct": false
+    },
+    {
+     "text": "About 20 elements only, all shown in the periodic table",
+     "correct": false
+    },
+    {
+     "text": "About 100 elements, all shown in the periodic table",
+     "correct": true
+    },
+    {
+     "text": "Many thousands of elements, most not in the table",
+     "correct": false
+    }
+   ],
+   "explanation": "Matches the specification: about 100 elements, shown in the periodic table."
+  },
+  {
+   "id": "chemistry__4.1.1-q04",
+   "stem": "Which statement about a compound is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its elements can be mixed together in any proportions at all",
+     "correct": false
+    },
+    {
+     "text": "Its elements keep all the properties they had before mixing",
+     "correct": false
+    },
+    {
+     "text": "Its elements can be separated from it by simple filtration",
+     "correct": false
+    },
+    {
+     "text": "Its elements are chemically combined in fixed proportions",
+     "correct": true
+    }
+   ],
+   "explanation": "Compounds contain two or more elements chemically combined in fixed proportions."
+  },
+  {
+   "id": "chemistry__4.1.1-q05",
+   "stem": "What must happen in every chemical reaction?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A detectable energy change must be measured",
+     "correct": false
+    },
+    {
+     "text": "One or more new substances must always be formed",
+     "correct": true
+    },
+    {
+     "text": "A gas or a change of colour must be seen",
+     "correct": false
+    },
+    {
+     "text": "Two elements must join to make a compound",
+     "correct": false
+    }
+   ],
+   "explanation": "Chemical reactions always involve the formation of one or more new substances."
+  },
+  {
+   "id": "chemistry__4.1.1-q06",
+   "stem": "How can a compound be separated into its elements?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Only by using a chemical reaction",
+     "correct": true
+    },
+    {
+     "text": "By filtering it through filter paper",
+     "correct": false
+    },
+    {
+     "text": "By evaporating the liquid away from it",
+     "correct": false
+    },
+    {
+     "text": "By distilling the compound in a flask",
+     "correct": false
+    }
+   ],
+   "explanation": "Compounds can only be separated into elements by chemical reactions."
+  },
+  {
+   "id": "chemistry__4.1.1-q07",
+   "stem": "Magnesium reacts with hydrochloric acid to form magnesium chloride and hydrogen. Which is the correct word equation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "magnesium + hydrochloric acid → magnesium chloride + water",
+     "correct": false
+    },
+    {
+     "text": "Mg + hydrochloric acid → magnesium chloride + hydrogen",
+     "correct": false
+    },
+    {
+     "text": "magnesium + hydrochloric acid → magnesium chloride + hydrogen",
+     "correct": true
+    },
+    {
+     "text": "magnesium + HCl → magnesium chloride + hydrogen",
+     "correct": false
+    }
+   ],
+   "explanation": "Reactant names on the left, product names on the right, all written as words."
+  },
+  {
+   "id": "chemistry__4.1.1-q08",
+   "stem": "A compound has the formula MgO. What is its name?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium oxygen",
+     "correct": false
+    },
+    {
+     "text": "Magnesium oxide",
+     "correct": true
+    },
+    {
+     "text": "Magnesium dioxide",
+     "correct": false
+    },
+    {
+     "text": "Magnesium monoxide",
+     "correct": false
+    }
+   ],
+   "explanation": "The metal keeps its name and oxygen becomes oxide."
+  },
+  {
+   "id": "chemistry__4.1.1-q09",
+   "stem": "Magnesium burns in oxygen to form magnesium oxide. Which symbol equation represents this reaction correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Mg + O₂ → MgO",
+     "correct": false
+    },
+    {
+     "text": "Mg + O₂ → MgO₂",
+     "correct": false
+    },
+    {
+     "text": "2Mg + O₂ → 2MgO",
+     "correct": true
+    },
+    {
+     "text": "2Mg + 2O₂ → 2MgO",
+     "correct": false
+    }
+   ],
+   "explanation": "Two Mg atoms and two O atoms on each side, with the products on the right."
+  },
+  {
+   "id": "chemistry__4.1.1-q10",
+   "stem": "(HT only) Molten lead bromide is electrolysed. Which half equation shows what happens at the positive electrode?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "2Br⁻ → Br₂ + e⁻",
+     "correct": false
+    },
+    {
+     "text": "Br⁻ + e⁻ → Br₂",
+     "correct": false
+    },
+    {
+     "text": "Br⁻ + Br⁻ → Br₂ + e⁻",
+     "correct": false
+    },
+    {
+     "text": "2Br⁻ → Br₂ + 2e⁻",
+     "correct": true
+    }
+   ],
+   "explanation": "Two bromide ions lose two electrons and form a bromine molecule."
+  },
+  {
+   "id": "chemistry__4.1.1-q47",
+   "stem": "(HT only) Silver nitrate solution reacts with sodium chloride solution: AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq). Which is the correct ionic equation?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+     "correct": true
+    },
+    {
+     "text": "Ag⁺(aq) + NaCl(aq) → AgCl(s)",
+     "correct": false
+    },
+    {
+     "text": "AgNO₃(aq) + Cl⁻(aq) → AgCl(s)",
+     "correct": false
+    },
+    {
+     "text": "Na⁺(aq) + NO₃⁻(aq) → NaNO₃(aq)",
+     "correct": false
+    }
+   ],
+   "explanation": "Only these ions change; Na⁺ and NO₃⁻ are spectator ions and are left out."
+  }
+ ]
+}

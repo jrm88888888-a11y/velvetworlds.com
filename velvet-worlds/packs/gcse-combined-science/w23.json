@@ -1,0 +1,331 @@
+{
+ "id": "gcse-combined-science-w23",
+ "title": "Review: Chemistry — The periodic table; Chemistry — Chemical bonds, ionic, covalent and metallic",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.1.2.2 to 5.1.2.3, 5.2.1.1",
+ "kind": "review",
+ "termsFrom": "",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: chemistry__4.2.1-c03 bank term, first sentence of the bank's definition; chemistry__4.2.1-c02 bank term, clue written for the game from the bank's definition; chemistry__4.1.2-c06 bank term, clue written for the game from the bank's definition; chemistry__4.1.2-c01 bank term, first sentence of the bank's definition. Questions: chemistry__4.1.2-q07, chemistry__4.1.2-q30, chemistry__4.2.1-q05, chemistry__4.1.2-q06, chemistry__4.1.2-q10, chemistry__4.2.1-q06, chemistry__4.1.2-q09, chemistry__4.1.2-q13, chemistry__4.2.1-q01, chemistry__4.1.2-q08, chemistry__4.1.2-q14, chemistry__4.2.1-q31. The matching task revisits terms from the worlds it reviews, in a new mix. Some questions repeat from the worlds it reviews.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "chemistry__4.2.1-c03",
+    "label": "Covalent bonding",
+    "symbol": "Covalent bonding",
+    "clue": "Bonding in which the particles are atoms which share pairs of electrons."
+   },
+   {
+    "id": "chemistry__4.2.1-c02",
+    "label": "Ionic bonding",
+    "symbol": "Ionic bonding",
+    "clue": "The strong electrostatic attraction between oppositely charged particles, formed when metal atoms transfer electrons to non-metal atoms.",
+    "clueWritten": true
+   },
+   {
+    "id": "chemistry__4.1.2-c06",
+    "label": "Periodicity",
+    "symbol": "Periodicity",
+    "clue": "The regular recurrence of similar chemical properties as atomic number increases, for example every eighth element among the first twenty.",
+    "clueWritten": true
+   },
+   {
+    "id": "chemistry__4.1.2-c01",
+    "label": "Periodic table",
+    "symbol": "Periodic table",
+    "clue": "The arrangement of all the elements in order of atomic (proton) number, set out so that elements with similar properties fall in the same column."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "chemistry__4.1.2-q07",
+   "stem": "What problem arose in the early periodic tables when the strict order of atomic weights was followed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Faulty weight values scattered elements far from their true partners",
+     "correct": false
+    },
+    {
+     "text": "The atomic weights themselves had all been measured wrongly",
+     "correct": false
+    },
+    {
+     "text": "Permanent gaps appeared that no element could ever fill",
+     "correct": false
+    },
+    {
+     "text": "Some elements were placed in groups they did not belong in",
+     "correct": true
+    }
+   ],
+   "explanation": "The specification states that early tables were incomplete and that strict weight order put some elements in inappropriate groups."
+  },
+  {
+   "id": "chemistry__4.1.2-q30",
+   "stem": "An atom of element Q has 19 protons. What does an atom of Q do when it reacts?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Loses one electron to form a 1+ ion",
+     "correct": true
+    },
+    {
+     "text": "Loses its outer electron, giving a 1- ion",
+     "correct": false
+    },
+    {
+     "text": "Gains seven electrons to form a 7- ion",
+     "correct": false
+    },
+    {
+     "text": "Loses four electrons to make a 4+ ion",
+     "correct": false
+    }
+   ],
+   "explanation": "19 protons means 19 electrons, arranged 2,8,8,1. The single outer electron is lost, so Q is a metal forming a 1+ ion."
+  },
+  {
+   "id": "chemistry__4.2.1-q05",
+   "stem": "In terms of electrostatic forces, what is the ionic bond in sodium chloride?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "attraction between oppositely charged ions",
+     "correct": true
+    },
+    {
+     "text": "the movement of an electron across the bond",
+     "correct": false
+    },
+    {
+     "text": "a pair of electrons shared by the ions",
+     "correct": false
+    },
+    {
+     "text": "attraction between the two atomic nuclei",
+     "correct": false
+    }
+   ],
+   "explanation": "Chemical bonding is explained by electrostatic forces; in an ionic compound these act between the positive and negative ions."
+  },
+  {
+   "id": "chemistry__4.1.2-q06",
+   "stem": "Before protons, neutrons and electrons were discovered, how did scientists attempt to classify the elements?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "By arranging them in order of the atomic number",
+     "correct": false
+    },
+    {
+     "text": "By arranging them in order of their outer electron counts",
+     "correct": false
+    },
+    {
+     "text": "By arranging them in order of their atomic weights",
+     "correct": true
+    },
+    {
+     "text": "By arranging them in order of their neutron count",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification states that before those particles were known, scientists classified elements by ordering them by atomic weight."
+  },
+  {
+   "id": "chemistry__4.1.2-q10",
+   "stem": "Sodium reacts to form Na+ ions and sulfur does not form positive ions. What does this tell you about them?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Sodium is a non-metal and sulfur is a metal",
+     "correct": false
+    },
+    {
+     "text": "Sodium must be a non-metal, because it forms a positive ion",
+     "correct": false
+    },
+    {
+     "text": "Both are non-metals, since neither formed a negative ion",
+     "correct": false
+    },
+    {
+     "text": "Sodium is a metal and sulfur is a non-metal element",
+     "correct": true
+    }
+   ],
+   "explanation": "Elements that react to form positive ions are metals; elements that do not form positive ions are non-metals."
+  },
+  {
+   "id": "chemistry__4.2.1-q06",
+   "stem": "Which statement correctly links the three bond types to what happens to the outer electrons?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "ionic and metallic share electrons; covalent transfers",
+     "correct": false
+    },
+    {
+     "text": "all three types involve sharing pairs of electrons",
+     "correct": false
+    },
+    {
+     "text": "ionic transfers electrons; covalent and metallic share them",
+     "correct": true
+    },
+    {
+     "text": "covalent shares electrons; ionic and metallic do not",
+     "correct": false
+    }
+   ],
+   "explanation": "Ionic bonding transfers electrons, covalent bonding shares pairs between atoms and metallic bonding shares delocalised electrons."
+  },
+  {
+   "id": "chemistry__4.1.2-q09",
+   "stem": "Knowledge of isotopes helped chemists understand the periodic table. What exactly did it explain?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Why atomic weights could be measured far more precisely",
+     "correct": false
+    },
+    {
+     "text": "Why two atoms of one element hold different protons",
+     "correct": false
+    },
+    {
+     "text": "Why an order based on atomic weights is not always correct",
+     "correct": true
+    },
+    {
+     "text": "Why Mendeleev's swapped pairs were mistakes after all",
+     "correct": false
+    }
+   ],
+   "explanation": "Isotope mixtures mean atomic weight does not always rise with proton number, which explains the pairs Mendeleev had to swap."
+  },
+  {
+   "id": "chemistry__4.1.2-q13",
+   "stem": "Magnesium has the electronic structure 2,8,2. How does this relate to its position in the periodic table?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Two outer electrons put it in Group 2, on the right",
+     "correct": false
+    },
+    {
+     "text": "Two outer electrons put it in Group 2, identical to calcium",
+     "correct": false
+    },
+    {
+     "text": "Two outer electrons make it a non-metal in Group 2",
+     "correct": false
+    },
+    {
+     "text": "Two outer electrons put it in Group 2, among the metals",
+     "correct": true
+    }
+   ],
+   "explanation": "Two outer electrons place magnesium in Group 2, on the left of the table, where elements lose electrons to form positive ions."
+  },
+  {
+   "id": "chemistry__4.2.1-q01",
+   "stem": "The specification describes covalent bonding in terms of which particles?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "ions which have swapped electron pairs",
+     "correct": false
+    },
+    {
+     "text": "atoms sharing delocalised electrons",
+     "correct": false
+    },
+    {
+     "text": "atoms which share pairs of electrons",
+     "correct": true
+    },
+    {
+     "text": "electrons moving from atom to atom",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the specification's wording: for covalent bonding the particles are atoms which share pairs of electrons."
+  },
+  {
+   "id": "chemistry__4.1.2-q08",
+   "stem": "Mendeleev left gaps in his periodic table. Why did he do this?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "He expected undiscovered elements to fill them",
+     "correct": true
+    },
+    {
+     "text": "He believed that no element could ever exist there",
+     "correct": false
+    },
+    {
+     "text": "He thought those places in nature were forever empty",
+     "correct": false
+    },
+    {
+     "text": "He was unsure of several measured atomic weights",
+     "correct": false
+    }
+   ],
+   "explanation": "Mendeleev overcame some of the problems by leaving gaps for elements he thought had not yet been discovered."
+  },
+  {
+   "id": "chemistry__4.1.2-q14",
+   "stem": "Why does magnesium react to form Mg2+ ions while chlorine reacts to form Cl- ions?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium loses its two outer electrons; chlorine gains one",
+     "correct": true
+    },
+    {
+     "text": "Magnesium gains six electrons and chlorine loses seven",
+     "correct": false
+    },
+    {
+     "text": "Magnesium has more protons than chlorine has in total",
+     "correct": false
+    },
+    {
+     "text": "Magnesium has outer electrons it readily gives away",
+     "correct": false
+    }
+   ],
+   "explanation": "Reactions follow the arrangement of electrons: an atom with few outer electrons loses them, one with a nearly full shell gains."
+  },
+  {
+   "id": "chemistry__4.2.1-q31",
+   "stem": "In terms of electrostatic forces, what is a covalent bond?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "attraction between the shared pair and both nuclei",
+     "correct": true
+    },
+    {
+     "text": "attraction between the two positive nuclei",
+     "correct": false
+    },
+    {
+     "text": "attraction between ions and delocalised electrons",
+     "correct": false
+    },
+    {
+     "text": "an electron moving from one atom to the other",
+     "correct": false
+    }
+   ],
+   "explanation": "The shared pair of electrons is attracted to the nuclei of both bonded atoms, and that attraction is the bond."
+  }
+ ]
+}

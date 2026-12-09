@@ -1,0 +1,185 @@
+{
+ "id": "gcse-combined-science-w42",
+ "title": "Biology — Reproduction",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "4.6.1.1 to 4.6.1.2",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: biology__4.6.1-c33 bank term, first sentence of the bank's definition; biology__4.6.1-c16 bank term, first sentence of the bank's definition; biology__4.6.1-c06 bank term, first sentence of the bank's definition; biology__4.6.1-c02 bank term, first sentence of the bank's definition. Questions: biology__4.6.1-q01, biology__4.6.1-q04, biology__4.6.1-q02, biology__4.6.1-q05, biology__4.6.1-q03, biology__4.6.1-q06.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "biology__4.6.1-c33",
+    "label": "Genotype",
+    "symbol": "Genotype",
+    "clue": "The alleles present in an organism."
+   },
+   {
+    "id": "biology__4.6.1-c16",
+    "label": "Genome",
+    "symbol": "Genome",
+    "clue": "The entire genetic material of an organism."
+   },
+   {
+    "id": "biology__4.6.1-c06",
+    "label": "Clone",
+    "symbol": "Clone",
+    "clue": "An offspring that is genetically identical to its parent."
+   },
+   {
+    "id": "biology__4.6.1-c02",
+    "label": "Mitosis",
+    "symbol": "Mitosis",
+    "clue": "The type of cell division that leads to identical cells being formed."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "biology__4.6.1-q01",
+   "stem": "Which statement describes the cells formed by meiosis?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They are all genetically identical to each other.",
+     "correct": false
+    },
+    {
+     "text": "They differ genetically from each other.",
+     "correct": true
+    },
+    {
+     "text": "There are two of them formed from the parent cell.",
+     "correct": false
+    },
+    {
+     "text": "They each hold the full number of chromosomes.",
+     "correct": false
+    }
+   ],
+   "explanation": "Meiosis leads to non-identical cells being formed: all gametes are genetically different from each other."
+  },
+  {
+   "id": "biology__4.6.1-q04",
+   "stem": "A cell in the reproductive organ of a mouse divides to form gametes. What is the result?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Only two cells form, both genetically different.",
+     "correct": false
+    },
+    {
+     "text": "Four cells form by mitosis, and all are genetically identical.",
+     "correct": false
+    },
+    {
+     "text": "Four cells form by meiosis, all genetically different.",
+     "correct": true
+    },
+    {
+     "text": "Four cells form by meiosis, all genetically identical now.",
+     "correct": false
+    }
+   ],
+   "explanation": "Cells in reproductive organs divide by meiosis; the cell divides twice to form four gametes, all genetically different from each other."
+  },
+  {
+   "id": "biology__4.6.1-q02",
+   "stem": "Which statement about sexual reproduction in a flowering plant is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "In plants, the gametes made by meiosis are all identical cells.",
+     "correct": false
+    },
+    {
+     "text": "In plants, pollen and egg cells fuse, mixing genetic information.",
+     "correct": true
+    },
+    {
+     "text": "In plants, one parent's gametes fuse without a second parent.",
+     "correct": false
+    },
+    {
+     "text": "In plants, the gametes are made by mitosis in flower organs.",
+     "correct": false
+    }
+   ],
+   "explanation": "Sexual reproduction involves the joining (fusion) of male and female gametes, which in flowering plants are pollen and egg cells, and there is mixing of genetic information."
+  },
+  {
+   "id": "biology__4.6.1-q05",
+   "stem": "A body cell of a species contains 20 chromosomes. What happens to chromosome number during reproduction?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Meiosis gives gametes with 20; fertilisation reduces to 10.",
+     "correct": false
+    },
+    {
+     "text": "Meiosis gives gametes with 10; fertilisation restores 20.",
+     "correct": true
+    },
+    {
+     "text": "Meiosis gives two gametes of 10; fertilisation gives 20.",
+     "correct": false
+    },
+    {
+     "text": "Meiosis gives gametes with 20; fertilisation gives 40.",
+     "correct": false
+    }
+   ],
+   "explanation": "Meiosis halves the number of chromosomes in gametes, so each gamete has a single set of 10, and fertilisation restores the full number of 20."
+  },
+  {
+   "id": "biology__4.6.1-q03",
+   "stem": "Which statement describes asexual reproduction?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "One parent is involved and meiosis forms identical cells.",
+     "correct": false
+    },
+    {
+     "text": "One parent is involved and its gametes fuse together.",
+     "correct": false
+    },
+    {
+     "text": "One parent is involved and the offspring show variation.",
+     "correct": false
+    },
+    {
+     "text": "One parent is involved and only mitosis takes place.",
+     "correct": true
+    }
+   ],
+   "explanation": "Asexual reproduction involves only one parent, no fusion of gametes, and only mitosis, so the offspring are genetically identical clones."
+  },
+  {
+   "id": "biology__4.6.1-q06",
+   "stem": "What happens after two gametes join at fertilisation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The new cell divides by meiosis, then cells differentiate.",
+     "correct": false
+    },
+    {
+     "text": "The new cell divides by mitosis and then forms four gametes.",
+     "correct": false
+    },
+    {
+     "text": "The new cell divides by mitosis and cells differentiate.",
+     "correct": true
+    },
+    {
+     "text": "The new cell has half the chromosome number of gametes.",
+     "correct": false
+    }
+   ],
+   "explanation": "Gametes join at fertilisation to restore the normal number of chromosomes; the new cell divides by mitosis, the number of cells increases, and as the embryo develops cells differentiate."
+  }
+ ]
+}

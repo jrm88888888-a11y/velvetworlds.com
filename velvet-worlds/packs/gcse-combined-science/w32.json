@@ -1,0 +1,329 @@
+{
+ "id": "gcse-combined-science-w32",
+ "title": "Review: Biology — Communicable diseases",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "4.3.1.1 to 4.3.1.9",
+ "kind": "review",
+ "termsFrom": "",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: biology__4.3.1-c03 bank term, first sentence of the bank's definition; biology__4.3.1-c25 bank term, first sentence of the bank's definition; biology__4.3.1-c12 bank term, first sentence of the bank's definition; biology__4.3.1-c20 bank term, first sentence of the bank's definition. Questions: biology__4.3.1-q01, biology__4.3.1-q05, biology__4.3.1-q02, biology__4.3.1-q03, biology__4.3.1-q07, biology__4.3.1-q10, biology__4.3.1-q12, biology__4.3.1-q17, biology__4.3.1-q04, biology__4.3.1-q08, biology__4.3.1-q09, biology__4.3.1-q11. The matching task revisits terms from the worlds it reviews, in a new mix. Some questions repeat from the worlds it reviews.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "biology__4.3.1-c03",
+    "label": "toxin",
+    "symbol": "toxin",
+    "clue": "A poison that bacteria may produce."
+   },
+   {
+    "id": "biology__4.3.1-c25",
+    "label": "clinical trial",
+    "symbol": "clinical trial",
+    "clue": "The stage of drug development that uses healthy volunteers and patients."
+   },
+   {
+    "id": "biology__4.3.1-c12",
+    "label": "vector",
+    "symbol": "vector",
+    "clue": "An organism that carries a pathogen from one host to another without being the pathogen itself."
+   },
+   {
+    "id": "biology__4.3.1-c20",
+    "label": "antibiotic",
+    "symbol": "antibiotic",
+    "clue": "A medicine, such as penicillin, that helps to cure bacterial disease by killing infective bacteria inside the body."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "biology__4.3.1-q01",
+   "stem": "What is a pathogen?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A bacterium that causes an infectious disease",
+     "correct": false
+    },
+    {
+     "text": "A poison that damages tissues and makes us ill",
+     "correct": false
+    },
+    {
+     "text": "A microorganism that lives inside the body cells",
+     "correct": false
+    },
+    {
+     "text": "A microorganism that causes an infectious disease",
+     "correct": true
+    }
+   ],
+   "explanation": "Pathogens are microorganisms that cause infectious disease. They may be viruses, bacteria, protists or fungi, and may infect plants or animals."
+  },
+  {
+   "id": "biology__4.3.1-q05",
+   "stem": "How is the spread of salmonella food poisoning controlled in the UK?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "People are vaccinated against salmonella",
+     "correct": false
+    },
+    {
+     "text": "Poultry are vaccinated against salmonella",
+     "correct": true
+    },
+    {
+     "text": "Poultry are treated with strong antibiotics",
+     "correct": false
+    },
+    {
+     "text": "People are given painkillers to cure it",
+     "correct": false
+    }
+   ],
+   "explanation": "Salmonella food poisoning is spread by bacteria ingested in food, and in the UK poultry are vaccinated against salmonella to control the spread."
+  },
+  {
+   "id": "biology__4.3.1-q02",
+   "stem": "Purple and black spots have appeared on the leaves of a rose bush in a garden. How is this disease most likely to reach the other rose bushes in the garden?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "By insects moving between the plants",
+     "correct": false
+    },
+    {
+     "text": "By direct contact between their leaves",
+     "correct": false
+    },
+    {
+     "text": "By toxins moving through the wet soil",
+     "correct": false
+    },
+    {
+     "text": "By water or wind in the environment",
+     "correct": true
+    }
+   ],
+   "explanation": "Rose black spot is a fungal disease that is spread in the environment by water or wind, so it can cross the gap between plants that never touch."
+  },
+  {
+   "id": "biology__4.3.1-q03",
+   "stem": "What kind of pathogen causes malaria?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A protist spread to humans by mosquitos",
+     "correct": true
+    },
+    {
+     "text": "A bacterium spread to humans by mosquitos",
+     "correct": false
+    },
+    {
+     "text": "A mosquito that bites and infects humans",
+     "correct": false
+    },
+    {
+     "text": "A virus that reproduces in human cells",
+     "correct": false
+    }
+   ],
+   "explanation": "The pathogens that cause malaria are protists, and the malarial protist has a life cycle that includes the mosquito."
+  },
+  {
+   "id": "biology__4.3.1-q07",
+   "stem": "Bacteria in the blood are releasing toxins. Which action of the white blood cells deals with those toxins?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The making of antibodies",
+     "correct": false
+    },
+    {
+     "text": "The engulfing of bacteria",
+     "correct": false
+    },
+    {
+     "text": "The production of antitoxins",
+     "correct": true
+    },
+    {
+     "text": "The production of stomach acid",
+     "correct": false
+    }
+   ],
+   "explanation": "White blood cells help to defend against pathogens by antitoxin production, and antitoxins counteract the toxins that bacteria produce."
+  },
+  {
+   "id": "biology__4.3.1-q10",
+   "stem": "A large proportion of the population in a town is vaccinated against measles. What is the effect on the people in that town who are not vaccinated?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They are equally likely to catch measles",
+     "correct": false
+    },
+    {
+     "text": "They are made immune to measles as well",
+     "correct": false
+    },
+    {
+     "text": "They are less likely to catch measles",
+     "correct": true
+    },
+    {
+     "text": "They must be given antibiotics instead",
+     "correct": false
+    }
+   ],
+   "explanation": "The spread of pathogens can be reduced by immunising a large proportion of the population, so an unvaccinated person is less likely to meet the measles virus."
+  },
+  {
+   "id": "biology__4.3.1-q12",
+   "stem": "The use of antibiotics greatly reduced deaths from infectious bacterial diseases, but some bacterial infections are now much harder to treat. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Patients have grown resistant to antibiotics",
+     "correct": false
+    },
+    {
+     "text": "Antibiotics have started to kill the viruses too",
+     "correct": false
+    },
+    {
+     "text": "Bacteria now reproduce inside human cells",
+     "correct": false
+    },
+    {
+     "text": "Resistant strains of bacteria have emerged",
+     "correct": true
+    }
+   ],
+   "explanation": "The emergence of strains resistant to antibiotics is of great concern, because those strains are not killed by the antibiotic that once cured the disease."
+  },
+  {
+   "id": "biology__4.3.1-q17",
+   "stem": "Why must new medical drugs be tested and trialled before they are used?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "To check they are safe and effective",
+     "correct": true
+    },
+    {
+     "text": "To check they kill bacterial pathogens",
+     "correct": false
+    },
+    {
+     "text": "To check they cure the illness",
+     "correct": false
+    },
+    {
+     "text": "To check patients cannot resist drugs",
+     "correct": false
+    }
+   ],
+   "explanation": "New medical drugs have to be tested and trialled before being used to check that they are safe and effective, which is why they are extensively tested for toxicity, efficacy and dose."
+  },
+  {
+   "id": "biology__4.3.1-q04",
+   "stem": "A health agency wants to reduce the number of malaria cases in a region. Which approach should it use?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Treating infected people with antibiotics",
+     "correct": false
+    },
+    {
+     "text": "Stopping mosquitos breeding and using nets",
+     "correct": true
+    },
+    {
+     "text": "Vaccinating whole populations against it",
+     "correct": false
+    },
+    {
+     "text": "Avoiding direct contact with infected people",
+     "correct": false
+    }
+   ],
+   "explanation": "The spread of malaria is controlled by preventing the vectors, mosquitos, from breeding and by using mosquito nets to avoid being bitten."
+  },
+  {
+   "id": "biology__4.3.1-q08",
+   "stem": "A pathogen gets past the body's non-specific defences and enters the body for the first time. What does the immune system do?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It produces toxins to kill the pathogen",
+     "correct": false
+    },
+    {
+     "text": "It tries to destroy the invading pathogen",
+     "correct": true
+    },
+    {
+     "text": "It develops resistance to the pathogen",
+     "correct": false
+    },
+    {
+     "text": "It waits to be given a vaccination",
+     "correct": false
+    }
+   ],
+   "explanation": "If a pathogen enters the body the immune system tries to destroy the pathogen, using phagocytosis, antibody production and antitoxin production."
+  },
+  {
+   "id": "biology__4.3.1-q09",
+   "stem": "What is introduced into the body during a vaccination?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Dead or inactive forms of a pathogen",
+     "correct": true
+    },
+    {
+     "text": "Ready-made antibodies from donors",
+     "correct": false
+    },
+    {
+     "text": "Live and active forms of a pathogen",
+     "correct": false
+    },
+    {
+     "text": "An antibiotic that kills pathogens",
+     "correct": false
+    }
+   ],
+   "explanation": "Vaccination involves introducing small quantities of dead or inactive forms of a pathogen into the body to stimulate the white blood cells to produce antibodies."
+  },
+  {
+   "id": "biology__4.3.1-q11",
+   "stem": "A patient has a viral infection and a painful sore throat. Which treatment is appropriate, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Antibiotics, which kill the pathogen",
+     "correct": false
+    },
+    {
+     "text": "Painkillers, which destroy the viruses",
+     "correct": false
+    },
+    {
+     "text": "Painkillers, which treat symptoms",
+     "correct": true
+    },
+    {
+     "text": "Antitoxins, which kill the pathogen",
+     "correct": false
+    }
+   ],
+   "explanation": "Painkillers and other medicines are used to treat the symptoms of disease but do not kill pathogens, so they are the appropriate treatment for the pain of a viral infection."
+  }
+ ]
+}

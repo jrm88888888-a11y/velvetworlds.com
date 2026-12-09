@@ -1,0 +1,354 @@
+{
+ "id": "gcse-combined-science-w48",
+ "title": "Biology — Variation and evolution",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "4.6.2.1 to 4.6.2.4",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: biology__4.6.2-c01 bank term, first sentence of the bank's definition; biology__4.6.2-c03 bank term, first sentence of the bank's definition; biology__4.6.2-c02 bank term, first sentence of the bank's definition; biology__4.6.2-c11 bank term, clue written for the game from the bank's definition. Questions: biology__4.6.2-q01, biology__4.6.2-q05, biology__4.6.2-q08, biology__4.6.2-q10, biology__4.6.2-q02, biology__4.6.2-q06, biology__4.6.2-q09, biology__4.6.2-q11, biology__4.6.2-q03, biology__4.6.2-q07, biology__4.6.2-q12, biology__4.6.2-q04, biology__4.6.2-q13.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "biology__4.6.2-c01",
+    "label": "Phenotype",
+    "symbol": "Phenotype",
+    "clue": "The characteristics of an organism."
+   },
+   {
+    "id": "biology__4.6.2-c03",
+    "label": "Mutation",
+    "symbol": "Mutation",
+    "clue": "A change in the DNA of an organism."
+   },
+   {
+    "id": "biology__4.6.2-c02",
+    "label": "Variation",
+    "symbol": "Variation",
+    "clue": "Differences in the characteristics of individuals in a population."
+   },
+   {
+    "id": "biology__4.6.2-c11",
+    "label": "Inbreeding",
+    "symbol": "Inbreeding",
+    "clue": "The mating of closely related individuals, which can leave their offspring prone to disease or inherited defects.",
+    "clueWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "biology__4.6.2-q01",
+   "stem": "Two plants grown from cuttings of the same parent plant are given different amounts of light. One grows much taller than the other. What does this difference show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The plants inherited different genes for their height",
+     "correct": false
+    },
+    {
+     "text": "The change in light has caused a mutation in one plant",
+     "correct": false
+    },
+    {
+     "text": "The environment has influenced the phenotype of the plants",
+     "correct": true
+    },
+    {
+     "text": "One plant has evolved to be taller in the brighter light",
+     "correct": false
+    }
+   ],
+   "explanation": "The genome and its interaction with the environment influence the development of the phenotype, so the different light conditions have produced different heights."
+  },
+  {
+   "id": "biology__4.6.2-q05",
+   "stem": "Which statement describes evolution?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A change in the characteristics of an animal during its lifetime",
+     "correct": false
+    },
+    {
+     "text": "A change in the inherited characteristics of a population over time",
+     "correct": true
+    },
+    {
+     "text": "A change in appearance that makes a population a new species",
+     "correct": false
+    },
+    {
+     "text": "The growth of the characteristics that organisms need most",
+     "correct": false
+    }
+   ],
+   "explanation": "Evolution is a change in the inherited characteristics of a population over time through a process of natural selection."
+  },
+  {
+   "id": "biology__4.6.2-q08",
+   "stem": "A farmer chooses the cows that produce the most milk and breeds them together. From their offspring he again breeds those that produce the most milk, and he repeats this for many generations. Which statement about this process is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is natural selection, as the best cows survive and breed",
+     "correct": false
+    },
+    {
+     "text": "It is genetic engineering, as the genome is being modified",
+     "correct": false
+    },
+    {
+     "text": "It is selective breeding, as the farmer chose the parents",
+     "correct": true
+    },
+    {
+     "text": "It was complete once the first chosen cows had been bred",
+     "correct": false
+    }
+   ],
+   "explanation": "Selective breeding is the process by which humans breed animals for particular genetic characteristics, here the useful characteristic of producing more milk."
+  },
+  {
+   "id": "biology__4.6.2-q10",
+   "stem": "What happens in genetic engineering?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A gene is transferred into the cells of another organism",
+     "correct": true
+    },
+    {
+     "text": "Parents with the desired characteristic are bred together",
+     "correct": false
+    },
+    {
+     "text": "Cells from one organism are grown into identical copies",
+     "correct": false
+    },
+    {
+     "text": "A faulty gene in a patient is fixed to cure a disorder",
+     "correct": false
+    }
+   ],
+   "explanation": "Genes from the chromosomes of humans and other organisms can be 'cut out' and transferred to cells of other organisms, modifying the genome."
+  },
+  {
+   "id": "biology__4.6.2-q02",
+   "stem": "Which of these describes the causes of variation between individuals in a population?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Inherited genes, the conditions of development, or both",
+     "correct": true
+    },
+    {
+     "text": "Inherited genes alone, which are passed on by the parents",
+     "correct": false
+    },
+    {
+     "text": "Mutations that are produced by a change in the environment",
+     "correct": false
+    },
+    {
+     "text": "Mutations alone, because every one changes the phenotype",
+     "correct": false
+    }
+   ],
+   "explanation": "Variation may be due to the genes they have inherited, the conditions in which they have developed, or a combination of genes and the environment."
+  },
+  {
+   "id": "biology__4.6.2-q06",
+   "stem": "In a beetle population most beetles are pale and a few are dark. The tree bark the beetles live on becomes darker, so birds find the pale beetles more easily. After many generations most of the beetles are dark. Which statement explains this?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The beetles developed a darker colour because they needed it",
+     "correct": false
+    },
+    {
+     "text": "Each pale beetle became darker as the tree bark grew darker",
+     "correct": false
+    },
+    {
+     "text": "The darker bark caused the mutations that made beetles darker",
+     "correct": false
+    },
+    {
+     "text": "Dark beetles survived to breed and passed on their variant",
+     "correct": true
+    }
+   ],
+   "explanation": "Natural selection acts on variants that give rise to phenotypes best suited to their environment, and those beetles pass the genes on to the next generation."
+  },
+  {
+   "id": "biology__4.6.2-q09",
+   "stem": "Which statement about selective breeding is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It removes inherited defects from the breeds produced",
+     "correct": false
+    },
+    {
+     "text": "It happens in the wild without human choice",
+     "correct": false
+    },
+    {
+     "text": "It can lead to inbreeding in the breeds it produces",
+     "correct": true
+    },
+    {
+     "text": "It adds a new gene from another organism to the offspring",
+     "correct": false
+    }
+   ],
+   "explanation": "Selective breeding can lead to 'inbreeding' where some breeds are particularly prone to disease or inherited defects."
+  },
+  {
+   "id": "biology__4.6.2-q11",
+   "stem": "Which statement about the uses of genetic engineering is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Bacterial cells have been genetically engineered to make human insulin",
+     "correct": true
+    },
+    {
+     "text": "Tissue culture is used to add genes to bacterial cells",
+     "correct": false
+    },
+    {
+     "text": "Inherited disorders are now cured using genetic modification",
+     "correct": false
+    },
+    {
+     "text": "Crops are engineered by breeding the best plants together",
+     "correct": false
+    }
+   ],
+   "explanation": "Bacterial cells have been genetically engineered to produce useful substances such as human insulin to treat diabetes."
+  },
+  {
+   "id": "biology__4.6.2-q03",
+   "stem": "All variants arise from mutations. Which statement about mutations and phenotype is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Most mutations lead to a change in the phenotype",
+     "correct": false
+    },
+    {
+     "text": "Most mutations have no effect on the phenotype",
+     "correct": true
+    },
+    {
+     "text": "Mutations happen only when the environment changes",
+     "correct": false
+    },
+    {
+     "text": "Mutations build up in an organism during its life",
+     "correct": false
+    }
+   ],
+   "explanation": "Most variants have no effect on the phenotype, some influence phenotype and very few determine phenotype."
+  },
+  {
+   "id": "biology__4.6.2-q07",
+   "stem": "Two populations of one species have been separated for a very long time and now look very different. What must be shown before they are classed as two new species?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "That their phenotypes are different enough to tell apart",
+     "correct": false
+    },
+    {
+     "text": "That each population has developed the features that it needs",
+     "correct": false
+    },
+    {
+     "text": "That the individuals have changed during their own lifetimes",
+     "correct": false
+    },
+    {
+     "text": "That they can no longer produce fertile offspring together",
+     "correct": true
+    }
+   ],
+   "explanation": "Two new species have formed when the populations are so different in phenotype that they can no longer interbreed to produce fertile offspring."
+  },
+  {
+   "id": "biology__4.6.2-q12",
+   "stem": "Which statement about genetically modified (GM) crops is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "GM crops generally produce lower yields than other food crops",
+     "correct": false
+    },
+    {
+     "text": "GM crops are grown from cells taken from one parent plant",
+     "correct": false
+    },
+    {
+     "text": "GM crops may affect wild flower and insect populations",
+     "correct": true
+    },
+    {
+     "text": "GM crops are used to treat inherited disorders in patients",
+     "correct": false
+    }
+   ],
+   "explanation": "Concerns about GM crops include the effect on populations of wild flowers and insects, and some people feel the effects on human health have not been fully explored."
+  },
+  {
+   "id": "biology__4.6.2-q04",
+   "stem": "A mutation produces a new phenotype in a population. The environment then changes, and the new phenotype is suited to the new conditions. What is the likely result?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "More mutations of this type occur in the population",
+     "correct": false
+    },
+    {
+     "text": "A relatively rapid change in the species can take place",
+     "correct": true
+    },
+    {
+     "text": "Each organism changes to the new phenotype in its lifetime",
+     "correct": false
+    },
+    {
+     "text": "The organisms develop the new phenotype that they need",
+     "correct": false
+    }
+   ],
+   "explanation": "If the new phenotype is suited to an environmental change it can lead to a relatively rapid change in the species."
+  },
+  {
+   "id": "biology__4.6.2-q13",
+   "stem": "Which statement describes the main steps in the process of genetic engineering?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "Enzymes isolate the gene, which a vector puts into cells",
+     "correct": true
+    },
+    {
+     "text": "Enzymes cut out the gene and carry it into the cells",
+     "correct": false
+    },
+    {
+     "text": "Cells are taken from an organism and grown into copies",
+     "correct": false
+    },
+    {
+     "text": "The best parent organisms are bred to combine genes",
+     "correct": false
+    }
+   ],
+   "explanation": "Enzymes are used to isolate the required gene, this gene is inserted into a vector, usually a bacterial plasmid or a virus, and the vector is used to insert the gene into the required cells at an early stage of their development."
+  }
+ ]
+}

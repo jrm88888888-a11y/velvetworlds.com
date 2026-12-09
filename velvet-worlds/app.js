@@ -146,14 +146,14 @@
   var PACKS = BASE + "packs/", PACKS_V = "20261122c", LS_COURSE = "vw-course", LS_WINS = "vw-wins";
   var LEVELS = [
     { id: "ks3", label: "KS3", subjects: { chemistry: "ks3-science" }, note: "Chemistry topics only so far." },
-    { id: "gcse", label: "GCSE", subjects: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics" }, boards: [["aqa", "AQA"], ["other", "Another board"]], tiers: [["foundation", "Foundation"], ["higher", "Higher"]],
+    { id: "gcse", label: "GCSE", subjects: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics", "combined-science": "gcse-combined-science" }, boards: [["aqa", "AQA"], ["other", "Another board"]], tiers: [["foundation", "Foundation"], ["higher", "Higher"]],
       note: "These questions follow the AQA specifications. Much of the content is shared with other boards, but some of it will differ from yours." },
     { id: "ib", label: "IB Diploma", subjects: { biology: "ib-biology", chemistry: "ib-chemistry", physics: "ib-physics" }, tiers: [["foundation", "SL"], ["higher", "HL"]] },
     { id: "alevel", label: "A-level", subjects: { biology: "alevel-biology", chemistry: "alevel-chemistry", physics: "alevel-physics" }, boardLibs: true,
       boards: [["aqa", "AQA"], ["ocr", "OCR A"], ["edexcel", "Edexcel"], ["eduqas", "Eduqas"], ["ccea", "CCEA"]] },   // one library per board: alevel-<subject>-<board>
     { id: "ap", label: "AP", subjects: { biology: "ap-biology", chemistry: "ap-chemistry", "physics-1": "ap-physics-1", "physics-2": "ap-physics-2", "physics-c-mechanics": "ap-physics-c-mechanics", "physics-c-em": "ap-physics-c-em" } }
   ];
-  var SUBJECT_NAMES = { biology: "Biology", chemistry: "Chemistry", physics: "Physics", "physics-1": "Physics 1", "physics-2": "Physics 2", "physics-c-mechanics": "Physics C: Mechanics", "physics-c-em": "Physics C: E&M" };
+  var SUBJECT_NAMES = { biology: "Biology", chemistry: "Chemistry", physics: "Physics", "combined-science": "Combined Science", "physics-1": "Physics 1", "physics-2": "Physics 2", "physics-c-mechanics": "Physics C: Mechanics", "physics-c-em": "Physics C: E&M" };
   var LS_STARS = "vw-stars";   // the best grade (1 bronze, 2 silver, 3 gold) per course library and world, on this device; levels 2 and 3 under "world.2" and "world.3"
   /* Levels (19 Nov 2026): a world has up to three levels, one star for each, and the star is bronze, silver or gold.
      VW_LEVELS lists the worlds whose levels 2 and 3 are built, with the kind of challenge of each (the game's
@@ -196,6 +196,10 @@
     "13": { title: "Electrolysis and extracting aluminium", spec: "4.4.3.3", pieces: 5, questions: 12 }, "14": { title: "Covalent bonding", spec: "4.2.1.4", pieces: 4, questions: 15 }
   };
   function placesOf(n) { return WORLD_PLACES[String(n)] || 4; }
+  /* Combined Science: Trilogy (9 Dec 2026): one library, gcse-combined-science, whose worlds rotate biology, chemistry and physics.
+     The science of the pack being played is read from its Trilogy section (4 biology, 5 chemistry, 6 physics), for the hero's subject lines. */
+  var COMBINED_LIB = "gcse-combined-science";
+  function scienceOf() { if (courseLib() !== COMBINED_LIB) return ""; var m = curPack && /^[456]/.exec(String(curPack.specRef || "")); return m ? { "4": "biology", "5": "chemistry", "6": "physics" }[m[0]] : "chemistry"; }
   function specKey(s) { return String(s).split(/[^0-9]+/).filter(Boolean).slice(0, 6).map(function (x) { return ("0000" + x).slice(-4); }).join("."); }   // "4.2.3" sorts between 4.2.1.4 and 4.3.1.2
   function ownTopicId(n) { var wi = WORLD_INFO[String(n)]; return (courseLib() === BAKED_LIB && wi && wi.spec ? "b" : "w") + n; }
   /* The unit topics of the chosen course, in specification order: [{ id, n, title, spec, pieces, task, file, questions, lessons }].
@@ -214,6 +218,7 @@
         out.push({ id: "b" + k, n: +k, title: t.title, spec: t.spec, pieces: t.pieces, task: "order", file: "baked-w" + k + ".json", questions: t.questions, lessons: (courseIndex.bakedLessons && courseIndex.bakedLessons[k]) || [] }); });
       out.sort(function (a, b) { var x = specKey(a.spec), y = specKey(b.spec); return x < y ? -1 : x > y ? 1 : (a.task === b.task ? a.n - b.n : a.task === "order" ? -1 : 1); });
     }
+    if (courseLib() === COMBINED_LIB) out.sort(function (a, b) { var x = specKey(a.spec), y = specKey(b.spec); return x < y ? -1 : x > y ? 1 : a.n - b.n; });   // biology, then chemistry, then physics
     return out;
   }
   function chosenTopic() { var id = lsGet(LS_TOPIC, {})[courseLib()], l = id ? topicList() : []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
@@ -501,6 +506,7 @@
     if (lv.boards) h += '<h3>Exam board</h3><div class="row">' + lv.boards.map(function (b) { return pick("board", b[0], b[1], b[0] === course.board); }).join("") + "</div>";
     if (lv.tiers) h += "<h3>" + (lv.id === "ib" ? "SL or HL" : "Tier") + '</h3><div class="row">' + lv.tiers.map(function (t) { return pick("tier", t[0], t[1], t[0] === course.tier); }).join("") + "</div>";
     if (lv.note && (lv.id !== "gcse" || course.board !== "aqa")) h += '<p class="soft">' + lv.note + "</p>";
+    if (courseLib() === COMBINED_LIB && courseIndex && !courseIndex.failed) h += '<p class="soft" id="combinedNote">Combined Science: Trilogy has ' + topicList().length + " topics so far. Not every part of the specification has one yet.</p>";   // 9 Dec 2026: 44 topics passed the review; the gaps are listed in _dev/velvet-worlds/combined-science-build/
     h += "<p><b>" + esc(courseName()) + ".</b> " + (courseIndex ? (courseIndex.failed && courseLib() !== BAKED_LIB ? "The list of worlds for this course could not be loaded. Check your connection and reload." : ready + " of the " + ids.length + " worlds built so far are ready for this course.") : "Checking which worlds are ready\u2026") + "</p>";
     return h + '<div class="row">' + btn("close", "Done", "go") + "</div>";
   }
@@ -1035,7 +1041,7 @@
   /* ---- starting the game ---- */
   /* The guns this account owns: the game lets the player change between them during a run (G, 1 to 9, the wheel). */
   function ownedWeapons() { return Object.keys(GAME_WEAPONS).concat(["blaster-supporter"]).filter(ownsWeapon); }
-  function startState() { var st = { blaster: picked(), weapons: ownedWeapons(), world: WORLD, level: LEVEL, collected: found(), friends: curFriends, subject: course.subject || "chemistry" }; if (curPack) st.pack = curPack;
+  function startState() { var st = { blaster: picked(), weapons: ownedWeapons(), world: WORLD, level: LEVEL, collected: found(), friends: curFriends, subject: scienceOf() || course.subject || "chemistry" }; if (curPack) st.pack = curPack;
     if (shopOn()) { st.items = carried(); st.boosts = boostsOn(); st.looks = looksInUse(); }   // the Shop: thrown items carried, boosts ticked, looks in use
     return st; }
   
@@ -1105,7 +1111,7 @@
       var amb = WORLD_AMBIENCE[WORLD], ambUrl = amb && BASE + "game/ambience/" + amb + ".ogg?v=" + VW_BUILD;
       if (amb) sizes[ambUrl] = VW_SIZES.ambience[amb] || 0;
       /* Voices (25 Nov 2026): this world's lines, the course subject's pool and the shared lines; the game reads them as voice-<part>.zip. */
-      var subj = ["chemistry", "physics", "biology"].indexOf(course.subject) >= 0 ? course.subject : "chemistry";
+      var subj = scienceOf() || (["chemistry", "physics", "biology"].indexOf(course.subject) >= 0 ? course.subject : "chemistry");
       var voiceParts = { world: "world-" + ("0" + WORLD).slice(-2), subject: "subject-" + subj, common: "common" };
       var voiceUrl = function (part) { return BASE + "game/voice/" + voiceParts[part] + ".zip?v=" + VW_BUILD; };
       Object.keys(voiceParts).forEach(function (part) { if (VW_SIZES.voice[voiceParts[part]]) sizes[voiceUrl(part)] = VW_SIZES.voice[voiceParts[part]]; });
