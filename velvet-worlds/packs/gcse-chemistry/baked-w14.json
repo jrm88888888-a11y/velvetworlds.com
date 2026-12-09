@@ -1,0 +1,395 @@
+{
+ "id": "aqa-gcse-chemistry-covalent-bonding",
+ "title": "Covalent bonding",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.2.1.4",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.2.1.json spec statements S27 (the molecules hydrogen chloride, water, ammonia and methane) and S28 (a line represents a single bond): HCl has 1 covalent bond, H2O 2, NH3 3, CH4 4; MCQs copied unchanged: 4.2.1.json 4.2.1.4: q20, q21, q22, q23, q24, q25, q26, q27, q28; 4.2.2.json 4.2.2.4: q20, q21, q22, q23, q24, q25)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these molecules in order of the number of covalent bonds in one molecule, fewest first.",
+  "items": [
+   {
+    "id": "hcl",
+    "label": "Hydrogen chloride, HCl",
+    "symbol": "HCl"
+   },
+   {
+    "id": "water",
+    "label": "Water, H2O",
+    "symbol": "H2O"
+   },
+   {
+    "id": "ammonia",
+    "label": "Ammonia, NH3",
+    "symbol": "NH3"
+   },
+   {
+    "id": "methane",
+    "label": "Methane, CH4",
+    "symbol": "CH4"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.1-q20",
+   "stem": "Water boils at 100 C. What does this tell you about the covalent bonds within a water molecule?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "they are weak, since water boils easily",
+     "correct": false
+    },
+    {
+     "text": "nothing; the bonds in it are strong",
+     "correct": true
+    },
+    {
+     "text": "they break when the water turns to steam",
+     "correct": false
+    },
+    {
+     "text": "they are weaker than ionic bonds are",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q21",
+   "stem": "Which of these substances consists of small molecules?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "NaCl, a short two-symbol formula",
+     "correct": false
+    },
+    {
+     "text": "SiO2, which looks just like CO2",
+     "correct": false
+    },
+    {
+     "text": "CH4, a compound of two non-metals",
+     "correct": true
+    },
+    {
+     "text": "MgO, a compound made of two elements",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q22",
+   "stem": "Poly(ethene) is a covalently bonded substance with very large molecules. What does that mean?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "its molecules are very large but separate",
+     "correct": true
+    },
+    {
+     "text": "it has a giant covalent structure like diamond",
+     "correct": false
+    },
+    {
+     "text": "the covalent bonds in it must be weaker",
+     "correct": false
+    },
+    {
+     "text": "it is a mixture of very many small molecules",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q23",
+   "stem": "Which pair of substances both have giant covalent structures?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "carbon dioxide and silicon dioxide, two oxides",
+     "correct": false
+    },
+    {
+     "text": "diamond and silicon dioxide, the named examples",
+     "correct": true
+    },
+    {
+     "text": "poly(ethene) and diamond, both very large",
+     "correct": false
+    },
+    {
+     "text": "sodium chloride and diamond, both giant",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q24",
+   "stem": "In the representation of a polymer, what does n stand for?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "a number you work out from the diagram",
+     "correct": false
+    },
+    {
+     "text": "the count of carbon atoms in the unit",
+     "correct": false
+    },
+    {
+     "text": "the simplest whole number ratio of atoms",
+     "correct": false
+    },
+    {
+     "text": "a large number of repeating units",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q25",
+   "stem": "How many shared pairs of electrons are there between the atoms in an oxygen molecule, O2?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "two, drawn as four electrons in the overlap",
+     "correct": true
+    },
+    {
+     "text": "one, since a covalent bond is one shared pair",
+     "correct": false
+    },
+    {
+     "text": "four, one for each electron in the overlap",
+     "correct": false
+    },
+    {
+     "text": "six, since each atom has six outer electrons",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q26",
+   "stem": "In the displayed formula of methane, what does each of the four lines represent?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "one electron passed from carbon to hydrogen",
+     "correct": false
+    },
+    {
+     "text": "two bonds, one from each atom's own electron",
+     "correct": false
+    },
+    {
+     "text": "a stick that holds the two atoms apart",
+     "correct": false
+    },
+    {
+     "text": "one single bond, that is one shared pair",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q27",
+   "stem": "What is a limitation of a two-dimensional displayed formula of a methane molecule?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "it shows the atoms at their true relative size",
+     "correct": false
+    },
+    {
+     "text": "it gives the ratio of atoms, not the number",
+     "correct": false
+    },
+    {
+     "text": "it does not show the real shape of the molecule",
+     "correct": true
+    },
+    {
+     "text": "it shows each bond as a single electron",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.1-q28",
+   "stem": "A model of ethene shows two black balls (carbon), four white balls (hydrogen) and six sticks. What is the molecular formula?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "CH2, the simplest whole number ratio",
+     "correct": false
+    },
+    {
+     "text": "C2H4, counting only the balls",
+     "correct": true
+    },
+    {
+     "text": "C2H6, one hydrogen for each stick",
+     "correct": false
+    },
+    {
+     "text": "C6H4, taking the sticks as carbons",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q20",
+   "stem": "Why are substances made of small molecules usually gases or liquids at room temperature?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Their covalent bonds are weak and break very easily",
+     "correct": false
+    },
+    {
+     "text": "Their molecules are light enough to float away",
+     "correct": false
+    },
+    {
+     "text": "There are no forces at all between the molecules",
+     "correct": false
+    },
+    {
+     "text": "Only weak forces hold the molecules together",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q21",
+   "stem": "When liquid water boils, what is overcome?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The covalent bonds between hydrogen and oxygen",
+     "correct": false
+    },
+    {
+     "text": "The intermolecular forces between the water molecules",
+     "correct": true
+    },
+    {
+     "text": "Both the covalent bonds and the forces between them",
+     "correct": false
+    },
+    {
+     "text": "The molecules split into hydrogen and oxygen",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q22",
+   "stem": "Which statement about a substance made of small molecules is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Covalent bonds are the weakest forces in the substance",
+     "correct": false
+    },
+    {
+     "text": "Intermolecular forces act inside each molecule",
+     "correct": false
+    },
+    {
+     "text": "Intermolecular forces are weaker than covalent bonds",
+     "correct": true
+    },
+    {
+     "text": "There are no forces at all between the molecules",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q23",
+   "stem": "Methane, CH4, boils at -162 degrees C while octane, C8H18, boils at 126 degrees C. Why is octane's boiling point so much higher?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Octane molecules are heavier, so they need more heat energy",
+     "correct": false
+    },
+    {
+     "text": "Octane has more covalent bonds that must be broken first",
+     "correct": false
+    },
+    {
+     "text": "Octane is a liquid, and liquids always boil high",
+     "correct": false
+    },
+    {
+     "text": "Its molecules are larger, so the forces are stronger",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q24",
+   "stem": "Why does liquid octane not conduct electricity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its molecules have no overall electric charge",
+     "correct": true
+    },
+    {
+     "text": "It has no metal atoms to carry the charge along",
+     "correct": false
+    },
+    {
+     "text": "Liquids are not able to conduct electricity at all",
+     "correct": false
+    },
+    {
+     "text": "Its electrons are locked inside the atoms themselves",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q25",
+   "stem": "The bonds inside a Cl2 molecule are strong, yet chlorine boils at -34 degrees C. Which statement explains this?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The strong covalent bonds break as the chlorine boils",
+     "correct": false
+    },
+    {
+     "text": "Some covalent bonds break and some are left whole",
+     "correct": false
+    },
+    {
+     "text": "Boiling only has to overcome weak forces between molecules",
+     "correct": true
+    },
+    {
+     "text": "Chlorine molecules have nothing holding them close",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

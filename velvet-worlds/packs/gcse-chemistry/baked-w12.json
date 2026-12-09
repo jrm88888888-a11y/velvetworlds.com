@@ -1,0 +1,256 @@
+{
+ "id": "aqa-gcse-chemistry-making-salts",
+ "title": "Metals, acids and making salts",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.4.2.1 and 4.4.2.3",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.4.2.json spec statements S15 (Required practical 1: a Bunsen burner to heat dilute acid; a water bath or electric heater to evaporate the solution), S12 (the solid is added to the acid until no more reacts and the excess solid is filtered off), S13 (salt solutions can be crystallised) and S14 (pure, dry samples); MCQs copied unchanged: 4.4.2.json 4.4.2.1: q01, q02, q04; 4.4.2.json 4.4.2.3: q17, q18, q19, q20, q21, q22)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put the steps for making a pure, dry sample of a soluble salt in order, first step first.",
+  "items": [
+   {
+    "id": "warm",
+    "label": "Warm the dilute acid",
+    "symbol": "Warm acid"
+   },
+   {
+    "id": "add",
+    "label": "Add the solid until no more reacts",
+    "symbol": "Add solid"
+   },
+   {
+    "id": "filter",
+    "label": "Filter off the excess solid",
+    "symbol": "Filter"
+   },
+   {
+    "id": "evaporate",
+    "label": "Evaporate the solution until crystals form",
+    "symbol": "Crystallise"
+   },
+   {
+    "id": "dry",
+    "label": "Dry the crystals",
+    "symbol": "Dry"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.4.2-q01",
+   "stem": "Dilute hydrochloric acid is added to a piece of magnesium ribbon. What are the products?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium chloride and hydrogen gas",
+     "correct": true
+    },
+    {
+     "text": "Magnesium chloride and water",
+     "correct": false
+    },
+    {
+     "text": "Magnesium chlorate plus hydrogen",
+     "correct": false
+    },
+    {
+     "text": "Magnesium chloride, water and CO₂",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q02",
+   "stem": "Pieces of magnesium, zinc, iron and copper are each added to dilute sulfuric acid. Only the copper gives no bubbles. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper does react, but far too slowly to spot",
+     "correct": false
+    },
+    {
+     "text": "Copper is too unreactive to release hydrogen",
+     "correct": true
+    },
+    {
+     "text": "Copper makes a salt and water but no gas",
+     "correct": false
+    },
+    {
+     "text": "Copper is a solid so acid cannot attack it",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q04",
+   "stem": "Iron filings are warmed with dilute hydrochloric acid. Which salt is formed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Iron(III) chloride, FeCl₃",
+     "correct": false
+    },
+    {
+     "text": "Iron(II) chlorate, Fe(ClO₃)₂",
+     "correct": false
+    },
+    {
+     "text": "Iron(III) chloride, Fe₂Cl₆",
+     "correct": false
+    },
+    {
+     "text": "Iron(II) chloride, FeCl₂",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q17",
+   "stem": "When making a soluble salt, why is the insoluble solid added to the acid until no more reacts?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "To be sure that all of the acid has been used up",
+     "correct": true
+    },
+    {
+     "text": "To make the reaction happen much more quickly",
+     "correct": false
+    },
+    {
+     "text": "To leave some spare acid to help crystals form",
+     "correct": false
+    },
+    {
+     "text": "To dissolve the solid completely in the acid",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q18",
+   "stem": "Which solid should be added to dilute sulfuric acid to prepare copper sulfate by this method?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper metal turnings",
+     "correct": false
+    },
+    {
+     "text": "Copper(II) oxide powder",
+     "correct": true
+    },
+    {
+     "text": "Sodium hydroxide solution",
+     "correct": false
+    },
+    {
+     "text": "Solid copper sulfate",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q19",
+   "stem": "After the excess solid has been filtered off, where is the salt?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Trapped in the residue left on the filter paper",
+     "correct": false
+    },
+    {
+     "text": "Split evenly between the residue and the filtrate",
+     "correct": false
+    },
+    {
+     "text": "Dissolved in the filtrate that passes through",
+     "correct": true
+    },
+    {
+     "text": "Lost as a gas while the mixture is filtered",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q20",
+   "stem": "Which sequence produces a pure, dry sample of a soluble salt from an insoluble base?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Filter the acid first, then add the solid oxide",
+     "correct": false
+    },
+    {
+     "text": "Add excess acid, filter it, then crystallise",
+     "correct": false
+    },
+    {
+     "text": "Add the solid, then boil the whole mixture dry",
+     "correct": false
+    },
+    {
+     "text": "Add excess solid, filter, then crystallise",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q21",
+   "stem": "How is a solution of a salt best turned into good crystals of the solid salt?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Boil the solution dry over a roaring flame",
+     "correct": false
+    },
+    {
+     "text": "Evaporate some water, then leave it to crystallise",
+     "correct": true
+    },
+    {
+     "text": "Add more water until crystals begin to appear",
+     "correct": false
+    },
+    {
+     "text": "Filter the warm solution through paper twice",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.2-q22",
+   "stem": "In Required practical 1, how is the salt solution evaporated once the excess solid has been filtered off?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "With a roaring Bunsen flame under the dish",
+     "correct": false
+    },
+    {
+     "text": "By filtering the solution through paper",
+     "correct": false
+    },
+    {
+     "text": "Using a water bath or an electric heater",
+     "correct": true
+    },
+    {
+     "text": "By adding a drying agent to the liquid",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "id": "aqa-gcse-chemistry-atomic-model",
+ "title": "The model of the atom",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.1.1.3",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/4.1.1.json (spec statements S18 to S23 for the order; MCQs for 4.1.1.3 and 4.1.1.7: q17, q18, q19, q20, q21, q22, q23, q24, q25, q41, q42, q43, q44, q45, q46)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these ideas about the atom in the order they were developed, earliest first.",
+  "items": [
+   {
+    "id": "spheres",
+    "label": "Tiny solid spheres",
+    "symbol": "Spheres"
+   },
+   {
+    "id": "pudding",
+    "label": "Plum pudding model",
+    "symbol": "Pudding"
+   },
+   {
+    "id": "nuclear",
+    "label": "Nuclear model",
+    "symbol": "Nucleus"
+   },
+   {
+    "id": "bohr",
+    "label": "Bohr's electron orbits",
+    "symbol": "Orbits"
+   },
+   {
+    "id": "protons",
+    "label": "Protons",
+    "symbol": "Protons"
+   },
+   {
+    "id": "neutrons",
+    "label": "Neutrons",
+    "symbol": "Neutrons"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "q17",
+   "stem": "Which statement about scientific models is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "New experimental evidence may lead to a model being replaced",
+     "correct": true
+    },
+    {
+     "text": "Once a model has been accepted it can no longer be changed",
+     "correct": false
+    },
+    {
+     "text": "A model changes when a scientist prefers a different idea",
+     "correct": false
+    },
+    {
+     "text": "A model that explains most results is never questioned",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q18",
+   "stem": "What were atoms thought to be like before the electron was discovered?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Tiny spheres with a nucleus in the middle",
+     "correct": false
+    },
+    {
+     "text": "Balls of negative charge holding protons",
+     "correct": false
+    },
+    {
+     "text": "Spheres with electrons in set orbits",
+     "correct": false
+    },
+    {
+     "text": "Tiny spheres that could not be divided",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q19",
+   "stem": "Which statement describes the plum pudding model of the atom?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A ball of negative charge with positive particles inside it",
+     "correct": false
+    },
+    {
+     "text": "A ball of positive charge with negative electrons embedded in it",
+     "correct": true
+    },
+    {
+     "text": "A small positive nucleus with electrons around the outside",
+     "correct": false
+    },
+    {
+     "text": "A solid sphere of matter that cannot be divided at all",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q20",
+   "stem": "What conclusion came from the results of the alpha particle scattering experiment?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The positive charge is spread evenly through the whole atom",
+     "correct": false
+    },
+    {
+     "text": "The atom is a solid ball of matter with no gaps in it",
+     "correct": false
+    },
+    {
+     "text": "Electrons in the atom deflect the alpha particles back",
+     "correct": false
+    },
+    {
+     "text": "The mass of an atom is concentrated at a charged centre",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q21",
+   "stem": "In the scattering experiment a few alpha particles were deflected straight back. Why did this change the atomic model?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It showed that the whole atom is filled with positive charge",
+     "correct": false
+    },
+    {
+     "text": "It showed that electrons are far heavier than was thought",
+     "correct": false
+    },
+    {
+     "text": "The plum pudding model could not explain such large deflections",
+     "correct": true
+    },
+    {
+     "text": "It proved that atoms are tiny spheres that cannot be split",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q22",
+   "stem": "What is the main difference between the plum pudding model and the nuclear model?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "In the nuclear model the mass and charge are in the nucleus",
+     "correct": true
+    },
+    {
+     "text": "In the plum pudding model the electrons orbit a small nucleus",
+     "correct": false
+    },
+    {
+     "text": "In the nuclear model the electrons are embedded in positive charge",
+     "correct": false
+    },
+    {
+     "text": "In the nuclear model the mass is spread evenly through the atom",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q23",
+   "stem": "What did Niels Bohr suggest, and how did his idea compare with experiment?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Electrons orbit at specific distances, and his calculations agreed with observations",
+     "correct": true
+    },
+    {
+     "text": "Electrons orbit at specific distances, but no experimental observations supported this",
+     "correct": false
+    },
+    {
+     "text": "The nucleus exists, and his calculations agreed with the observations",
+     "correct": false
+    },
+    {
+     "text": "Electrons deflect the alpha particles, and this matched results",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q24",
+   "stem": "What did later experiments show about the positive charge of a nucleus?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It can be divided into whole numbers of identical charges",
+     "correct": true
+    },
+    {
+     "text": "It is carried by one single particle found by James Chadwick",
+     "correct": false
+    },
+    {
+     "text": "It comes from the neutrons, which each carry a small charge",
+     "correct": false
+    },
+    {
+     "text": "It is spread evenly through the atom, not in a nucleus",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q25",
+   "stem": "What did the experimental work of James Chadwick provide evidence for?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Protons inside the nucleus, about 20 years after this was accepted",
+     "correct": false
+    },
+    {
+     "text": "Neutrons inside the nucleus, about 20 years after it was accepted",
+     "correct": true
+    },
+    {
+     "text": "Electrons, which had been found long before the nuclear model",
+     "correct": false
+    },
+    {
+     "text": "The nucleus itself, at the centre of every atom",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q41",
+   "stem": "In which order do electrons occupy the energy levels (shells) of an atom?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The outer shell is filled before the inner ones",
+     "correct": false
+    },
+    {
+     "text": "They spread out evenly between the shells",
+     "correct": false
+    },
+    {
+     "text": "The lowest available energy level is filled first",
+     "correct": true
+    },
+    {
+     "text": "The first shell takes eight electrons first",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q42",
+   "stem": "A magnesium atom has 12 electrons. Which electronic structure is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "2,8,1,1",
+     "correct": false
+    },
+    {
+     "text": "8,4",
+     "correct": false
+    },
+    {
+     "text": "3",
+     "correct": false
+    },
+    {
+     "text": "2,8,2",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q43",
+   "stem": "The electronic structure of sodium is 2,8,1. What does the final 1 tell you?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "There is one electron in the third energy level",
+     "correct": true
+    },
+    {
+     "text": "There is one electron in the innermost shell only",
+     "correct": false
+    },
+    {
+     "text": "One of the shells in the atom is completely full",
+     "correct": false
+    },
+    {
+     "text": "The last shell was filled up first of all",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q44",
+   "stem": "Why is the electronic structure of sodium 2,8,1 rather than 2,9?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The first energy level always holds eight electrons",
+     "correct": false
+    },
+    {
+     "text": "The second energy level holds only eight electrons",
+     "correct": true
+    },
+    {
+     "text": "The outer energy level is always filled up first of all",
+     "correct": false
+    },
+    {
+     "text": "The numbers are read from the outside of the atom inwards",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q45",
+   "stem": "A fluorine atom has 9 electrons. Which shell diagram is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "2 on the first ring and 7 on the second",
+     "correct": true
+    },
+    {
+     "text": "8 on the first ring and 1 on the second",
+     "correct": false
+    },
+    {
+     "text": "7 on the first ring and 2 on the second",
+     "correct": false
+    },
+    {
+     "text": "5 on the first ring and 4 on the second",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q46",
+   "stem": "A shell diagram is drawn with 4 electrons on the outer ring, 8 on the middle ring and 2 on the inner ring. Which electronic structure does it show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "2,8,4",
+     "correct": true
+    },
+    {
+     "text": "4,8,2",
+     "correct": false
+    },
+    {
+     "text": "8,4,2",
+     "correct": false
+    },
+    {
+     "text": "5,5,4",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "id": "aqa-gcse-chemistry-size-and-scale",
+ "title": "Size and scale: from the nucleus to dust",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.1.1.5 and 4.2.4.1",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.1.1.json spec statements S33 (radius of a nucleus about 1 x 10^-14 m) and S32 (radius of an atom about 0.1 nm), and 4.2.4.json S01 (nanoparticles 1 to 100 nm; fine particles 100 to 2500 nm; coarse particles 2.5 x 10^-6 m to 1 x 10^-5 m); MCQs copied unchanged: 4.1.1.json 4.1.1.5: q31, q32; 4.2.4.json 4.2.4.1: q03, q04, q05, q06, q07, q08)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these in order of size, smallest first.",
+  "items": [
+   {
+    "id": "nucleus",
+    "label": "Nucleus of an atom",
+    "symbol": "Nucleus"
+   },
+   {
+    "id": "atom",
+    "label": "Atom",
+    "symbol": "Atom"
+   },
+   {
+    "id": "nanoparticle",
+    "label": "Nanoparticle",
+    "symbol": "Nano"
+   },
+   {
+    "id": "fine",
+    "label": "Fine particle (PM2.5)",
+    "symbol": "Fine"
+   },
+   {
+    "id": "coarse",
+    "label": "Coarse particle (PM10, dust)",
+    "symbol": "Dust"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.1.1-q31",
+   "stem": "How does the radius of a nucleus compare with the radius of the atom?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Less than 1/10 000 of the radius of the atom",
+     "correct": true
+    },
+    {
+     "text": "About 1/10 of the radius of the whole atom",
+     "correct": false
+    },
+    {
+     "text": "About the same as the radius of the atom",
+     "correct": false
+    },
+    {
+     "text": "About half the radius of the whole atom",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.1.1-q32",
+   "stem": "An atom is imagined to be as wide as a sports stadium. On this scale, about how large is the nucleus?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About the size of the whole football pitch",
+     "correct": false
+    },
+    {
+     "text": "About the size of one of the stands",
+     "correct": false
+    },
+    {
+     "text": "About the size of a pea in the middle",
+     "correct": true
+    },
+    {
+     "text": "About the size of half the stadium",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q03",
+   "stem": "The side of a cube of a solid is decreased by a factor of 10. What happens to its surface area to volume ratio?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It decreases by a factor of ten",
+     "correct": false
+    },
+    {
+     "text": "It increases by one hundred times",
+     "correct": false
+    },
+    {
+     "text": "It increases by a factor of 10",
+     "correct": true
+    },
+    {
+     "text": "It stays the same, both fall",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q04",
+   "stem": "A cube of side 1 cm has a surface area to volume ratio of 6. What is the ratio for a cube of side 0.1 cm?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "6, unchanged by the cutting up",
+     "correct": false
+    },
+    {
+     "text": "600, a hundred times bigger than 6",
+     "correct": false
+    },
+    {
+     "text": "0.6, ten times less than before",
+     "correct": false
+    },
+    {
+     "text": "60, ten times the first cube",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q05",
+   "stem": "Nanoparticles of a metal can behave differently from a lump of the same metal. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They are a more reactive element than the metal",
+     "correct": false
+    },
+    {
+     "text": "They have a much higher surface area to volume ratio",
+     "correct": true
+    },
+    {
+     "text": "They are built from different atoms than the lump",
+     "correct": false
+    },
+    {
+     "text": "They each contain fewer than roughly ten atoms",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q06",
+   "stem": "A sun cream can be made using a metal oxide in bulk form or as nanoparticles of the same oxide. Compared with the bulk form, the mass of the nanoparticle form needed to protect the skin is:",
+   "tier": "both",
+   "options": [
+    {
+     "text": "larger, since each particle is so very tiny",
+     "correct": false
+    },
+    {
+     "text": "the same, because the oxide is unchanged",
+     "correct": false
+    },
+    {
+     "text": "smaller, as far more surface gets exposed",
+     "correct": true
+    },
+    {
+     "text": "larger, as less surface area is exposed",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q07",
+   "stem": "A typical atom has a diameter of about 0.1 nm. Roughly how many atoms would fit across a structure 1 nm wide?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About a thousand atoms wide",
+     "correct": false
+    },
+    {
+     "text": "About one hundred atoms",
+     "correct": false
+    },
+    {
+     "text": "One atom: 1 nm is one atom",
+     "correct": false
+    },
+    {
+     "text": "About ten atoms in a row",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.4-q08",
+   "stem": "A nanoparticle is 20 nm across. A typical atom is about 0.1 nm across. Roughly how many atoms lie along one edge of the nanoparticle?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About 20 atoms across",
+     "correct": false
+    },
+    {
+     "text": "About 200 atoms across",
+     "correct": true
+    },
+    {
+     "text": "About 2000 atoms across",
+     "correct": false
+    },
+    {
+     "text": "About 20 000 atoms across",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

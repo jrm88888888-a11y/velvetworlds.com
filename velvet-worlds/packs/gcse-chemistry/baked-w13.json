@@ -1,0 +1,328 @@
+{
+ "id": "aqa-gcse-chemistry-electrolysis-aluminium",
+ "title": "Electrolysis and extracting aluminium",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.4.3.3",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.4.3.json spec statements S07 (a molten mixture of aluminium oxide and cryolite), S01 (when melted, the ions are free to move), S02 (passing a current makes positive ions move to the negative electrode, where they are discharged, producing elements) and S04 (the metal is produced at the cathode); MCQs copied unchanged: 4.4.3.json 4.4.3.1: q01, q02, q03, q04; 4.4.3.json 4.4.3.2: q06, q07, q08; 4.4.3.json 4.4.3.3: q09, q10, q11, q12, q13)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put the steps in the extraction of aluminium in order, first step first.",
+  "items": [
+   {
+    "id": "melt",
+    "label": "Aluminium oxide is mixed with cryolite and melted",
+    "symbol": "Melt"
+   },
+   {
+    "id": "free",
+    "label": "The ions become free to move",
+    "symbol": "Free ions"
+   },
+   {
+    "id": "current",
+    "label": "An electric current is passed through the molten mixture",
+    "symbol": "Current"
+   },
+   {
+    "id": "move",
+    "label": "Aluminium ions move to the negative electrode",
+    "symbol": "Ions move"
+   },
+   {
+    "id": "metal",
+    "label": "Aluminium metal forms at the negative electrode",
+    "symbol": "Aluminium"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.4.3-q01",
+   "stem": "Solid lead bromide does not conduct electricity, but molten lead bromide does. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Melting changes the neutral atoms into charged ions",
+     "correct": false
+    },
+    {
+     "text": "Melting releases electrons that then carry the charge",
+     "correct": false
+    },
+    {
+     "text": "Melting frees the ions so they can move through the liquid",
+     "correct": true
+    },
+    {
+     "text": "Solid lead bromide contains no charged particles",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q02",
+   "stem": "Which of these can act as an electrolyte?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Sodium chloride dissolved in pure water",
+     "correct": true
+    },
+    {
+     "text": "Sodium chloride kept as a dry white solid",
+     "correct": false
+    },
+    {
+     "text": "A copper wire carrying an electric current",
+     "correct": false
+    },
+    {
+     "text": "Sugar dissolved in some warm water",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q03",
+   "stem": "During electrolysis, where do the positively charged ions move to?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "To the positive electrode, which attracts them",
+     "correct": false
+    },
+    {
+     "text": "To the anode, which is the negative electrode",
+     "correct": false
+    },
+    {
+     "text": "To the anode, where they give up electrons",
+     "correct": false
+    },
+    {
+     "text": "To the cathode, the negative electrode",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q04",
+   "stem": "Ions are discharged at the electrodes during electrolysis. What is produced?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "New compounds that build up on each electrode",
+     "correct": false
+    },
+    {
+     "text": "Elements, as the ions lose their charge",
+     "correct": true
+    },
+    {
+     "text": "The original compound, moved to the electrodes",
+     "correct": false
+    },
+    {
+     "text": "Electrons, which flow back out into the wire",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q06",
+   "stem": "What is seen at the anode when molten lead bromide is electrolysed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A silvery bead of molten lead collects on it",
+     "correct": false
+    },
+    {
+     "text": "Colourless oxygen gas bubbles away from it",
+     "correct": false
+    },
+    {
+     "text": "Bromide ions are given off as a brown gas",
+     "correct": false
+    },
+    {
+     "text": "Orange-brown bromine vapour is given off",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q07",
+   "stem": "Molten magnesium chloride is electrolysed. Which products are formed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium at the negative electrode and chlorine at the positive",
+     "correct": true
+    },
+    {
+     "text": "Chlorine at the negative electrode, magnesium at the positive",
+     "correct": false
+    },
+    {
+     "text": "Hydrogen at the negative electrode and chlorine at the positive",
+     "correct": false
+    },
+    {
+     "text": "Magnesium at the negative electrode and oxygen at the positive",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q08",
+   "stem": "Molten aluminium oxide is electrolysed. Which products are formed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Hydrogen at the cathode, oxygen at the anode",
+     "correct": false
+    },
+    {
+     "text": "Oxygen at the cathode with aluminium at the anode",
+     "correct": false
+    },
+    {
+     "text": "Aluminium at the cathode and oxygen at the anode",
+     "correct": true
+    },
+    {
+     "text": "Aluminium ions at the cathode, oxide ions at the anode",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q09",
+   "stem": "Why is aluminium extracted by electrolysis rather than by reduction with carbon?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Electrolysis is the cheaper of the two methods",
+     "correct": false
+    },
+    {
+     "text": "Carbon needs a higher temperature than the furnace reaches",
+     "correct": false
+    },
+    {
+     "text": "Aluminium is too reactive to be reduced by carbon",
+     "correct": true
+    },
+    {
+     "text": "Carbon would leave the metal much too impure to use",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q10",
+   "stem": "Why does extracting a metal by electrolysis use so much energy?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The ore must first be purified using costly chemicals",
+     "correct": false
+    },
+    {
+     "text": "Energy is needed to melt the compound and produce the current",
+     "correct": true
+    },
+    {
+     "text": "Electrolysis needs far more ore than reduction by carbon",
+     "correct": false
+    },
+    {
+     "text": "Most of the energy is used to mine the ore from the ground",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q11",
+   "stem": "In the manufacture of aluminium, what is the electrolyte and what is the positive electrode made of?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Aluminium oxide dissolved in warm water, with a steel anode",
+     "correct": false
+    },
+    {
+     "text": "Molten cryolite on its own, with an anode made of carbon",
+     "correct": false
+    },
+    {
+     "text": "Solid aluminium oxide packed around the carbon anode",
+     "correct": false
+    },
+    {
+     "text": "A molten mixture of aluminium oxide and cryolite, carbon anode",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q12",
+   "stem": "Why is cryolite mixed with the aluminium oxide?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It lowers the melting point, so less energy is needed",
+     "correct": true
+    },
+    {
+     "text": "It acts as a catalyst and speeds the process up",
+     "correct": false
+    },
+    {
+     "text": "It supplies all the aluminium ions that are discharged",
+     "correct": false
+    },
+    {
+     "text": "It stops the hot aluminium reacting with the air",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.3-q13",
+   "stem": "Why must the positive electrode in the aluminium cell be replaced continually?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Oxygen made there reacts with the carbon and wears it away",
+     "correct": true
+    },
+    {
+     "text": "The heat of the molten mixture slowly melts the carbon",
+     "correct": false
+    },
+    {
+     "text": "The carbon dissolves in the melt because it is positive",
+     "correct": false
+    },
+    {
+     "text": "Aluminium coats the carbon and stops it conducting",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

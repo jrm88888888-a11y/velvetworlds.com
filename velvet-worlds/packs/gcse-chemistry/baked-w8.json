@@ -1,0 +1,299 @@
+{
+ "id": "aqa-gcse-chemistry-oxidation-reduction",
+ "title": "Oxidation, reduction and extracting metals",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.4.1.3",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.4.1.json spec statements S11 (unreactive metals such as gold are found as the metal itself) and S12 (metals less reactive than carbon are extracted from their oxides by reduction with carbon; iron in authored q19), with 4.4.3.json S06 and S07 (electrolysis is used if the metal is too reactive to be extracted by reduction with carbon; aluminium); MCQs copied unchanged: 4.4.1.json 4.4.1.1: q01, q02, q03, q04; 4.4.1.json 4.4.1.3: q18, q19, q20, q21, q22, q23, q24)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these in order of reactivity, least reactive first. Use how each metal is obtained.",
+  "items": [
+   {
+    "id": "gold",
+    "label": "Gold (found as the metal itself)",
+    "symbol": "Au"
+   },
+   {
+    "id": "iron",
+    "label": "Iron (its oxide is reduced by carbon)",
+    "symbol": "Fe"
+   },
+   {
+    "id": "carbon",
+    "label": "Carbon",
+    "symbol": "C"
+   },
+   {
+    "id": "aluminium",
+    "label": "Aluminium (extracted by electrolysis)",
+    "symbol": "Al"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.4.1-q01",
+   "stem": "Magnesium ribbon is burned in air and a white powder is left behind. Which statement about the magnesium is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The magnesium gains oxygen, so the magnesium is oxidised.",
+     "correct": true
+    },
+    {
+     "text": "The magnesium gains oxygen, so it has been reduced.",
+     "correct": false
+    },
+    {
+     "text": "The magnesium and the oxygen are simply mixed.",
+     "correct": false
+    },
+    {
+     "text": "The magnesium is used up, so it must be reduced.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q02",
+   "stem": "Copper is heated in air and a black solid forms on the surface. What is the black solid and what has happened to the copper?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper oxide, though this is not an oxidation.",
+     "correct": false
+    },
+    {
+     "text": "Copper oxide; the copper has been oxidised.",
+     "correct": true
+    },
+    {
+     "text": "A mixture of copper and air joined on.",
+     "correct": false
+    },
+    {
+     "text": "Copper oxide; the copper has been reduced.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q03",
+   "stem": "In the reaction 2CuO + C -> 2Cu + CO2, which substance is reduced, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Carbon, because it gains oxygen in this.",
+     "correct": false
+    },
+    {
+     "text": "Copper oxide, because the mass falls.",
+     "correct": false
+    },
+    {
+     "text": "Copper oxide, because it loses oxygen.",
+     "correct": true
+    },
+    {
+     "text": "Carbon, since it removes the oxygen atoms.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q04",
+   "stem": "Which statement about oxidation and reduction in terms of oxygen is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Reduction is gain of oxygen; oxidation is loss of it.",
+     "correct": false
+    },
+    {
+     "text": "Reduction means the mass of the solid gets smaller.",
+     "correct": false
+    },
+    {
+     "text": "A reaction shows oxidation or reduction, never both.",
+     "correct": false
+    },
+    {
+     "text": "Oxidation is gain of oxygen; reduction is loss.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q18",
+   "stem": "Gold is found in the Earth as the metal itself rather than as a compound. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Gold was reduced by carbon deep underground long ago.",
+     "correct": false
+    },
+    {
+     "text": "Gold is unreactive, so it does not form compounds.",
+     "correct": true
+    },
+    {
+     "text": "Gold is very rare, so too little of it can react.",
+     "correct": false
+    },
+    {
+     "text": "Gold is so dense that it sinks below the ores.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q19",
+   "stem": "Iron oxide is heated with carbon and iron metal is obtained. Why does this method work for iron?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Iron is more reactive than the carbon.",
+     "correct": false
+    },
+    {
+     "text": "Carbon reduces every metal oxide.",
+     "correct": false
+    },
+    {
+     "text": "Iron is less reactive than carbon.",
+     "correct": true
+    },
+    {
+     "text": "The carbon melts the iron out of the ore.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q20",
+   "stem": "Which metal cannot be extracted from its oxide by reduction with carbon?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper, which is well below carbon.",
+     "correct": false
+    },
+    {
+     "text": "Zinc, since carbon cannot reduce it.",
+     "correct": false
+    },
+    {
+     "text": "Iron, whose ore must be melted first.",
+     "correct": false
+    },
+    {
+     "text": "Potassium, which is above carbon.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q21",
+   "stem": "What does the term reduction mean when a metal is obtained from its oxide?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The oxide loses its oxygen and metal is left behind.",
+     "correct": true
+    },
+    {
+     "text": "The oxide gains extra oxygen from the carbon.",
+     "correct": false
+    },
+    {
+     "text": "The mass of the solid in the furnace falls.",
+     "correct": false
+    },
+    {
+     "text": "The oxide melts and the metal simply runs out.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q22",
+   "stem": "A furnace is charged with lead(II) oxide and carbon. The reaction is 2PbO + C -> 2Pb + CO2. Which statement about this process is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Lead lies above carbon in the reactivity series.",
+     "correct": false
+    },
+    {
+     "text": "Lead is below carbon in the reactivity series.",
+     "correct": true
+    },
+    {
+     "text": "Carbon is reduced and lead oxide is oxidised.",
+     "correct": false
+    },
+    {
+     "text": "Only reduction occurs; nothing is oxidised.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q23",
+   "stem": "A student is told that a metal M is found in the Earth as its oxide and that M is obtained by heating that oxide with carbon. What can be deduced about M?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "M must be more reactive than carbon.",
+     "correct": false
+    },
+    {
+     "text": "M is just as unreactive as gold.",
+     "correct": false
+    },
+    {
+     "text": "M is less reactive than carbon is.",
+     "correct": true
+    },
+    {
+     "text": "M's reactivity does not matter at all.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.4.1-q24",
+   "stem": "In the reaction 2Fe2O3 + 3C -> 4Fe + 3CO2, which substance is oxidised?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Carbon, because it loses oxygen here.",
+     "correct": false
+    },
+    {
+     "text": "Iron oxide, because it gains oxygen.",
+     "correct": false
+    },
+    {
+     "text": "Iron oxide, because it loses its oxygen.",
+     "correct": false
+    },
+    {
+     "text": "Carbon, because it gains oxygen.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

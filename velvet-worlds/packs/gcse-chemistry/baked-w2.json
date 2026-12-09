@@ -1,0 +1,285 @@
+{
+ "id": "aqa-gcse-chemistry-noble-gases",
+ "title": "The noble gases",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.1.2.4",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/4.1.2.json (spec statement S19 for the order; MCQs for 4.1.2.1 and 4.1.2.4: q01, q02, q03, q04, q05, q15, q16, q17, q18, q29)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put the noble gases in order of boiling point, lowest first.",
+  "items": [
+   {
+    "id": "helium",
+    "label": "Helium",
+    "symbol": "He"
+   },
+   {
+    "id": "neon",
+    "label": "Neon",
+    "symbol": "Ne"
+   },
+   {
+    "id": "argon",
+    "label": "Argon",
+    "symbol": "Ar"
+   },
+   {
+    "id": "krypton",
+    "label": "Krypton",
+    "symbol": "Kr"
+   },
+   {
+    "id": "xenon",
+    "label": "Xenon",
+    "symbol": "Xe"
+   },
+   {
+    "id": "radon",
+    "label": "Radon",
+    "symbol": "Rn"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "stem": "In the modern periodic table the elements are set out one after another in order of which quantity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Atomic (proton) number, going up by one at each step",
+     "correct": true
+    },
+    {
+     "text": "Relative atomic mass, the larger number in each box",
+     "correct": false
+    },
+    {
+     "text": "The number of occupied electron shells it has",
+     "correct": false
+    },
+    {
+     "text": "Number of neutrons in the nucleus of an atom",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q02",
+   "stem": "Why is the table of the elements described as periodic?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Because the table is revised at regular periods as new elements appear",
+     "correct": false
+    },
+    {
+     "text": "Because elements with similar properties recur at regular intervals",
+     "correct": true
+    },
+    {
+     "text": "Because every row repeats the properties of the row above it",
+     "correct": false
+    },
+    {
+     "text": "Because each element repeats the electron count before it",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q03",
+   "stem": "Chlorine and bromine are both in Group 7 and react in similar ways. What do atoms of these two elements share?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The same total number of electrons in the whole atom",
+     "correct": false
+    },
+    {
+     "text": "The same number of occupied shells in the atom",
+     "correct": false
+    },
+    {
+     "text": "The same number of outer electrons in an atom",
+     "correct": true
+    },
+    {
+     "text": "The same number of neutrons in the nucleus",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q04",
+   "stem": "An atom of element X has the electronic structure 2,8,7. Where in the periodic table is X found?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Group 3 and Period 7, reading its three occupied shells",
+     "correct": false
+    },
+    {
+     "text": "Group 17 and Period 3, counting all the electrons",
+     "correct": false
+    },
+    {
+     "text": "Group 3 and Period 3, since the shell count gives both",
+     "correct": false
+    },
+    {
+     "text": "Group 7 and Period 3, from seven outer electrons",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q05",
+   "stem": "Rubidium lies below potassium in Group 1. From its position, what can be predicted about its reaction with water?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It reacts less vigorously than potassium, being a heavier metal",
+     "correct": false
+    },
+    {
+     "text": "It reacts more vigorously than potassium, giving off hydrogen gas",
+     "correct": true
+    },
+    {
+     "text": "It reacts to give rubidium oxide along with hydrogen gas",
+     "correct": false
+    },
+    {
+     "text": "It reacts much like strontium, its neighbour in that period",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q15",
+   "stem": "The noble gases in Group 0 are unreactive. Which statement explains this and describes their outer shells?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Their outer shells are empty, so there is nothing left to react",
+     "correct": false
+    },
+    {
+     "text": "Their arrangements are stable, eight outer but two in helium",
+     "correct": true
+    },
+    {
+     "text": "Every one of them holds exactly eight electrons in the outer shell",
+     "correct": false
+    },
+    {
+     "text": "They travel as pairs, so their bonds are already used",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q16",
+   "stem": "Argon has the electronic structure 2,8,8. Why does argon not easily form molecules?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It has already shared its electrons within a pair",
+     "correct": false
+    },
+    {
+     "text": "Its atoms already exist joined together in pairs",
+     "correct": false
+    },
+    {
+     "text": "Its outer shell is stable, so it need not share",
+     "correct": true
+    },
+    {
+     "text": "Its outer shell has no electrons available to share",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q17",
+   "stem": "What happens to the boiling points of the noble gases as relative atomic mass increases down Group 0?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They increase steadily going further down the group",
+     "correct": true
+    },
+    {
+     "text": "They decrease as the gases become lighter down it",
+     "correct": false
+    },
+    {
+     "text": "They stay the same, as these gases are stable",
+     "correct": false
+    },
+    {
+     "text": "They fall sharply, halving with each step down",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q18",
+   "stem": "Boiling points in Group 0 are helium -269 C, neon -246 C, argon -186 C. Predict the boiling point of krypton.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Below -269 C, continuing past helium at the top",
+     "correct": false
+    },
+    {
+     "text": "About -153 C, carrying the rise further down",
+     "correct": true
+    },
+    {
+     "text": "About -230 C, falling below argon down the group",
+     "correct": false
+    },
+    {
+     "text": "About -246 C, the same value as neon shows",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "q29",
+   "stem": "An atom of element Z has 15 protons. Where in the periodic table is Z found?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Group 5 and Period 3, from five outer electrons",
+     "correct": true
+    },
+    {
+     "text": "Group 3 and Period 5, counting its three shells",
+     "correct": false
+    },
+    {
+     "text": "Group 15 and Period 3, adding all its electrons",
+     "correct": false
+    },
+    {
+     "text": "Group 5 and Period 5, both from the outer shell",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "id": "aqa-gcse-chemistry-reactivity-series",
+ "title": "The reactivity series",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.4.1.2",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/4.4.1.json (spec statement S03; MCQs q05-q17)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put the metals in order of reactivity, most reactive first.",
+  "items": [
+   {
+    "id": "potassium",
+    "label": "Potassium",
+    "symbol": "K"
+   },
+   {
+    "id": "sodium",
+    "label": "Sodium",
+    "symbol": "Na"
+   },
+   {
+    "id": "lithium",
+    "label": "Lithium",
+    "symbol": "Li"
+   },
+   {
+    "id": "calcium",
+    "label": "Calcium",
+    "symbol": "Ca"
+   },
+   {
+    "id": "magnesium",
+    "label": "Magnesium",
+    "symbol": "Mg"
+   },
+   {
+    "id": "zinc",
+    "label": "Zinc",
+    "symbol": "Zn"
+   },
+   {
+    "id": "iron",
+    "label": "Iron",
+    "symbol": "Fe"
+   },
+   {
+    "id": "copper",
+    "label": "Copper",
+    "symbol": "Cu"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "q05",
+   "stem": "A metal reacts with another substance. What happens to the metal atoms during the reaction?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The metal atoms lose electrons and form positive ions.",
+     "correct": true
+    },
+    {
+     "text": "The metal atoms gain electrons to form negative ions.",
+     "correct": false
+    },
+    {
+     "text": "The metal atoms gain protons and become positive.",
+     "correct": false
+    },
+    {
+     "text": "The metal atoms stay neutral and just join on.",
+     "correct": false
+    }
+   ],
+   "explanation": "When metals react with other substances the metal atoms form positive ions by losing their outer electrons."
+  },
+  {
+   "id": "q06",
+   "stem": "The reactivity of a metal is related to which property of its atoms?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its tendency to grip its own electrons.",
+     "correct": false
+    },
+    {
+     "text": "Its tendency to form positive ions.",
+     "correct": true
+    },
+    {
+     "text": "How dense and hard the metal is.",
+     "correct": false
+    },
+    {
+     "text": "The ability to form negative ions.",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification states that the reactivity of a metal is related to its tendency to form positive ions."
+  },
+  {
+   "id": "q07",
+   "stem": "From their reactions with water and with dilute acids, which metal is placed highest in the reactivity series?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper, as it will not react with dilute acid.",
+     "correct": false
+    },
+    {
+     "text": "Calcium, since it loses two electrons per atom.",
+     "correct": false
+    },
+    {
+     "text": "Potassium, as it reacts fast with cold water.",
+     "correct": true
+    },
+    {
+     "text": "Zinc, since its atoms have most mass.",
+     "correct": false
+    }
+   ],
+   "explanation": "Potassium reacts most vigorously of all these metals with cold water, so it stands at the top of the order."
+  },
+  {
+   "id": "q08",
+   "stem": "The non-metals hydrogen and carbon are often included in the reactivity series. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They are included because they are unusual metals.",
+     "correct": false
+    },
+    {
+     "text": "They are placed there because every ore holds carbon.",
+     "correct": false
+    },
+    {
+     "text": "They show that carbon extracts any metal from its ore.",
+     "correct": false
+    },
+    {
+     "text": "They are reference points to compare metals with.",
+     "correct": true
+    }
+   ],
+   "explanation": "Including them lets a metal be judged as above or below carbon or hydrogen, which is what predicts extraction and acid reactions."
+  },
+  {
+   "id": "q09",
+   "stem": "A strip of magnesium is left in copper(II) sulfate solution. A pink-brown solid forms on the strip and the blue colour fades. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium is more reactive, so it displaces the copper.",
+     "correct": true
+    },
+    {
+     "text": "Copper is more reactive, so it displaces magnesium.",
+     "correct": false
+    },
+    {
+     "text": "Both are metals, so they simply swap places.",
+     "correct": false
+    },
+    {
+     "text": "The blue fades because the solution was diluted.",
+     "correct": false
+    }
+   ],
+   "explanation": "A more reactive metal can displace a less reactive metal from a compound, so magnesium takes the place of copper and copper metal is deposited."
+  },
+  {
+   "id": "q10",
+   "stem": "Which mixture will produce a displacement reaction?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Copper added to zinc sulfate solution.",
+     "correct": false
+    },
+    {
+     "text": "Zinc added to copper(II) sulfate solution.",
+     "correct": true
+    },
+    {
+     "text": "Iron added to magnesium sulfate solution.",
+     "correct": false
+    },
+    {
+     "text": "Copper added to iron(III) sulfate solution.",
+     "correct": false
+    }
+   ],
+   "explanation": "Zinc is above copper in the reactivity series, so zinc displaces copper from the solution."
+  },
+  {
+   "id": "q11",
+   "stem": "Which metal reacts with cold water at room temperature to give a metal hydroxide and hydrogen?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Zinc, which bubbles steadily in cold water.",
+     "correct": false
+    },
+    {
+     "text": "Copper, used in pipes that carry water.",
+     "correct": false
+    },
+    {
+     "text": "Sodium, which fizzes on the water surface.",
+     "correct": true
+    },
+    {
+     "text": "Iron, because it rusts whenever it gets wet.",
+     "correct": false
+    }
+   ],
+   "explanation": "Sodium is above magnesium in the reactivity series and reacts readily with cold water to give sodium hydroxide and hydrogen."
+  },
+  {
+   "id": "q12",
+   "stem": "Magnesium ribbon is added to dilute hydrochloric acid at room temperature. What are the products?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Magnesium oxide and hydrogen gas.",
+     "correct": false
+    },
+    {
+     "text": "Magnesium chloride and water only.",
+     "correct": false
+    },
+    {
+     "text": "Magnesium chloride and chlorine gas.",
+     "correct": false
+    },
+    {
+     "text": "Magnesium chloride and hydrogen.",
+     "correct": true
+    }
+   ],
+   "explanation": "A metal reacting with a dilute acid gives a salt and hydrogen; with hydrochloric acid the salt is the chloride."
+  },
+  {
+   "id": "q13",
+   "stem": "A piece of copper is left in dilute hydrochloric acid at room temperature. Which statement describes what happens?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Nothing happens, because copper is below hydrogen.",
+     "correct": true
+    },
+    {
+     "text": "It fizzes steadily and gives off hydrogen.",
+     "correct": false
+    },
+    {
+     "text": "It reacts, but too slowly for bubbles to show.",
+     "correct": false
+    },
+    {
+     "text": "It dissolves slowly and turns the acid blue.",
+     "correct": false
+    }
+   ],
+   "explanation": "Copper is the least reactive metal in the list and lies below hydrogen, so it does not displace hydrogen from a dilute acid."
+  },
+  {
+   "id": "q14",
+   "stem": "Potassium reacts far more vigorously with cold water than magnesium does. What best explains this difference?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Potassium holds on to its electrons more strongly.",
+     "correct": false
+    },
+    {
+     "text": "Potassium loses its outer electron more readily.",
+     "correct": true
+    },
+    {
+     "text": "Potassium loses two electrons, magnesium one.",
+     "correct": false
+    },
+    {
+     "text": "Potassium is a softer, less dense metal.",
+     "correct": false
+    }
+   ],
+   "explanation": "Reactivity is related to the tendency to form positive ions, and potassium gives up its outer electron much more easily than magnesium."
+  },
+  {
+   "id": "q15",
+   "stem": "Metals X and Y are added to dilute acid. X fizzes vigorously while Y fizzes only slowly. What does this show about the atoms?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Y gives up its outer electrons more easily than X.",
+     "correct": false
+    },
+    {
+     "text": "X can form negative ions more readily than Y.",
+     "correct": false
+    },
+    {
+     "text": "X forms positive ions more readily than Y.",
+     "correct": true
+    },
+    {
+     "text": "X has more electrons in total than Y has.",
+     "correct": false
+    }
+   ],
+   "explanation": "The vigour of the reaction with dilute acid reflects how readily the metal atoms give up electrons to form positive ions."
+  },
+  {
+   "id": "q16",
+   "stem": "Four metals are added to dilute acid. P bubbles very fast, S bubbles moderately, Q bubbles slowly and R shows no change. What is the order of reactivity, most reactive first?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "R, Q, S, P - slowest bubbling means most reactive.",
+     "correct": false
+    },
+    {
+     "text": "R, P, S, Q - no reaction at all means most reactive.",
+     "correct": false
+    },
+    {
+     "text": "P, S, Q only - R cannot be placed in the series.",
+     "correct": false
+    },
+    {
+     "text": "P, S, Q, R - fastest bubbling is most reactive.",
+     "correct": true
+    }
+   ],
+   "explanation": "Rate of reaction with the same dilute acid ranks the metals directly, and a metal showing no change is the least reactive of the set."
+  },
+  {
+   "id": "q17",
+   "stem": "In separate tests, metal A displaces metal B from its sulfate solution, and metal B displaces metal C from its sulfate solution. What can be concluded?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A is the most reactive of the three and C the least.",
+     "correct": true
+    },
+    {
+     "text": "C is the most reactive and A the least reactive.",
+     "correct": false
+    },
+    {
+     "text": "A and B are ordered, but C cannot be placed.",
+     "correct": false
+    },
+    {
+     "text": "All three are equally reactive as all reacted.",
+     "correct": false
+    }
+   ],
+   "explanation": "The two results chain together into one order, A above B above C, which is exactly how an order of reactivity is deduced from results."
+  }
+ ]
+}

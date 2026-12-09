@@ -1,0 +1,501 @@
+{
+ "id": "aqa-gcse-chemistry-atmosphere",
+ "title": "The Earth's atmosphere",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.9.1",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.9.1.json spec statements S06 (intense volcanic activity released the gases; water vapour condensed to form the oceans), S08 (when the oceans formed, carbon dioxide dissolved) and S11 (algae first produced oxygen about 2.7 billion years ago; plants evolved and oxygen increased; then animals could evolve); MCQs copied unchanged: 4.9.1.json 4.9.1.1: q01, q02, q03, q04; 4.9.1.json 4.9.1.2: q05, q06, q07, q08, q09, q10, q11, q12, q13, q14, q15; 4.9.1.json 4.9.1.3: q16, q17, q18, q19)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these events in the history of the atmosphere in order, earliest first.",
+  "items": [
+   {
+    "id": "volcanoes",
+    "label": "Volcanoes release the gases of the early atmosphere",
+    "symbol": "Volcanoes"
+   },
+   {
+    "id": "oceans",
+    "label": "Water vapour condenses to form the oceans",
+    "symbol": "Oceans"
+   },
+   {
+    "id": "dissolve",
+    "label": "Carbon dioxide dissolves in the oceans",
+    "symbol": "CO2 dissolves"
+   },
+   {
+    "id": "algae",
+    "label": "Algae first produce oxygen",
+    "symbol": "Algae"
+   },
+   {
+    "id": "plants",
+    "label": "Plants evolve and the percentage of oxygen rises",
+    "symbol": "Plants"
+   },
+   {
+    "id": "animals",
+    "label": "Animals evolve",
+    "symbol": "Animals"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.9.1-q01",
+   "stem": "For about how long have the proportions of the different gases in the atmosphere been much the same as they are today?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Around 200 million years",
+     "correct": true
+    },
+    {
+     "text": "About 4.6 billion years",
+     "correct": false
+    },
+    {
+     "text": "Some 2.7 billion years",
+     "correct": false
+    },
+    {
+     "text": "About 1 billion years",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q02",
+   "stem": "Which gas makes up about four-fifths of today's atmosphere?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Oxygen, the gas used in breathing",
+     "correct": false
+    },
+    {
+     "text": "Nitrogen, a very unreactive gas",
+     "correct": true
+    },
+    {
+     "text": "Carbon dioxide, made in fires",
+     "correct": false
+    },
+    {
+     "text": "Water vapour, from the seas",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q03",
+   "stem": "About what proportion of today's atmosphere is oxygen?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About four-fifths, roughly 80%",
+     "correct": false
+    },
+    {
+     "text": "About half of it, roughly 50%",
+     "correct": false
+    },
+    {
+     "text": "About one-fifth, roughly 20%",
+     "correct": true
+    },
+    {
+     "text": "Just under 1%, a trace gas",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q04",
+   "stem": "Which of these is present in dry air only in a small proportion?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Nitrogen, which came from volcanoes",
+     "correct": false
+    },
+    {
+     "text": "Water vapour, which forms clouds",
+     "correct": false
+    },
+    {
+     "text": "Oxygen, which algae first made",
+     "correct": false
+    },
+    {
+     "text": "Argon, one of the noble gases",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q05",
+   "stem": "Why is the evidence about the Earth's early atmosphere limited?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Nobody was present at the time to observe what was happening",
+     "correct": false
+    },
+    {
+     "text": "The time scale of 4.6 billion years has destroyed most of the record",
+     "correct": true
+    },
+    {
+     "text": "Gases cannot be detected or measured in rock samples at all",
+     "correct": false
+    },
+    {
+     "text": "The atmosphere has never changed, so there is nothing to look for",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q06",
+   "stem": "Theories about the Earth's early atmosphere have changed and developed over time. What does this best show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The scientists who worked earlier must have been careless",
+     "correct": false
+    },
+    {
+     "text": "A theory that has changed cannot really be trusted now",
+     "correct": false
+    },
+    {
+     "text": "A theory becomes a proven fact once it has changed",
+     "correct": false
+    },
+    {
+     "text": "Theories are revised when new evidence becomes available",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q07",
+   "stem": "According to the theory in the specification, what released the gases that formed the early atmosphere?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Intense volcanic activity in the first billion years",
+     "correct": true
+    },
+    {
+     "text": "Photosynthesis carried out by the first algae and plants",
+     "correct": false
+    },
+    {
+     "text": "Gases brought to the Earth by comets and by meteorites",
+     "correct": false
+    },
+    {
+     "text": "Carbonates breaking down in the oceans that formed",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q08",
+   "stem": "How does this theory explain the formation of the oceans?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Ice delivered by comets melted on the young Earth surface",
+     "correct": false
+    },
+    {
+     "text": "Water vapour condensed because the young Earth heated up",
+     "correct": false
+    },
+    {
+     "text": "Volcanic water vapour condensed as the Earth cooled",
+     "correct": true
+    },
+    {
+     "text": "Carbonates dissolving in the sea gave the water back",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q09",
+   "stem": "The early atmosphere may have been like the atmospheres of Mars and Venus today. What does that suggest it contained?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Mainly oxygen, with only small traces of carbon dioxide",
+     "correct": false
+    },
+    {
+     "text": "About 80% nitrogen and about 20% oxygen, just as now",
+     "correct": false
+    },
+    {
+     "text": "Mainly carbon dioxide, with little or no oxygen gas present",
+     "correct": true
+    },
+    {
+     "text": "Mainly methane and ammonia, with a little nitrogen",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q10",
+   "stem": "Where did the nitrogen in the atmosphere come from, according to this theory?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Volcanoes produced it and it built up gradually",
+     "correct": true
+    },
+    {
+     "text": "Plants released it during photosynthesis, like oxygen",
+     "correct": false
+    },
+    {
+     "text": "It was left over when carbon dioxide dissolved",
+     "correct": false
+    },
+    {
+     "text": "Ammonia in the oceans broke down to give it",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q11",
+   "stem": "Which two gases may have been present in small proportions in the early atmosphere?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Methane and oxygen were quite possibly there",
+     "correct": false
+    },
+    {
+     "text": "Ammonia and chlorine were possibly present",
+     "correct": false
+    },
+    {
+     "text": "Argon and helium were possibly there",
+     "correct": false
+    },
+    {
+     "text": "Methane and ammonia were possibly present",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q12",
+   "stem": "What happened to much of the carbon dioxide once the oceans had formed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It was all used up by the algae during photosynthesis instead",
+     "correct": false
+    },
+    {
+     "text": "It dissolved in the water and carbonates were precipitated",
+     "correct": true
+    },
+    {
+     "text": "It escaped into space while the surface of the Earth cooled",
+     "correct": false
+    },
+    {
+     "text": "It reacted with the nitrogen from volcanoes to make ammonia gas",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q13",
+   "stem": "What effect did carbon dioxide dissolving in the new oceans have on the atmosphere?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The carbonates dissolved once more and released the gas",
+     "correct": false
+    },
+    {
+     "text": "The amount of oxygen in the atmosphere fell sharply",
+     "correct": false
+    },
+    {
+     "text": "There was no measurable effect on the atmosphere",
+     "correct": false
+    },
+    {
+     "text": "The amount of carbon dioxide in the atmosphere was reduced",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q14",
+   "stem": "Rocks about 3 billion years old contain iron minerals that only form when no oxygen is present. Which conclusion does this evidence best support?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The atmosphere then was mainly oxygen and nitrogen gas",
+     "correct": false
+    },
+    {
+     "text": "It proves the volcanic theory completely and finally",
+     "correct": false
+    },
+    {
+     "text": "The atmosphere then contained little or no oxygen gas",
+     "correct": true
+    },
+    {
+     "text": "Plants must have evolved by 3 billion years ago",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q15",
+   "stem": "A student is given two different accounts of the Earth's early atmosphere and asked to evaluate them. What is the best approach?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Accept the later account, as earlier ones must be wrong",
+     "correct": false
+    },
+    {
+     "text": "Judge how well each one fits the available evidence",
+     "correct": true
+    },
+    {
+     "text": "Accept whichever account is written in the more detail",
+     "correct": false
+    },
+    {
+     "text": "Reject both, as 4.6 billion years is far too long",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q16",
+   "stem": "Which word equation represents the photosynthesis that produced the oxygen now in the atmosphere?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "carbon dioxide + water -> glucose + oxygen",
+     "correct": true
+    },
+    {
+     "text": "glucose + oxygen -> carbon dioxide + water vapour",
+     "correct": false
+    },
+    {
+     "text": "oxygen + water -> glucose + carbon dioxide gas",
+     "correct": false
+    },
+    {
+     "text": "carbon dioxide + water -> starch + oxygen gas",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q17",
+   "stem": "Which balanced symbol equation represents photosynthesis?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "6CO2 + 6H2O -> C6H12O6 + 6O2",
+     "correct": true
+    },
+    {
+     "text": "6CO2 + 6H2O -> C6H12O6 + O2",
+     "correct": false
+    },
+    {
+     "text": "CO2 + H2O -> C6H12O6 + 6O2",
+     "correct": false
+    },
+    {
+     "text": "CO2 + H2O -> C6H12O6 + O2",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q18",
+   "stem": "When did algae first produce oxygen?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Roughly 200 million years ago",
+     "correct": false
+    },
+    {
+     "text": "Some 4.6 billion years ago",
+     "correct": false
+    },
+    {
+     "text": "About 2.7 billion years ago",
+     "correct": true
+    },
+    {
+     "text": "About 1 billion years ago",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.9.1-q19",
+   "stem": "Why were animals able to evolve long after algae first appeared?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Carbon dioxide rose to the level animals needed",
+     "correct": false
+    },
+    {
+     "text": "The percentage of oxygen increased gradually",
+     "correct": true
+    },
+    {
+     "text": "Oxygen reached today's level as soon as algae did",
+     "correct": false
+    },
+    {
+     "text": "Volcanoes released the oxygen animals need",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

@@ -13,7 +13,7 @@
      On aistudymethod.com AISM_SITE is not set and SITE is "". */
   var SITE = String(window.AISM_SITE || "").replace(/\/+$/, "");
   var GAME_URL = "/velvet-worlds/";   // on aistudymethod.com: the page that sends a student to the game's domain
-  document.getElementById("vw-app").innerHTML = "<div class=\"wrap\" id=\"lobby\">\n  <a class=\"back\" href=\"/\">&larr; Velvet Study</a>\n  <header class=\"marquee\">\n    <div class=\"over\">VELVET STUDY PRESENTS</div>\n    <h1 id=\"mTitle\">VELVET WORLDS</h1>\n    <div class=\"sub\" id=\"mSub\">COLLECT AN ELEMENT &middot; OPEN ITS WORLD &middot; BUILD YOUR WEAPONS</div>\n  </header>\n\n  <div class=\"hud\">\n    <div class=\"cell start\" id=\"cellPlay\"><button class=\"go\" id=\"playBtn\" type=\"button\">Play</button><div class=\"cap\" id=\"playNote\"></div></div>\n    <div class=\"cell\" id=\"cellCourse\"><div><div class=\"k\">Your course</div><div class=\"coursechip\" id=\"courseChip\"></div></div></div>\n    <div class=\"cell coins\"><span id=\"coinGlyph\" aria-hidden=\"true\"></span><div><div class=\"k\">Velvet Coins</div><div class=\"v\" id=\"hCoins\">0</div></div></div>\n    <div class=\"cell prog\"><div class=\"top\"><span class=\"k\">Elements collected</span><span class=\"v\" id=\"hOwned\">0 / 118</span></div><div class=\"bar\"><i id=\"hBar\"></i></div><div class=\"cap\" id=\"hCap\"></div></div>\n    <div class=\"cell\" id=\"cellParts\"><div><div class=\"k\">Particles</div><div class=\"parts\" id=\"hParts\"></div></div></div>\n    <div class=\"acts\" id=\"acts\"><button type=\"button\" class=\"picbtn\" data-k=\"open:forge\"><img src=\"/velvet-worlds/img/forge.svg\" alt=\"\" width=\"38\" height=\"38\">The Forge</button><button type=\"button\" class=\"picbtn\" data-k=\"open:shop\"><img src=\"/velvet-worlds/img/shop.svg\" alt=\"\" width=\"38\" height=\"38\">The Shop</button><button type=\"button\" class=\"fbbtn\" data-k=\"fb\" id=\"fbBtn\">Give feedback &middot; +20</button></div>\n  </div>\n\n  <div id=\"note\" role=\"status\"></div>\n\n  <div class=\"cell\" id=\"notComputer\" style=\"display:none;margin-bottom:14px\"><div>\n    <b>The worlds need a computer.</b> You can collect elements here, but playing a world needs a keyboard and a mouse.\n    <a href=\"#\" id=\"tryAnyway\">I am on a computer: let me play</a></div>\n  </div>\n\n  <section class=\"mapcard\">\n    <h2 id=\"mapTitle\">The map</h2>\n    <p class=\"soft\" id=\"mapLead\">Every element is a world. Collect an element with Velvet Coins from mini-lessons and the arcade (price = atomic number). Worlds are being built one at a time.</p>\n    <div class=\"filters\" id=\"filters\" role=\"group\" aria-label=\"Show elements\"></div>\n    <div class=\"map\" id=\"map\" role=\"group\" aria-label=\"Periodic table of worlds\"></div>\n    <div class=\"key\"><span id=\"keyWorld\"><b style=\"color:var(--yellow)\">Glowing</b> = a world you can play</span><span><b style=\"color:var(--yellow)\">Dashed</b> = you can afford it</span><span>Picture = collected</span><span class=\"wideonly\">Numbers above are groups (GCSE: 1 to 7 and 0); numbers at the side are periods</span></div>\n    <div class=\"legend\" id=\"legend\"></div>\n  </section>\n\n  <p class=\"credits\" id=\"credits\">Castle models: KayKit Dungeon Pack. Robots and sand crabs: Quaternius Sci-Fi Essentials Kit. Aliens and monsters: Quaternius Ultimate Monsters, Modular Sci-Fi MegaKit, Cyberpunk Game Kit and Cute Fish Pack. Dinosaurs: Quaternius Animated Dinosaur Pack. People, animals and fish that wander the worlds: Quaternius Ultimate Animated Character Pack, Ultimate Animated Animals, Ultimate Monsters, Cute Animated Monsters, Ultimate Space Kit, Animated Fish, Cute Fish and Easy Animated Enemy packs. Trees and rocks in worlds 5 to 9: Quaternius Stylized Nature MegaKit. Farm: Quaternius Crops, Farm Buildings and Animated Animals packs, Kenney Car Kit. Island models, blasters and sounds: Kenney (kenney.nl). Star positions on the Moon: Yale Bright Star Catalogue. Earth map: Natural Earth. Music: &ldquo;Loopable Dungeon Ambience&rdquo; by JaggedStone; world music from OpenGameArt.org by Thimras, yd, The Cynic Project, congusbongus, Kistol, Cleyton Kauffman, TokyoGeisha, &Eacute;crivain, Zane Little Music, Juhani Junkala, Julie Damsgaard (Spring Spring), Of Far Different Nature, MintoDog, nene, Trex0n and section31. All released under CC0 or in the public domain. Built with Godot. Lanthanum and actinium are shown in the main table, with elements 58 to 71 and 90 to 103 below, as on GCSE data sheets.</p>\n  <p class=\"credits\">Bracketed masses are the mass number of the longest-lived isotope (no stable isotopes exist). A trailing * marks a predicted state: that element has never been observed in bulk. Elements in the middle block and the two lower rows show no group number.</p>\n</div>\n\n<aside id=\"drawer\" aria-label=\"Details\"></aside>\n\n<div id=\"stage\">\n  <canvas id=\"canvas\" tabindex=\"0\">Your browser does not support the canvas tag.</canvas>\n  <button id=\"exit\" type=\"button\">Leave game</button>\n  <div class=\"over\" id=\"loadPanel\"><div class=\"panel\">\n    <h2 id=\"loadTitle\">Loading the castle&hellip;</h2>\n    <p class=\"soft\" id=\"loadText\">The first visit takes longest.</p>\n    <progress id=\"loadBar\" max=\"100\" value=\"0\"></progress>\n    <div class=\"shuttle\" id=\"loadShuttle\" style=\"display:none\" role=\"progressbar\" aria-label=\"Setting the level up\"><i></i></div>\n    <div class=\"row\" id=\"loadRow\" style=\"display:none\"><button type=\"button\" onclick=\"location.reload()\">Back</button></div>\n  </div></div>\n  <div class=\"over\" id=\"endPanel\"><div class=\"panel\">\n    <h2 id=\"endTitle\"></h2>\n    <p id=\"endText\"></p>\n    <p class=\"soft\" id=\"endSave\"></p>\n    <div class=\"row\">\n      <button class=\"go\" type=\"button\" id=\"nextBtn\" style=\"display:none\">Next level</button>\n      <button class=\"go\" type=\"button\" id=\"againBtn\">Play again</button>\n      <button type=\"button\" id=\"labBtn\">Back to the map</button>\n      <button type=\"button\" class=\"fbbtn\" id=\"endFb\">Give feedback &middot; +20 coins</button>\n    </div>\n    <p class=\"soft\" id=\"endLessonRow\" style=\"display:none\"><a id=\"endLesson\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-lesson=\"end panel\"></a></p>\n  </div></div>\n</div>\n<div id=\"fbModal\" class=\"fbm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Feedback\"></div>\n<div id=\"vwToast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"sharePrompt\" role=\"status\" aria-live=\"polite\"></div>\n";
+  document.getElementById("vw-app").innerHTML = "<div class=\"wrap\" id=\"lobby\">\n  <a class=\"back\" href=\"/\">&larr; Velvet Study</a>\n  <header class=\"marquee\">\n    <div class=\"over\">VELVET STUDY PRESENTS</div>\n    <h1 id=\"mTitle\">VELVET WORLDS</h1>\n    <div class=\"sub\" id=\"mSub\">COLLECT AN ELEMENT &middot; OPEN ITS WORLD &middot; BUILD YOUR WEAPONS</div>\n  </header>\n\n  <div class=\"hud\">\n    <div class=\"cell start\" id=\"cellPlay\"><button class=\"go\" id=\"playBtn\" type=\"button\">Play</button><div class=\"cap\" id=\"playNote\"></div></div>\n    <div class=\"cell\" id=\"cellCourse\"><div><div class=\"k\">Your course</div><div class=\"coursechip\" id=\"courseChip\"></div></div></div>\n    <div class=\"cell coins\"><span id=\"coinGlyph\" aria-hidden=\"true\"></span><div><div class=\"k\">Velvet Coins</div><div class=\"v\" id=\"hCoins\">0</div></div></div>\n    <div class=\"cell prog\"><div class=\"top\"><span class=\"k\">Elements collected</span><span class=\"v\" id=\"hOwned\">0 / 118</span></div><div class=\"bar\"><i id=\"hBar\"></i></div><div class=\"cap\" id=\"hCap\"></div></div>\n    <div class=\"cell\" id=\"cellParts\"><div><div class=\"k\">Particles</div><div class=\"parts\" id=\"hParts\"></div></div></div>\n    <div class=\"acts\" id=\"acts\"><button type=\"button\" class=\"picbtn\" data-k=\"open:forge\"><img src=\"/velvet-worlds/img/forge.svg\" alt=\"\" width=\"38\" height=\"38\">The Forge</button><button type=\"button\" class=\"picbtn\" data-k=\"open:shop\"><img src=\"/velvet-worlds/img/shop.svg\" alt=\"\" width=\"38\" height=\"38\">The Shop</button><button type=\"button\" class=\"fbbtn\" data-k=\"fb\" id=\"fbBtn\">Give feedback &middot; +20</button></div>\n  </div>\n\n  <div id=\"note\" role=\"status\"></div>\n\n  <div class=\"cell\" id=\"notComputer\" style=\"display:none;margin-bottom:14px\"><div>\n    <b>The worlds need a computer.</b> You can collect elements here, but playing a world needs a keyboard and a mouse.\n    <a href=\"#\" id=\"tryAnyway\">I am on a computer: let me play</a></div>\n  </div>\n\n  <section class=\"mapcard\">\n    <h2 id=\"mapTitle\">The map</h2>\n    <p class=\"soft\" id=\"mapLead\">Every element is a world. Collect an element with Velvet Coins from mini-lessons and the arcade (price = atomic number). Worlds are being built one at a time.</p>\n    <div class=\"filters\" id=\"filters\" role=\"group\" aria-label=\"Show elements\"></div>\n    <div class=\"map\" id=\"map\" role=\"group\" aria-label=\"Periodic table of worlds\"></div>\n    <div class=\"key\"><span id=\"keyWorld\"><b style=\"color:var(--yellow)\">Glowing</b> = a world you can play</span><span><b style=\"color:var(--yellow)\">Dashed</b> = you can afford it</span><span>Picture = collected</span><span class=\"wideonly\">Numbers above are groups (GCSE: 1 to 7 and 0); numbers at the side are periods</span></div>\n    <div class=\"legend\" id=\"legend\"></div>\n  </section>\n\n  <p class=\"credits\" id=\"credits\">Castle models: KayKit Dungeon Pack. Robots and sand crabs: Quaternius Sci-Fi Essentials Kit. Aliens and monsters: Quaternius Ultimate Monsters, Modular Sci-Fi MegaKit, Cyberpunk Game Kit and Cute Fish Pack. Dinosaurs: Quaternius Animated Dinosaur Pack. People, animals and fish that wander the worlds: Quaternius Ultimate Animated Character Pack, Ultimate Animated Animals, Ultimate Monsters, Cute Animated Monsters, Ultimate Space Kit, Animated Fish, Cute Fish and Easy Animated Enemy packs. Trees and rocks in worlds 5 to 9: Quaternius Stylized Nature MegaKit. Farm: Quaternius Crops, Farm Buildings and Animated Animals packs, Kenney Car Kit. Island models, blasters and sounds: Kenney (kenney.nl). Star positions on the Moon: Yale Bright Star Catalogue. Earth map: Natural Earth. Music: &ldquo;Loopable Dungeon Ambience&rdquo; by JaggedStone; world music from OpenGameArt.org by Thimras, yd, The Cynic Project, congusbongus, Kistol, Cleyton Kauffman, TokyoGeisha, &Eacute;crivain, Zane Little Music, Juhani Junkala, Julie Damsgaard (Spring Spring), Of Far Different Nature, MintoDog, nene, Trex0n and section31. All released under CC0 or in the public domain. Built with Godot. Lanthanum and actinium are shown in the main table, with elements 58 to 71 and 90 to 103 below, as on GCSE data sheets.</p>\n  <p class=\"credits\">Bracketed masses are the mass number of the longest-lived isotope (no stable isotopes exist). A trailing * marks a predicted state: that element has never been observed in bulk. Elements in the middle block and the two lower rows show no group number.</p>\n</div>\n\n<aside id=\"drawer\" aria-label=\"Details\"></aside>\n\n<div id=\"stage\">\n  <canvas id=\"canvas\" tabindex=\"0\">Your browser does not support the canvas tag.</canvas>\n  <button id=\"exit\" type=\"button\">Leave game</button>\n  <div class=\"over\" id=\"loadPanel\"><div class=\"panel\">\n    <h2 id=\"loadTitle\">Loading the castle&hellip;</h2>\n    <p class=\"soft\" id=\"loadText\">The first visit takes longest.</p>\n    <progress id=\"loadBar\" max=\"100\" value=\"0\"></progress>\n    <div class=\"shuttle\" id=\"loadShuttle\" style=\"display:none\" role=\"progressbar\" aria-label=\"Setting the level up\"><i></i></div>\n    <div class=\"row\" id=\"loadRow\" style=\"display:none\"><button type=\"button\" onclick=\"location.reload()\">Back</button></div>\n  </div></div>\n  <div class=\"over\" id=\"endPanel\"><div class=\"panel\">\n    <h2 id=\"endTitle\"></h2>\n    <p id=\"endText\"></p>\n    <p id=\"endDose\"></p>\n    <p class=\"soft\" id=\"endSave\"></p>\n    <div class=\"row\">\n      <button class=\"go\" type=\"button\" id=\"nextBtn\" style=\"display:none\">Next level</button>\n      <button class=\"go\" type=\"button\" id=\"againBtn\">Play again</button>\n      <button type=\"button\" id=\"labBtn\">Back to the map</button>\n      <button type=\"button\" class=\"fbbtn\" id=\"endFb\">Give feedback &middot; +20 coins</button>\n    </div>\n    <p class=\"soft\" id=\"endLessonRow\" style=\"display:none\"><a id=\"endLesson\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-lesson=\"end panel\"></a></p>\n  </div></div>\n</div>\n<div id=\"fbModal\" class=\"fbm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Feedback\"></div>\n<div id=\"vwToast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"sharePrompt\" role=\"status\" aria-live=\"polite\"></div>\n";
   /* On the game's domain the page sits under a hub (velvetworlds.com/) that lists the game types. The page sets
      window.VW_HUB_URL (the hub's address) and window.VW_GAME_NAME (this game's name there, "Velvet Blaster"). */
   if (SITE) {
@@ -174,6 +174,83 @@
   var GRADES = ["", "Bronze", "Silver", "Gold"];
   var BAKED_LIB = "gcse-chemistry";   // this course's first worlds are built into the game (WORLD_INFO gives their mission)
   var course = normCourse(lsGet(LS_COURSE, null)), courseIndex = null, courseIndexFor = "", curPack = null, packTaken = false;
+
+  /* ---- "Practise your topic" (9 Dec 2026). A student may swap a world's own topic for any unit topic of their course: the whole
+     pack changes (questions, pieces, final task). The choice is kept on this device, per course library, and shows in every
+     element's panel until they go back. A practice run earns no star, opens no level and is not sent to the account as a win;
+     particles are saved as usual. Review packs are not offered.
+     Topic ids: "w37" = packs/<library>/w37.json; "b13" = packs/gcse-chemistry/baked-w13.json, a copy of the collection built into
+     the game for that world (copied unchanged from the game's collections/ folder; BAKED_TOPICS lists them and must be rewritten
+     if a built-in collection changes).
+     WORLD_PLACES = the piece places of each world at level 1 (the "C" cells of its map in the game: game.gd, maps_batch.gd,
+     maps_batch2.gd); a world not listed has 4. The game refuses a pack with more pieces than places; levels 2 and 3 have no limit. ---- */
+  var LS_TOPIC = "vw-topic", PRACTICE = null;   // PRACTICE: the topic of the run being played, or null when the run is the world's own topic
+  var WORLD_PLACES = { "1": 8, "2": 6, "3": 5, "4": 6, "5": 6, "6": 5, "7": 6, "9": 5, "10": 5, "11": 5, "12": 5, "13": 5 };
+  var BAKED_TOPICS = {
+    "1": { title: "The reactivity series", spec: "4.4.1.2", pieces: 8, questions: 13 }, "2": { title: "The noble gases", spec: "4.1.2.4", pieces: 6, questions: 10 },
+    "3": { title: "The alkali metals", spec: "4.1.2.5", pieces: 5, questions: 15 }, "4": { title: "The model of the atom", spec: "4.1.1.3", pieces: 6, questions: 15 },
+    "5": { title: "Relative formula mass", spec: "4.3.1.2", pieces: 6, questions: 10 }, "6": { title: "Diamond, graphite and other forms of carbon", spec: "4.2.3", pieces: 5, questions: 18 },
+    "7": { title: "The Earth's atmosphere", spec: "4.9.1", pieces: 6, questions: 19 }, "8": { title: "Oxidation, reduction and extracting metals", spec: "4.4.1.3", pieces: 4, questions: 11 },
+    "9": { title: "The halogens", spec: "4.1.2.6", pieces: 5, questions: 7 }, "10": { title: "Size and scale: from the nucleus to dust", spec: "4.1.1.5 and 4.2.4.1", pieces: 5, questions: 8 },
+    "11": { title: "Ionic bonding", spec: "4.2.1.2", pieces: 5, questions: 17 }, "12": { title: "Metals, acids and making salts", spec: "4.4.2.1 and 4.4.2.3", pieces: 5, questions: 9 },
+    "13": { title: "Electrolysis and extracting aluminium", spec: "4.4.3.3", pieces: 5, questions: 12 }, "14": { title: "Covalent bonding", spec: "4.2.1.4", pieces: 4, questions: 15 }
+  };
+  function placesOf(n) { return WORLD_PLACES[String(n)] || 4; }
+  function specKey(s) { return String(s).split(/[^0-9]+/).filter(Boolean).slice(0, 6).map(function (x) { return ("0000" + x).slice(-4); }).join("."); }   // "4.2.3" sorts between 4.2.1.4 and 4.3.1.2
+  function ownTopicId(n) { var wi = WORLD_INFO[String(n)]; return (courseLib() === BAKED_LIB && wi && wi.spec ? "b" : "w") + n; }
+  /* The unit topics of the chosen course, in specification order: [{ id, n, title, spec, pieces, task, file, questions, lessons }].
+     questions = how many this player will be asked from (Higher and HL questions only for those who chose them). */
+  function topicList() {
+    if (!courseIndex || courseIndex.failed) return [];
+    var ws = courseIndex.worlds || {}, out = [];
+    Object.keys(ws).forEach(function (k) {
+      var w = ws[k]; if (w.kind !== "unit") return;
+      out.push({ id: "w" + k, n: +k, title: String(w.title), spec: String(w.spec), pieces: 4, task: "match", file: "w" + k + ".json",
+        questions: (+w.questions || 0) + (course.tier === "higher" ? +w.higher || 0 : 0), lessons: (course.tier === "higher" && w.lessonsHL) || w.lessons || [] });
+    });
+    out.sort(function (a, b) { return a.n - b.n; });
+    if (courseLib() === BAKED_LIB) {
+      Object.keys(BAKED_TOPICS).forEach(function (k) { var t = BAKED_TOPICS[k];
+        out.push({ id: "b" + k, n: +k, title: t.title, spec: t.spec, pieces: t.pieces, task: "order", file: "baked-w" + k + ".json", questions: t.questions, lessons: (courseIndex.bakedLessons && courseIndex.bakedLessons[k]) || [] }); });
+      out.sort(function (a, b) { var x = specKey(a.spec), y = specKey(b.spec); return x < y ? -1 : x > y ? 1 : (a.task === b.task ? a.n - b.n : a.task === "order" ? -1 : 1); });
+    }
+    return out;
+  }
+  function chosenTopic() { var id = lsGet(LS_TOPIC, {})[courseLib()], l = id ? topicList() : []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function setTopic(id) { var t = lsGet(LS_TOPIC, {}); if (typeof t !== "object") t = {}; if (id) t[courseLib()] = id; else delete t[courseLib()]; lsSet(LS_TOPIC, t); }
+  function practiceTopic(n) { var t = chosenTopic(); return t && t.id !== ownTopicId(n) ? t : null; }   // null when nothing is chosen, or the chosen topic is this world's own
+  function topicFits(t, n, level) { return level > 1 || t.pieces <= placesOf(n); }
+  function topicHero(t, n) { var wi = WORLD_INFO[String(n)] || {};
+    return "Practice: find the " + t.pieces + " pieces of <b>" + esc(t.title) + "</b> and " + (t.task === "order" ? "put them in order" : "match each one to its definition") + " at the base. Answer questions at the terminals for ammo and health." + (wi.tip ? " " + esc(wi.tip) : ""); }
+  /* The summary shown when a run ends, win or lose, own topic or chosen: what was practised and how much. Each answer is one
+     attempt (a question closes only once answered). The game asks its questions in one shuffled order and starts again when the
+     list runs out, so the number of different questions is the smaller of the answers given and the topic's questions. */
+  function doseText(p) {
+    var bt = BAKED_TOPICS[WORLD] || {}, title = curPack ? String(curPack.title || "") : String(bt.title || ""), total = curPack ? (curPack.questions || []).length : +bt.questions || 0;
+    var asked = +p.asked || 0, right = +p.right || 0, secs = +p.seconds || 0, diff = Math.min(asked, total);
+    var time = "Time " + Math.floor(secs / 60) + ":" + ("0" + (secs % 60)).slice(-2) + ".";
+    if (!asked) return (title ? title + ": no questions answered. " : "No questions answered. ") + time;
+    return (title ? title + ": " : "") + asked + (asked === 1 ? " answer, " : " answers, ") + right + " right. " +
+      (total ? diff + " different question" + (diff === 1 ? "" : "s") + " (the topic has " + total + "). " : "") + time;
+  }
+  function topicLine(n, ms, pt) {   // the line under an element's level rows
+    if (!topicList().length) return "";
+    var ct = chosenTopic(), h = '<div class="topicline" id="topicLine">';
+    if (!ct) h += (ms ? "<span>Questions: <b>this world's topic</b></span>" + btn("topics:" + n, "Change") : "<span>Any topic of your course can be played here.</span>" + btn("topics:" + n, "Practise a topic"));
+    else h += "<span><b>Practising:</b> " + esc(ct.title) + ' <span class="soft">' + esc(ct.spec) + "</span></span>" + btn("topics:" + n, "Change") + btn("topic:none:" + n, ms ? "Back to this world's topic" : "Stop practising") +
+      '<p class="soft">' + (!pt ? "This is this world's own topic, so stars count here." : !topicFits(pt, n, 1) ? "This topic has " + pt.pieces + " pieces; level 1 here has room for " + placesOf(n) + ". The Castle takes every topic. Practice runs earn no star." : "Practice runs earn no star and open no new level.") + "</p>";
+    return h + "</div>";
+  }
+  function topicsPanel(n) {
+    var list = topicList(), cur = chosenTopic(), own = ownTopicId(n);
+    var h = '<h2>Practise your topic</h2><p class="soft">' + esc(courseName()) + ". Choose a topic: its questions and pieces replace each world's own, in every world, until you go back. Practice runs earn no star.</p>";
+    h += '<input type="search" id="topicFind" class="tfind" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off">';
+    h += '<div class="topics" id="topicList">' + list.map(function (t) {
+      return '<button type="button" class="topic" data-k="topic:' + t.id + ":" + n + '" aria-pressed="' + (!!cur && cur.id === t.id) + '" data-t="' + esc((t.spec + " " + t.title).toLowerCase()) + '"><span class="tspec">' + esc(t.spec) + '</span><span class="ttitle">' + esc(t.title) + '</span><span class="soft">' +
+        t.questions + " questions · " + (t.task === "order" ? "put in order" : "match terms") + (t.id === own ? " · this world's own topic" : !topicFits(t, n, 1) ? " · too many pieces for level 1 here" : "") + "</span></button>";
+    }).join("") + "</div>";
+    return h + '<div class="row">' + (cur ? btn("topic:none:" + n, "Stop practising") : "") + btn("el:" + n, "Cancel") + "</div>";
+  }
 
   /* ---- the worlds that exist so far (key = atomic number) ---- */
   // A gun tip for each world (Nov 2026): which gun suits its monsters. Kept true to the game (player.gd BLASTERS).
@@ -385,8 +462,8 @@
   }
   function siteUrl(url) { return SITE && typeof url === "string" && url.charAt(0) === "/" ? SITE + url : url; }   // a lesson address in a pack starts with "/": on the game's domain it needs the site in front
   function lessonLink(url, where, n, label) { return '<a href="' + esc(siteUrl(url)) + '" target="_blank" rel="noopener" data-lesson="' + where + '" data-w="' + n + '">' + label + "</a>"; }
-  function learnHtml(n, where) {
-    var ls = lessonsFor(n);
+  function learnHtml(n, where, list) {
+    var ls = list || lessonsFor(n);
     if (!ls.length) return "";
     var rest = ls.slice(3), seen = {}, more = [], h = "<h3>Learn it first</h3><ul>";
     ls.slice(0, 3).forEach(function (e) {
@@ -724,19 +801,21 @@
     h += "<h3>Its world</h3>";
     if (w && wi) {
       var f = found(String(n));
-      var ms = missionFor(n);
+      var ms = missionFor(n), pt = practiceTopic(n);   // pt: a topic chosen for practice that is not this world's own
       /* what the lobby box used to show for the chosen world is here now: the world's name, what to do in it, the specification line and the particles found */
       h += '<p><b id="heroName">' + esc(wi.name) + "</b>" + (ms && wonHere(n) ? " <b>\u2713 Completed</b>" : "") + "</p>";
-      h += '<p id="heroText">' + (ms ? ms.hero : !courseIndex ? "Loading your course\u2026" : "<b>Not ready for " + esc(courseName()) + " yet.</b> Choose another world, or change your course.") + "</p>";
-      h += '<p class="soft" id="heroSpec">' + esc(ms ? ms.spec : courseName()) + '</p><div class="counts" id="heroFound">' + partsHtml(f, w) + "</div>";
+      h += '<p id="heroText">' + (pt ? topicHero(pt, n) : ms ? ms.hero : !courseIndex ? "Loading your course\u2026" : "<b>Not ready for " + esc(courseName()) + " yet.</b> Choose another world, or change your course.") + "</p>";
+      h += '<p class="soft" id="heroSpec">' + esc(pt ? courseIndex.name + ", " + pt.spec : ms ? ms.spec : courseName()) + '</p><div class="counts" id="heroFound">' + partsHtml(f, w) + "</div>";
       if (WORLD_TIPS[String(n)]) h += '<p class="tip"><b>Gun tip:</b> ' + esc(WORLD_TIPS[String(n)]) + "</p>";
       h += '<div class="levels">' + [1, 2, 3].map(function (L) {   // one row for each level: its star, and Play (level 1 keeps the key "play:N")
         var built = L <= levelsOf(n), g = built ? gradeAt(n, L) : 0;
         var act = !built ? '<span class="soft">Coming soon</span>' : !worldOpen(n) ? (L === 1 ? '<span class="soft">Collect ' + esc(el.name) + " to open it.</span>" : "") :
-          levelOpen(n, L) ? btn("play:" + n + (L > 1 ? ":" + L : ""), L === 1 ? "Play this world" : "Play level " + L, "go", !canPlay || !ms) : '<span class="soft">Finish level ' + (L - 1) + " first</span>";
+          levelOpen(n, L) ? (pt ? btn("practise:" + n + ":" + L, L === 1 ? "Practise here" : "Practise level " + L, "go", !canPlay || !topicFits(pt, n, L)) : btn("play:" + n + (L > 1 ? ":" + L : ""), L === 1 ? "Play this world" : "Play level " + L, "go", !canPlay || !ms)) : '<span class="soft">Finish level ' + (L - 1) + " first</span>";
         return '<div class="lrow' + (built ? "" : " soon") + '"><div class="lname"><b>Level ' + L + '</b> <span class="soft">' + levelName(n, L) + '</span></div><div class="lgrade">' + (built ? starHtml(g) : "") + '</div><div class="lact">' + act + "</div></div>";
       }).join("") + "</div>";
-      if (ms) h += '<div class="learn" id="heroLearn">' + learnHtml(n, "drawer") + "</div>";
+      h += topicLine(n, ms, pt);
+      if (pt) h += '<div class="learn" id="heroLearn">' + learnHtml(n, "drawer", pt.lessons) + "</div>";
+      else if (ms) h += '<div class="learn" id="heroLearn">' + learnHtml(n, "drawer") + "</div>";
     } else h += '<p class="soft">This world has not been built yet. Worlds are being added one at a time.</p>';
     var a = ATOM_OF[n];
     if (a && GAME_ATOM_NEEDS[a] && !shopOn() && signedIn()) a = null;   // magnesium atoms came with the Shop: not offered against an older accounts server
@@ -814,7 +893,7 @@
     var d = $("drawer");
     document.body.classList.toggle("vw-drawer", !!drawer);
     if (!drawer) { d.classList.remove("open"); return; }
-    d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>The Forge</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>The Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : shopPanel());
+    d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>The Forge</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>The Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
     d.classList.add("open");
   }
   function render() {
@@ -847,7 +926,14 @@
     if (parts[0] === "course") { var change = {}; change[parts[1]] = parts[2]; setCourse(change); render(); return; }
     if (parts[0] === "open") { drawer = { kind: parts[1] }; sure = ""; track("drawer", { which: parts[1] }); render(); return; }
     if (parts[0] === "el") { drawer = { kind: "el", n: +parts[1] }; sure = ""; render(); return; }
-    if (parts[0] === "play") { var pl = +parts[2] || 1; if (worldOpen(+parts[1]) && pl <= levelsOf(+parts[1]) && levelOpen(+parts[1], pl)) { setWorld(parts[1]); LEVEL = pl; drawer = null; render(); play(); } return; }
+    if (parts[0] === "play") { var pl = +parts[2] || 1; if (worldOpen(+parts[1]) && pl <= levelsOf(+parts[1]) && levelOpen(+parts[1], pl)) { setWorld(parts[1]); LEVEL = pl; PRACTICE = null; drawer = null; render(); play(); } return; }
+    if (parts[0] === "topics") { drawer = { kind: "topics", n: +parts[1] }; sure = ""; track("drawer", { which: "topics" }); render(); return; }
+    if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); drawer = { kind: "el", n: +parts[2] }; render(); return; }
+    if (parts[0] === "practise") {   // a practice run: the chosen topic in this world, at a level already open
+      var pn = +parts[1], pL = +parts[2] || 1, ptc = practiceTopic(pn);
+      if (ptc && worldOpen(pn) && pL <= levelsOf(pn) && levelOpen(pn, pL) && topicFits(ptc, pn, pL)) { setWorld(parts[1]); LEVEL = pL; PRACTICE = ptc; drawer = null; render(); play(); }
+      return;
+    }
     if (k === "signin") { ev.preventDefault(); track("sign in click"); if (auth) auth.open("register", { source: FULL ? "velvet worlds" : "elements" }); return; }
     if (parts[0] === "pick") { lsSet(LS_PICK, parts[1]); track("weapon chosen", { item: parts[1] }); render(); return; }
     if (parts[0] === "buyel") { b.disabled = true; sfxClick(); collectElement(+parts[1]); return; }
@@ -867,6 +953,11 @@
     }
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && drawer && !started) { drawer = null; render(); } });
+  document.addEventListener("input", function (ev) {   // the topic list's "Find a topic" box
+    if (!ev.target || ev.target.id !== "topicFind") return;
+    var q = ev.target.value.trim().toLowerCase();
+    [].forEach.call(document.querySelectorAll("#topicList .topic"), function (b) { b.style.display = !q || b.getAttribute("data-t").indexOf(q) >= 0 ? "" : "none"; });
+  });
 
   if (FULL) (function () {
   /* ---- messages from the game (game.gd calls window.vwEvent with a JSON string) ---- */
@@ -912,29 +1003,31 @@
     else if (m.event === "run_finished") {
       playPause(); inRun = false; runsFinished++;   // play time: this run is over
       var rc = runs(); lsSet(LS_RUNS, { runs: rc.runs + 1, wins: rc.wins + (p.result === "win" ? 1 : 0) });
-      if (p.result === "win") { var ws = lsGet(LS_WINS, {}), lib = courseLib(); ws[lib] = ws[lib] || {}; ws[lib][WORLD] = 1; lsSet(LS_WINS, ws);
+      if (p.result === "win" && !PRACTICE) { var ws = lsGet(LS_WINS, {}), lib = courseLib(); ws[lib] = ws[lib] || {}; ws[lib][WORLD] = 1; lsSet(LS_WINS, ws);
         var lvl = Math.min(3, Math.max(1, +p.level || LEVEL)), sk = starKey(WORLD, lvl);
         var got = starsFor(p), st = lsGet(LS_STARS, {}); st[lib] = st[lib] || {}; st[lib][sk] = Math.max(+st[lib][sk] || 0, got); lsSet(LS_STARS, st);
         if (signedIn() && bankOn) api("POST", lvl > 1 ? { op: "win", lib: lib, world: WORLD, level: lvl, stars: got } : { op: "win", lib: lib, world: WORLD, stars: got }); }   // on this device, and on the account when signed in
       var f2 = { p: +p.p || 0, n: +p.n || 0, e: +p.e || 0 }; setLocalFound(f2); pendingSend = f2; sendFound(true);
       $("endTitle").textContent = p.result === "win" ? "Collection complete!" : "The " + WORLD_INFO[WORLD].enemies + " got you";
       $("endText").textContent = "Particles found this run: " + (+p.particles_this_run || 0) + ". In this world so far: " + f2.p + " protons, " + f2.n + " neutrons, " + f2.e + " electrons.";
-      if (p.result === "win") { var lv2 = Math.min(3, Math.max(1, +p.level || LEVEL));
+      if (p.result === "win" && PRACTICE) $("endText").textContent += " Practice run: no star. Play this world's own topic for stars.";
+      else if (p.result === "win") { var lv2 = Math.min(3, Math.max(1, +p.level || LEVEL));
         $("endText").textContent += " Level " + lv2 + ": " + GRADES[starsFor(p)] + " star. (Bronze for finishing; silver with the final task right first time or 8 in 10 questions right first time; gold with both.)" +
           (lv2 < levelsOf(+WORLD) ? " Level " + (lv2 + 1) + " is now open." : ""); }
       var nk = p.result === "win" && LEVEL < levelsOf(+WORLD) && levelOpen(+WORLD, LEVEL + 1) ? kindOf(+WORLD, LEVEL + 1) : null;   // the next level, straight from the end panel
       $("nextBtn").style.display = nk ? "" : "none"; $("againBtn").className = nk ? "" : "go";
       if (nk) $("nextBtn").textContent = "Next: level " + (LEVEL + 1) + " \u00b7 " + nk[0];
-      var first = lessonsFor(+WORLD)[0];   // the world's own lesson (was one fixed link for every world and course)
+      var first = (PRACTICE ? PRACTICE.lessons : lessonsFor(+WORLD))[0];   // the world's own lesson (was one fixed link for every world and course)
       $("endLessonRow").style.display = first ? "" : "none";
       if (first) { $("endLesson").href = siteUrl(first.url); $("endLesson").setAttribute("data-w", WORLD); $("endLesson").textContent = "Earn coins: " + first.lesson + (first.mission ? ", Mission " + first.mission : "") + " mini-lesson"; }
       var usedUp = [[+p.pops || 0, "Hydrogen Pop"], [+p.flashes || 0, "Magnesium Flash"]].filter(function (u) { return u[0] > 0; }).map(function (u) { return u[0] + " " + u[1] + (u[0] === 1 ? "" : u[1] === "Magnesium Flash" ? "es" : "s"); });
       if (usedUp.length) $("endText").textContent += " Thrown this run: " + usedUp.join(", ") + ".";
       $("endSave").textContent = signedIn() && bankOn ? "Saved to your account." : "Kept on this device. Sign in to save them to your account.";
+      $("endDose").textContent = doseText(p);
       $("endPanel").classList.add("show"); $("exit").style.display = "block";
-      if (p.result === "win") { var starSnd = ["", "star-bronze", "star-silver", "star-gold"][starsFor(p)] || "star-bronze"; setTimeout(function () { snd(starSnd); }, 3500); }   // after the game's level-complete jingle and Velvet One's closing call
+      if (p.result === "win" && !PRACTICE) { var starSnd = ["", "star-bronze", "star-silver", "star-gold"][starsFor(p)] || "star-bronze"; setTimeout(function () { snd(starSnd); }, 3500); }   // after the game's level-complete jingle and Velvet One's closing call
       var mins = Math.floor((+p.seconds || 0) / 60);
-      track("run finished", { course: courseLib(), level: String(+p.level || LEVEL), result: String(p.result), blaster: String(p.blaster), minutes: mins >= 10 ? "10+" : String(mins), pieces: p.pieces + "/" + p.pieces_total,
+      track("run finished", { course: courseLib(), topic: PRACTICE ? "chosen" : "world", level: String(+p.level || LEVEL), result: String(p.result), blaster: String(p.blaster), minutes: mins >= 10 ? "10+" : String(mins), pieces: p.pieces + "/" + p.pieces_total,
         first_try: p.asked ? Math.round(100 * p.right / p.asked / 10) * 10 + "%" : "none", particles: String(+p.particles_this_run || 0), pops: String(+p.pops || 0), flashes: String(+p.flashes || 0) });
     }
   };
@@ -955,6 +1048,16 @@
   /* The questions and pieces of WORLD at LEVEL, into curPack (null where the game's built-in collection is used). False if they could not be fetched. */
   async function loadPack(ms) {
     curPack = null; packTaken = false;
+    if (PRACTICE) {   // a practice run: the chosen topic's pack, at every level
+      try {
+        var tr = await fetch(PACKS + courseLib() + "/" + PRACTICE.file + "?v=" + PACKS_V);
+        if (!tr.ok) throw new Error("http " + tr.status);
+        var tp = await tr.json();
+        if (course.tier !== "higher") tp.questions = tp.questions.filter(function (q) { return q.tier !== "higher"; });
+        curPack = tp;
+      } catch (e1) { return false; }
+      return true;
+    }
     var ownPack = levelPack(+WORLD, LEVEL);   // a pack written for this level of this course; otherwise the level uses the world's level 1 pack
     if (!ms.baked || ownPack) {   // this course's pack for this world: fetched now and handed to the game in window.vwState
       try {
@@ -968,7 +1071,7 @@
     return true;
   }
   play = async function () {
-    var ms = missionFor(+WORLD);
+    var ms = missionFor(+WORLD) || (PRACTICE ? { title: PRACTICE.title, baked: false } : null);   // a practice run can also be played in a world that has no pack for this course
     if (started || !ms) return;
     started = true;
     document.body.classList.add("vw-playing");
@@ -985,9 +1088,10 @@
     tips.innerHTML = (kd ? "<li>Level " + LEVEL + ", " + kd[0] + ": " + kd[2] + "</li>" : "<li>Find the pieces hidden around the world.</li>") +
       "<li>Answer questions at the terminals for ammo and health.</li><li>Take the pieces to the base and " + (task === "order" ? "put them in order" : task === "group" ? "sort them into their groups" : "match each term to its definition") +
       ".</li><li>Protons, neutrons and electrons are hidden everywhere, some inside crates.</li>";
+    if (PRACTICE) tips.insertAdjacentHTML("afterbegin", "<li><b>Practice:</b> " + esc(PRACTICE.title) + ". No star for a practice run.</li>");
     curFriends = drawFriends();
     window.vwState = startState();
-    track("play", { blaster: window.vwState.blaster, world: WORLD, level: String(LEVEL), signed_in: signedIn() ? "yes" : "no", course: courseLib() });
+    track("play", { blaster: window.vwState.blaster, world: WORLD, level: String(LEVEL), signed_in: signedIn() ? "yes" : "no", course: courseLib(), topic: PRACTICE ? "chosen" : "world" });
     var t0 = Date.now(), packUrl = VW_PACK + "?v=" + VW_BUILD;
     var boot = async function (base) {
       if (!window.Engine) await loadScript(base + ".js");

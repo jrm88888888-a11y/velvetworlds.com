@@ -1,0 +1,285 @@
+{
+ "id": "aqa-gcse-chemistry-relative-formula-mass",
+ "title": "Relative formula mass",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.3.1.2",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: spec statement S04 in 4.3.1.json (Mr is the sum of the relative atomic masses of the atoms in the formula), applied with the Ar values given in the prompt: H2 = 2, CH4 = 16, NH3 = 17, H2O = 18, O2 = 32, CO2 = 44; MCQs copied unchanged: 4.3.1.json 4.3.1.1: q01, q02, q03, q04, q05; 4.3.1.json 4.3.1.2: q06, q07, q08, q09, q10)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these in order of relative formula mass, smallest first. Relative atomic masses: H = 1, C = 12, N = 14, O = 16.",
+  "items": [
+   {
+    "id": "hydrogen",
+    "label": "Hydrogen, H2",
+    "symbol": "H2"
+   },
+   {
+    "id": "methane",
+    "label": "Methane, CH4",
+    "symbol": "CH4"
+   },
+   {
+    "id": "ammonia",
+    "label": "Ammonia, NH3",
+    "symbol": "NH3"
+   },
+   {
+    "id": "water",
+    "label": "Water, H2O",
+    "symbol": "H2O"
+   },
+   {
+    "id": "oxygen",
+    "label": "Oxygen, O2",
+    "symbol": "O2"
+   },
+   {
+    "id": "carbon-dioxide",
+    "label": "Carbon dioxide, CO2",
+    "symbol": "CO2"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.3.1-q01",
+   "stem": "Which statement gives the law of conservation of mass?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "No atoms are lost or made, so the products have the same mass as the reactants.",
+     "correct": true
+    },
+    {
+     "text": "Mass stays the same only when the reaction is run inside a sealed vessel.",
+     "correct": false
+    },
+    {
+     "text": "The number of molecules is unchanged, so the total mass cannot change.",
+     "correct": false
+    },
+    {
+     "text": "Mass is conserved when a solid melts but not when it reacts chemically.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q02",
+   "stem": "8.0 g of magnesium is burned in an open crucible and 13.3 g of magnesium oxide is left. Which explanation is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The heat energy taken in during the burning has added 5.3 g to the solid.",
+     "correct": false
+    },
+    {
+     "text": "5.3 g of oxygen from the air has joined the magnesium in the crucible.",
+     "correct": true
+    },
+    {
+     "text": "Extra magnesium atoms have been made, which is why the mass rose.",
+     "correct": false
+    },
+    {
+     "text": "The law of conservation of mass fails because the crucible is open.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q03",
+   "stem": "A student writes H2 + O2 -> H2O and is told it is not balanced. Which change balances it correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Change the product to H2O2 so that two oxygen atoms appear on the right.",
+     "correct": false
+    },
+    {
+     "text": "Write a 2 in front of O2 so that four oxygen atoms become available.",
+     "correct": false
+    },
+    {
+     "text": "Write a 2 in front of H2 and a 2 in front of H2O, leaving O2 alone.",
+     "correct": true
+    },
+    {
+     "text": "Add one more oxygen atom to the right-hand side of the arrow.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q04",
+   "stem": "Why must a symbol equation be balanced?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "So that the same number of molecules appears on both sides of the arrow.",
+     "correct": false
+    },
+    {
+     "text": "So that the number of different substances shown matches on both sides.",
+     "correct": false
+    },
+    {
+     "text": "So that the energy given out matches the energy taken in by the reaction.",
+     "correct": false
+    },
+    {
+     "text": "No atoms are lost or made, so each element has equal atoms per side.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q05",
+   "stem": "In the formula 2Ca(NO3)2, what do the large 2 at the front and the small 2 after the bracket each do?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The front 2 shows two calcium atoms; the small 2 shows two nitrogen atoms.",
+     "correct": false
+    },
+    {
+     "text": "The front 2 doubles the whole formula; the small 2 doubles the bracket only.",
+     "correct": true
+    },
+    {
+     "text": "The front 2 doubles only the calcium; the small 2 doubles the oxygen.",
+     "correct": false
+    },
+    {
+     "text": "Both 2s multiply every atom, so each count in the formula is doubled twice.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q06",
+   "stem": "Calculate the relative formula mass of Ca(OH)2. Relative atomic masses: Ca = 40, O = 16, H = 1.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "57, from adding 40, 16 and 1 with the bracket subscript ignored.",
+     "correct": false
+    },
+    {
+     "text": "58, from doubling the hydrogen atoms but keeping one oxygen.",
+     "correct": false
+    },
+    {
+     "text": "74, because the bracket doubles both the oxygen and the hydrogen.",
+     "correct": true
+    },
+    {
+     "text": "114, from doubling every atom in the formula, the calcium included.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q07",
+   "stem": "The relative atomic mass of oxygen is 16. What is the relative formula mass of O2?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "16, since that is the relative atomic mass given for oxygen.",
+     "correct": false
+    },
+    {
+     "text": "16, since writing O2 does not add any mass to the oxygen.",
+     "correct": false
+    },
+    {
+     "text": "18, from adding 16 to the 2 written in the formula.",
+     "correct": false
+    },
+    {
+     "text": "32, because the molecule contains two atoms of oxygen.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q08",
+   "stem": "For 2Mg + O2 -> 2MgO the reactants total (2 x 24) + 32 = 80. The Mr of MgO is 40. What is the product total?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "80, since the same atoms are present on each side.",
+     "correct": true
+    },
+    {
+     "text": "40, because the relative formula mass of MgO is 40.",
+     "correct": false
+    },
+    {
+     "text": "64, because the 2 in front multiplies only the magnesium.",
+     "correct": false
+    },
+    {
+     "text": "48, because only the magnesium ends up in the solid.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q09",
+   "stem": "Ammonium nitrate is NH4NO3, with Mr = 80. The relative atomic mass of nitrogen is 14. What is the percentage by mass of nitrogen?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "22%, from the 2 nitrogen atoms among the 9 atoms in the formula.",
+     "correct": false
+    },
+    {
+     "text": "17.5%, from using the mass of only one of the nitrogen atoms.",
+     "correct": false
+    },
+    {
+     "text": "35%, because the two nitrogen atoms give 28 out of the total of 80.",
+     "correct": true
+    },
+    {
+     "text": "70%, from doubling for the two nitrogen atoms a second time.",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.3.1-q10",
+   "stem": "Which method gives the percentage by mass of an element in a compound?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Divide the number of atoms of that element by the total atoms, then x 100.",
+     "correct": false
+    },
+    {
+     "text": "Divide the Mr of the compound by the Ar of that element, then x 100.",
+     "correct": false
+    },
+    {
+     "text": "Divide the Ar of the element by the Mr of the compound, then x 100.",
+     "correct": false
+    },
+    {
+     "text": "Multiply the Ar by the number of those atoms, divide by Mr, then x 100.",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}

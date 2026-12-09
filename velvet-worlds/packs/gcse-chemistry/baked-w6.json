@@ -1,0 +1,472 @@
+{
+ "id": "aqa-gcse-chemistry-forms-of-carbon",
+ "title": "Diamond, graphite and other forms of carbon",
+ "qualification": "AQA GCSE Chemistry (8462) specification",
+ "specRef": "4.2.3",
+ "source": "classcraft/_data/authored/aqa-gcse-chemistry-8462/ (order: 4.2.3.json spec statements S04 (one delocalised electron from each carbon atom in graphite), S03 (three covalent bonds; hexagonal rings, so six atoms in a ring), S01 (four covalent bonds in diamond) and S09 (Buckminsterfullerene, C60): 1, 3, 4, 6, 60; MCQs copied unchanged: 4.2.3.json 4.2.3.1: q01, q02, q03, q04; 4.2.3.json 4.2.3.2: q05, q06, q07, q08, q09, q10; 4.2.3.json 4.2.3.3: q11, q12, q13, q14, q15, q16; 4.2.2.json 4.2.2.6: q28, q29)",
+ "assemble": {
+  "type": "order",
+  "prompt": "Put these numbers in order, smallest first.",
+  "items": [
+   {
+    "id": "graphite-electrons",
+    "label": "Delocalised electrons from each carbon atom in graphite",
+    "symbol": "Free electrons"
+   },
+   {
+    "id": "graphite-bonds",
+    "label": "Covalent bonds formed by each carbon atom in graphite",
+    "symbol": "Graphite bonds"
+   },
+   {
+    "id": "diamond-bonds",
+    "label": "Covalent bonds formed by each carbon atom in diamond",
+    "symbol": "Diamond bonds"
+   },
+   {
+    "id": "ring",
+    "label": "Carbon atoms in one hexagonal ring",
+    "symbol": "Hexagon"
+   },
+   {
+    "id": "buckyball",
+    "label": "Carbon atoms in one Buckminsterfullerene molecule",
+    "symbol": "Buckyball"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.3-q01",
+   "stem": "In diamond, how many covalent bonds does each carbon atom form, and with what?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Four covalent bonds, with four other carbon atoms",
+     "correct": true
+    },
+    {
+     "text": "Four covalent bonds, to atoms of other elements",
+     "correct": false
+    },
+    {
+     "text": "Four covalent bonds, inside a small molecule",
+     "correct": false
+    },
+    {
+     "text": "Three covalent bonds, to other carbon atoms",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q02",
+   "stem": "Which set of properties does diamond have?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Very hard, low melting point, does not conduct",
+     "correct": false
+    },
+    {
+     "text": "Very hard, very high melting point, does not conduct",
+     "correct": true
+    },
+    {
+     "text": "Very hard, very high melting point, conducts electricity",
+     "correct": false
+    },
+    {
+     "text": "Soft and slippery, high melting point, conducts",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q03",
+   "stem": "Explain why diamond has a very high melting point.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The weak forces between diamond's molecules must be overcome",
+     "correct": false
+    },
+    {
+     "text": "The delocalised electrons hold the carbon atoms in place",
+     "correct": false
+    },
+    {
+     "text": "Many strong covalent bonds have to be broken to melt it",
+     "correct": true
+    },
+    {
+     "text": "Its carbon molecules are heavy, so more energy is used",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q04",
+   "stem": "Explain why diamond does not conduct electricity.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Covalent bonds between its layers stop electrons moving",
+     "correct": false
+    },
+    {
+     "text": "Its delocalised electrons cannot move through the structure",
+     "correct": false
+    },
+    {
+     "text": "It has no ions, and only ions can carry a current in a solid",
+     "correct": false
+    },
+    {
+     "text": "All four outer electrons of each carbon are in bonds",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q05",
+   "stem": "In graphite, how many other carbon atoms is each carbon atom bonded to, and how are the atoms arranged?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Four others, in layers built from rings of six atoms",
+     "correct": false
+    },
+    {
+     "text": "Three others, in layers built from rings of six carbon atoms",
+     "correct": true
+    },
+    {
+     "text": "Three others, in a giant three-dimensional network",
+     "correct": false
+    },
+    {
+     "text": "Three others, in rings of five joined into a hollow ball",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q06",
+   "stem": "What does the specification say about bonding between the layers in graphite?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Strong covalent bonds join each layer to the next",
+     "correct": false
+    },
+    {
+     "text": "The delocalised electrons form covalent bonds between layers",
+     "correct": false
+    },
+    {
+     "text": "There are no covalent bonds between graphite's layers",
+     "correct": true
+    },
+    {
+     "text": "Each layer shares pairs of electrons with the next",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q07",
+   "stem": "How many electrons from each carbon atom in graphite are delocalised?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "All four of the outer electrons of every carbon atom",
+     "correct": false
+    },
+    {
+     "text": "Two electrons from each atom, leaving 2+ ions in the sea",
+     "correct": false
+    },
+    {
+     "text": "None: every electron in graphite is in a bond",
+     "correct": false
+    },
+    {
+     "text": "One electron from each carbon atom is delocalised",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q08",
+   "stem": "Explain why graphite is soft enough to leave a mark on paper.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Layers slide off because no covalent bonds join them",
+     "correct": true
+    },
+    {
+     "text": "Its covalent bonds are weak, so the structure crumbles",
+     "correct": false
+    },
+    {
+     "text": "Its delocalised electrons let the carbon atoms slide past",
+     "correct": false
+    },
+    {
+     "text": "Graphite melts at a low temperature and rubs away easily",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q09",
+   "stem": "Explain why graphite conducts electricity.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its carbon atoms move along the layers carrying charge",
+     "correct": false
+    },
+    {
+     "text": "Ions in graphite are free to move between the layers",
+     "correct": false
+    },
+    {
+     "text": "One delocalised electron per carbon atom can move through it",
+     "correct": true
+    },
+    {
+     "text": "Each carbon has a spare electron held in a covalent bond",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q10",
+   "stem": "In what way is graphite similar to a metal?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It can be hammered into new shapes without breaking",
+     "correct": false
+    },
+    {
+     "text": "It is held together by strong ionic bonds, as metals are",
+     "correct": false
+    },
+    {
+     "text": "It is built from positive ions in a sea of electrons",
+     "correct": false
+    },
+    {
+     "text": "It contains delocalised electrons that are free to move",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q11",
+   "stem": "What is graphene?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A single layer of graphite, exactly one atom thick",
+     "correct": true
+    },
+    {
+     "text": "A stack of several graphite layers bonded firmly together",
+     "correct": false
+    },
+    {
+     "text": "A hollow ball of carbon atoms, like Buckminsterfullerene",
+     "correct": false
+    },
+    {
+     "text": "A giant carbon structure with four bonds per atom",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q12",
+   "stem": "Graphene is useful in electronics. Which explanation of this uses graphene's structure and bonding correctly?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It conducts, because its weak covalent bonds free the electrons",
+     "correct": false
+    },
+    {
+     "text": "It conducts: each carbon has a delocalised electron",
+     "correct": true
+    },
+    {
+     "text": "It does not conduct: all four outer electrons are in bonds",
+     "correct": false
+    },
+    {
+     "text": "It conducts, because it is a hollow cage that traps ions",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q13",
+   "stem": "Which statement about Buckminsterfullerene is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is a giant covalent structure with the formula C₆₀",
+     "correct": false
+    },
+    {
+     "text": "It is a solid ball of carbon, with the formula C₆₀",
+     "correct": false
+    },
+    {
+     "text": "It is a flat sheet of carbon with the formula C₆₀",
+     "correct": false
+    },
+    {
+     "text": "It is a hollow, spherical molecule with the formula C₆₀",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q14",
+   "stem": "A structure is described as a hollow cage of carbon atoms built from hexagonal rings together with some rings of five carbon atoms. What is it?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A fullerene, as its cage can contain rings of five atoms",
+     "correct": true
+    },
+    {
+     "text": "Graphene, because a graphene sheet is a hollow carbon cage",
+     "correct": false
+    },
+    {
+     "text": "Diamond, because its rings can hold five carbon atoms",
+     "correct": false
+    },
+    {
+     "text": "Graphite, because its layers curl into hollow cages",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q15",
+   "stem": "Which description fits a carbon nanotube?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A solid rod of pure carbon with a very high length to diameter ratio",
+     "correct": false
+    },
+    {
+     "text": "A cylindrical fullerene with a very high length to diameter ratio",
+     "correct": true
+    },
+    {
+     "text": "A sphere of carbon atoms with a very high length to diameter ratio",
+     "correct": false
+    },
+    {
+     "text": "A tube of diamond with a very high length to diameter ratio",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.3-q16",
+   "stem": "Which of these is a use of fullerenes, including carbon nanotubes?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Cutting and drilling hard rock, as they are the hardest",
+     "correct": false
+    },
+    {
+     "text": "Lining furnaces, as they melt at a very high temperature",
+     "correct": false
+    },
+    {
+     "text": "Strengthening composites and use in electronics",
+     "correct": true
+    },
+    {
+     "text": "Making pencil leads slide smoothly across the paper",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q28",
+   "stem": "Why does silicon dioxide have a very high melting point?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its intermolecular forces are very strong",
+     "correct": false
+    },
+    {
+     "text": "Strong covalent bonds must be overcome",
+     "correct": true
+    },
+    {
+     "text": "Strong forces hold its oppositely charged ions",
+     "correct": false
+    },
+    {
+     "text": "Its atoms are heavy and hard to pull apart",
+     "correct": false
+    }
+   ],
+   "explanation": ""
+  },
+  {
+   "id": "4.2.2-q29",
+   "stem": "A diagram shows every carbon atom bonded to four other carbon atoms in a continuous network. What does the diagram show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A very large molecule of carbon, like C60",
+     "correct": false
+    },
+    {
+     "text": "A giant metallic lattice of carbon atoms",
+     "correct": false
+    },
+    {
+     "text": "A lattice of oppositely charged ions",
+     "correct": false
+    },
+    {
+     "text": "A giant covalent structure, such as diamond",
+     "correct": true
+    }
+   ],
+   "explanation": ""
+  }
+ ]
+}
