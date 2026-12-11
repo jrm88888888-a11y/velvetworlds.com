@@ -13,7 +13,7 @@
      On aistudymethod.com AISM_SITE is not set and SITE is "". */
   var SITE = String(window.AISM_SITE || "").replace(/\/+$/, "");
   var GAME_URL = "/velvet-worlds/";   // on aistudymethod.com: the page that sends a student to the game's domain
-  document.getElementById("vw-app").innerHTML = "<div class=\"wrap\" id=\"lobby\">\n  <a class=\"back\" href=\"/\">&larr; Velvet Study</a>\n  <header class=\"marquee\">\n    <div class=\"over\">VELVET STUDY PRESENTS</div>\n    <h1 id=\"mTitle\">VELVET WORLDS</h1>\n    <div class=\"sub\" id=\"mSub\">COLLECT AN ELEMENT &middot; OPEN ITS WORLD &middot; BUILD YOUR WEAPONS</div>\n  </header>\n\n  <div class=\"hud\">\n    <div class=\"cell start\" id=\"cellPlay\"><button class=\"go\" id=\"playBtn\" type=\"button\">Play</button><div class=\"cap\" id=\"playNote\"></div></div>\n    <div class=\"cell\" id=\"cellCourse\"><div><div class=\"k\">Your course</div><div class=\"coursechip\" id=\"courseChip\"></div></div></div>\n    <div class=\"cell coins\"><span id=\"coinGlyph\" aria-hidden=\"true\"></span><div><div class=\"k\">Velvet Coins</div><div class=\"v\" id=\"hCoins\">0</div></div></div>\n    <div class=\"cell prog\"><div class=\"top\"><span class=\"k\">Elements collected</span><span class=\"v\" id=\"hOwned\">0 / 118</span></div><div class=\"bar\"><i id=\"hBar\"></i></div><div class=\"cap\" id=\"hCap\"></div></div>\n    <div class=\"cell\" id=\"cellParts\"><div><div class=\"k\">Particles</div><div class=\"parts\" id=\"hParts\"></div></div></div>\n    <div class=\"acts\" id=\"acts\"><button type=\"button\" class=\"picbtn\" data-k=\"open:forge\"><img src=\"/velvet-worlds/img/forge.svg\" alt=\"\" width=\"38\" height=\"38\">The Forge</button><button type=\"button\" class=\"picbtn\" data-k=\"open:shop\"><img src=\"/velvet-worlds/img/shop.svg\" alt=\"\" width=\"38\" height=\"38\">The Shop</button><button type=\"button\" class=\"fbbtn\" data-k=\"fb\" id=\"fbBtn\">Give feedback &middot; +20</button></div>\n  </div>\n\n  <div id=\"note\" role=\"status\"></div>\n\n  <div class=\"cell\" id=\"notComputer\" style=\"display:none;margin-bottom:14px\"><div>\n    <b>The worlds need a computer.</b> You can collect elements here, but playing a world needs a keyboard and a mouse.\n    <a href=\"#\" id=\"tryAnyway\">I am on a computer: let me play</a></div>\n  </div>\n\n  <section class=\"mapcard\">\n    <h2 id=\"mapTitle\">The map</h2>\n    <p class=\"soft\" id=\"mapLead\">Every element is a world. Collect an element with Velvet Coins from mini-lessons and the arcade (price = atomic number). Worlds are being built one at a time.</p>\n    <div class=\"filters\" id=\"filters\" role=\"group\" aria-label=\"Show elements\"></div>\n    <div class=\"map\" id=\"map\" role=\"group\" aria-label=\"Periodic table of worlds\"></div>\n    <div class=\"key\"><span id=\"keyWorld\"><b style=\"color:var(--yellow)\">Glowing</b> = a world you can play</span><span><b style=\"color:var(--yellow)\">Dashed</b> = you can afford it</span><span>Picture = collected</span><span class=\"wideonly\">Numbers above are groups (GCSE: 1 to 7 and 0); numbers at the side are periods</span></div>\n    <div class=\"legend\" id=\"legend\"></div>\n  </section>\n\n  <p class=\"credits\" id=\"credits\">Castle models: KayKit Dungeon Pack. Robots and sand crabs: Quaternius Sci-Fi Essentials Kit. Aliens and monsters: Quaternius Ultimate Monsters, Modular Sci-Fi MegaKit, Cyberpunk Game Kit and Cute Fish Pack. Dinosaurs: Quaternius Animated Dinosaur Pack. People, animals and fish that wander the worlds: Quaternius Ultimate Animated Character Pack, Ultimate Animated Animals, Ultimate Monsters, Cute Animated Monsters, Ultimate Space Kit, Animated Fish, Cute Fish and Easy Animated Enemy packs. Trees and rocks in worlds 5 to 9: Quaternius Stylized Nature MegaKit. Farm: Quaternius Crops, Farm Buildings and Animated Animals packs, Kenney Car Kit. Island models, blasters and sounds: Kenney (kenney.nl). Star positions on the Moon: Yale Bright Star Catalogue. Earth map: Natural Earth. Music: &ldquo;Loopable Dungeon Ambience&rdquo; by JaggedStone; world music from OpenGameArt.org by Thimras, yd, The Cynic Project, congusbongus, Kistol, Cleyton Kauffman, TokyoGeisha, &Eacute;crivain, Zane Little Music, Juhani Junkala, Julie Damsgaard (Spring Spring), Of Far Different Nature, MintoDog, nene, Trex0n and section31. All released under CC0 or in the public domain. Built with Godot. Lanthanum and actinium are shown in the main table, with elements 58 to 71 and 90 to 103 below, as on GCSE data sheets.</p>\n  <p class=\"credits\">Bracketed masses are the mass number of the longest-lived isotope (no stable isotopes exist). A trailing * marks a predicted state: that element has never been observed in bulk. Elements in the middle block and the two lower rows show no group number.</p>\n</div>\n\n<aside id=\"drawer\" aria-label=\"Details\"></aside>\n\n<div id=\"stage\">\n  <canvas id=\"canvas\" tabindex=\"0\">Your browser does not support the canvas tag.</canvas>\n  <button id=\"exit\" type=\"button\">Leave game</button>\n  <div class=\"over\" id=\"loadPanel\"><div class=\"panel\">\n    <h2 id=\"loadTitle\">Loading the castle&hellip;</h2>\n    <p class=\"soft\" id=\"loadText\">The first visit takes longest.</p>\n    <progress id=\"loadBar\" max=\"100\" value=\"0\"></progress>\n    <div class=\"shuttle\" id=\"loadShuttle\" style=\"display:none\" role=\"progressbar\" aria-label=\"Setting the level up\"><i></i></div>\n    <div class=\"row\" id=\"loadRow\" style=\"display:none\"><button type=\"button\" onclick=\"location.reload()\">Back</button></div>\n  </div></div>\n  <div class=\"over\" id=\"endPanel\"><div class=\"panel\">\n    <h2 id=\"endTitle\"></h2>\n    <p id=\"endText\"></p>\n    <p id=\"endDose\"></p>\n    <p class=\"soft\" id=\"endSave\"></p>\n    <div class=\"row\">\n      <button class=\"go\" type=\"button\" id=\"nextBtn\" style=\"display:none\">Next level</button>\n      <button class=\"go\" type=\"button\" id=\"againBtn\">Play again</button>\n      <button type=\"button\" id=\"labBtn\">Back to the map</button>\n      <button type=\"button\" class=\"fbbtn\" id=\"endFb\">Give feedback &middot; +20 coins</button>\n    </div>\n    <p class=\"soft\" id=\"endLessonRow\" style=\"display:none\"><a id=\"endLesson\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-lesson=\"end panel\"></a></p>\n  </div></div>\n</div>\n<div id=\"fbModal\" class=\"fbm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Feedback\"></div>\n<div id=\"vwToast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"sharePrompt\" role=\"status\" aria-live=\"polite\"></div>\n";
+  document.getElementById("vw-app").innerHTML = "<div class=\"wrap\" id=\"lobby\">\n  <a class=\"back\" href=\"/\">&larr; Velvet Study</a>\n  <header class=\"marquee\">\n    <div class=\"over\">VELVET STUDY PRESENTS</div>\n    <h1 id=\"mTitle\">VELVET WORLDS</h1>\n    <div class=\"sub\" id=\"mSub\">COLLECT AN ELEMENT &middot; OPEN ITS WORLD &middot; BUILD YOUR WEAPONS</div>\n  </header>\n\n  <div class=\"hud\">\n    <div class=\"cell start\" id=\"cellPlay\"><button class=\"go\" id=\"playBtn\" type=\"button\">Play</button><div class=\"cap\" id=\"playNote\"></div></div>\n    <div class=\"cell\" id=\"cellCourse\"><div><div class=\"k\">Your course</div><div class=\"coursechip\" id=\"courseChip\"></div></div></div>\n    <div class=\"cell coins\"><span id=\"coinGlyph\" aria-hidden=\"true\"></span><div><div class=\"k\">Velvet Coins</div><div class=\"v\" id=\"hCoins\">0</div></div></div>\n    <div class=\"cell prog\"><div class=\"top\"><span class=\"k\">Elements collected</span><span class=\"v\" id=\"hOwned\">0 / 118</span></div><div class=\"bar\"><i id=\"hBar\"></i></div><div class=\"cap\" id=\"hCap\"></div></div>\n    <div class=\"cell\" id=\"cellParts\"><div><div class=\"k\">Particles</div><div class=\"parts\" id=\"hParts\"></div></div></div>\n    <div class=\"acts\" id=\"acts\"><button type=\"button\" class=\"picbtn\" data-k=\"open:forge\"><img src=\"/velvet-worlds/img/forge.svg\" alt=\"\" width=\"38\" height=\"38\">Weapons</button><button type=\"button\" class=\"picbtn\" data-k=\"open:shop\"><img src=\"/velvet-worlds/img/shop.svg\" alt=\"\" width=\"38\" height=\"38\">Shop</button><button type=\"button\" class=\"fbbtn\" data-k=\"fb\" id=\"fbBtn\">Give feedback &middot; +20</button></div>\n  </div>\n\n  <div id=\"note\" role=\"status\"></div>\n\n  <div class=\"cell\" id=\"notComputer\" style=\"display:none;margin-bottom:14px\"><div>\n    <b>The worlds need a computer.</b> You can collect elements here, but playing a world needs a keyboard and a mouse.\n    <a href=\"#\" id=\"tryAnyway\">I am on a computer: let me play</a></div>\n  </div>\n\n  <section class=\"mapcard\">\n    <h2 id=\"mapTitle\">The map</h2>\n    <p class=\"soft\" id=\"mapLead\">Every element is a world. Collect an element with Velvet Coins from mini-lessons and the arcade (price = atomic number). Worlds are being built one at a time.</p>\n    <div class=\"filters\" id=\"filters\" role=\"group\" aria-label=\"Show elements\"></div>\n    <div class=\"map\" id=\"map\" role=\"group\" aria-label=\"Periodic table of worlds\"></div>\n    <div class=\"key\"><span id=\"keyWorld\"><b style=\"color:var(--yellow)\">Glowing</b> = a world you can play</span><span><b style=\"color:var(--yellow)\">Dashed</b> = you can afford it</span><span>Picture = collected</span><span class=\"wideonly\">Numbers above are groups (GCSE: 1 to 7 and 0); numbers at the side are periods</span></div>\n    <div class=\"legend\" id=\"legend\"></div>\n  </section>\n\n  <p class=\"credits\" id=\"credits\">Castle models: KayKit Dungeon Pack. Robots and sand crabs: Quaternius Sci-Fi Essentials Kit. Aliens and monsters: Quaternius Ultimate Monsters, Modular Sci-Fi MegaKit, Cyberpunk Game Kit and Cute Fish Pack. Dinosaurs: Quaternius Animated Dinosaur Pack. People, animals and fish that wander the worlds: Quaternius Ultimate Animated Character Pack, Ultimate Animated Animals, Ultimate Monsters, Cute Animated Monsters, Ultimate Space Kit, Animated Fish, Cute Fish and Easy Animated Enemy packs. Trees and rocks in worlds 5 to 9: Quaternius Stylized Nature MegaKit. Farm: Quaternius Crops, Farm Buildings and Animated Animals packs, Kenney Car Kit. Island models, blasters and sounds: Kenney (kenney.nl). Star positions on the Moon: Yale Bright Star Catalogue. Earth map: Natural Earth. Music: &ldquo;Loopable Dungeon Ambience&rdquo; by JaggedStone; world music from OpenGameArt.org by Thimras, yd, The Cynic Project, congusbongus, Kistol, Cleyton Kauffman, TokyoGeisha, &Eacute;crivain, Zane Little Music, Juhani Junkala, Julie Damsgaard (Spring Spring), Of Far Different Nature, MintoDog, nene, Trex0n and section31. All released under CC0 or in the public domain. Built with Godot. Lanthanum and actinium are shown in the main table, with elements 58 to 71 and 90 to 103 below, as on GCSE data sheets.</p>\n  <p class=\"credits\">Bracketed masses are the mass number of the longest-lived isotope (no stable isotopes exist). A trailing * marks a predicted state: that element has never been observed in bulk. Elements in the middle block and the two lower rows show no group number.</p>\n</div>\n\n<aside id=\"drawer\" aria-label=\"Details\"></aside>\n\n<div id=\"stage\">\n  <canvas id=\"canvas\" tabindex=\"0\">Your browser does not support the canvas tag.</canvas>\n  <button id=\"exit\" type=\"button\">Leave game</button>\n  <div class=\"over\" id=\"loadPanel\"><div class=\"panel\">\n    <h2 id=\"loadTitle\">Loading the castle&hellip;</h2>\n    <p class=\"soft\" id=\"loadText\">The first visit takes longest.</p>\n    <progress id=\"loadBar\" max=\"100\" value=\"0\"></progress>\n    <div class=\"shuttle\" id=\"loadShuttle\" style=\"display:none\" role=\"progressbar\" aria-label=\"Setting the level up\"><i></i></div>\n    <div class=\"row\" id=\"loadRow\" style=\"display:none\"><button type=\"button\" onclick=\"location.reload()\">Back</button></div>\n  </div></div>\n  <div class=\"over\" id=\"endPanel\"><div class=\"panel\">\n    <h2 id=\"endTitle\"></h2>\n    <p id=\"endText\"></p>\n    <p id=\"endDose\"></p>\n    <p class=\"soft\" id=\"endSave\"></p>\n    <div class=\"row\">\n      <button class=\"go\" type=\"button\" id=\"nextBtn\" style=\"display:none\">Next level</button>\n      <button class=\"go\" type=\"button\" id=\"againBtn\">Play again</button>\n      <button type=\"button\" id=\"labBtn\">Back to the map</button>\n      <button type=\"button\" class=\"fbbtn\" id=\"endFb\">Give feedback &middot; +20 coins</button>\n    </div>\n    <p class=\"soft\" id=\"endLessonRow\" style=\"display:none\"><a id=\"endLesson\" href=\"#\" target=\"_blank\" rel=\"noopener\" data-lesson=\"end panel\"></a></p>\n  </div></div>\n</div>\n<div id=\"fbModal\" class=\"fbm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Feedback\"></div>\n<div id=\"vwToast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"sharePrompt\" role=\"status\" aria-live=\"polite\"></div>\n";
   /* On the game's domain the page sits under a hub (velvetworlds.com/) that lists the game types. The page sets
      window.VW_HUB_URL (the hub's address) and window.VW_GAME_NAME (this game's name there, "Velvet Blaster"). */
   if (SITE) {
@@ -21,6 +21,11 @@
     if (backLink) { backLink.href = window.VW_HUB_URL || SITE + "/"; if (window.VW_HUB_URL) backLink.innerHTML = "&larr; Velvet Worlds"; }
     if (FULL && window.VW_HUB_URL) { var overLine = document.querySelector("#lobby .marquee .over"); if (overLine) overLine.textContent = "VELVET WORLDS PRESENTS"; }
     if (FULL && window.VW_GAME_NAME) document.getElementById("mTitle").textContent = String(window.VW_GAME_NAME).toUpperCase();
+  }
+  if (FULL) {   /* 11 Dec 2026 (Billy): less on the Blaster page. The coins show in the corner badge, the map shows what is
+                   collected, and the daily limit belongs where coins are earned. The Element Shop (collection mode) keeps them. */
+    ["#lobby .hud .cell.coins", "#lobby .hud .cell.prog", "#mSub", "#mapTitle", "#mapLead", "#cellCourse .k", "#cellParts .k"].forEach(function (s) { var e = document.querySelector(s); if (e) e.remove(); });
+    document.getElementById("lobby").classList.add("slim");
   }
   if (!FULL) {
     ["cellPlay", "cellCourse", "notComputer", "cellParts", "acts", "stage", "keyWorld", "credits"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
@@ -36,8 +41,8 @@
   var VW_ENGINE_SITE = BASE + "game/index";                                                          // the same files on this site, used if Bunny cannot be reached
   var VW_ENGINE = VW_ENGINE_CDN;
   var VW_PACK = BASE + "game/index.pck";
-  var VW_BUILD = "20261204e";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
-  var VW_SIZES = { wasm: 39514754, pck: 12907460, worlds: { "2": 1079608, "3": 781816, "4": 4287288, "5": 1844068, "6": 929804, "7": 2242496, "8": 1992072, "9": 2835576, "10": 1915700, "11": 525396, "12": 2181076, "13": 1954832, "14": 782596, "15": 673424, "16": 1804584, "17": 893076, "18": 648928, "19": 826872, "20": 833736, "21": 892628, "22": 2223100, "23": 884956, "24": 766012 }, guns: { "foamer": 729128, "quartz": 789924, "catnip": 1078236, "caffeine": 874708, "melatonin": 870120, "chlorophyll": 884704 },   // each world after the first has its own pack, fetched when it is opened
+  var VW_BUILD = "20261210a";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
+  var VW_SIZES = { wasm: 39514754, pck: 13172056, worlds: { "2": 1632908, "3": 1154876, "4": 4722060, "5": 2210600, "6": 1199728, "7": 2580884, "8": 2402172, "9": 3132956, "10": 2228968, "11": 826760, "12": 2907640, "13": 1954832, "14": 782596, "15": 673424, "16": 1804584, "17": 893076, "18": 648928, "19": 826872, "20": 833736, "21": 892628, "22": 2223100, "23": 884956, "24": 766012 }, guns: { "foamer": 729128, "quartz": 789924, "catnip": 1078236, "caffeine": 874708, "melatonin": 870120, "chlorophyll": 884704, "ruby": 223512, "plaster": 264904, "polynet": 344052, "aspirin": 261184, "heavygas": 364632, "bicarb": 275284, "bow": 709328 },   // each world after the first has its own pack, fetched when it is opened
     voice: {"common": 892719, "subject-biology": 588834, "subject-chemistry": 546722, "subject-physics": 704295, "world-01": 351811, "world-02": 358427, "world-03": 401542, "world-04": 463966, "world-05": 494303, "world-06": 345887, "world-07": 370316, "world-08": 447381, "world-09": 378403, "world-10": 313617, "world-11": 338998, "world-12": 463656, "world-13": 478437, "world-14": 335934, "world-15": 338837, "world-16": 479738, "world-17": 314797, "world-18": 316774, "world-19": 324960, "world-20": 481034, "world-21": 331513, "world-22": 426335, "world-23": 327041, "world-24": 337347},   // bytes of each voice bundle (game/voice/<name>.zip)
     ambience: {"airfield": 291505, "bones": 399308, "castle": 358983, "cave": 252803, "chip": 295328, "desert": 338798, "fair": 330231, "farm": 351373, "garage": 366957, "harbour": 366054, "island": 349150, "jungle": 379059, "match": 363359, "moon": 298011, "neon": 350261, "reef": 217051, "scrap": 346810, "spring": 391524, "stadium": 350076, "swamp": 350777, "tundra": 353828, "volcano": 269993, "water": 351656, "weld": 396631},   // bytes of each world ambience loop (game/ambience/<theme>.ogg)
     music: { "sailors-chant": 822794, "spacelife-14": 781949, "town-theme": 898921, "lasso-lady": 736725, "snowfall": 490840, "underwater-theme": 1079810, "creepy": 946048, "midnight-drive": 947137, "carnival-rides": 271701, "rhythm-factory": 1174949, "chiptune-level-1": 870810, "factory-ambiance": 952644, "fire-level": 966584, "funky-house": 786640, "joyful-jungle": 1074353, "mysterious": 965289, "beach-sports-theme": 375654, "hyperflight-racing": 665883, "fridge-is-hungry": 915000, "winning-the-race": 1107855 } };   // bytes of each world music track (game/music/<name>.ogg)
@@ -93,8 +98,12 @@
     S: { z: 16, n: 16 },
     Cl: { z: 17, n: 18 },
     Si: { z: 14, n: 14 },
+    F: { z: 9, n: 10 },
+    Al: { z: 13, n: 14 },
+    Ca: { z: 20, n: 20 },
+    Cr: { z: 24, n: 28 },
   };
-  var GAME_ATOM_NEEDS = { Mg: "12", N: "7", Na: "11", S: "16", Cl: "17", Si: "14" };   // an atom only an account owning its element can build
+  var GAME_ATOM_NEEDS = { Mg: "12", N: "7", Na: "11", S: "16", Cl: "17", Si: "14", F: "9", Al: "13", Ca: "20", Cr: "24" };   // an atom only an account owning its element can build
   var GAME_WEAPONS = {
     "weapon-methane": { C: 1, H: 4 },
     "weapon-water": { H: 2, O: 1 },
@@ -112,9 +121,18 @@
     "weapon-caffeine": { C: 8, H: 10, N: 4, O: 2 },
     "weapon-melatonin": { C: 13, H: 16, N: 2, O: 2 },
     "weapon-chlorophyll": { C: 55, H: 72, Mg: 1, N: 4, O: 5 },
+    // Six more and the bow (10 Dec 2026); PubChem CIDs 9989226, 3033839, 6325 (ethene), 2244, 17358, 516892.
+    "weapon-al2o3": { Al: 2, O: 3, Cr: 1 },
+    "weapon-caso4": { Ca: 2, S: 2, O: 9, H: 2 },
+    "weapon-polythene": { C: 20, H: 40 },
+    "weapon-aspirin": { C: 9, H: 8, O: 4 },
+    "weapon-sf6": { S: 1, F: 6 },
+    "weapon-nahco3": { Na: 1, H: 1, C: 1, O: 3 },
+    "weapon-cellulose": { C: 12, H: 20, O: 10 },
   };
   /* The guns kept in their own small packs (game/guns/gun-<pack>.pck): fetched only for an account that owns them. */
-  var GUN_PACKS = { "weapon-h2o2": "foamer", "weapon-sio2": "quartz", "weapon-nepetalactone": "catnip", "weapon-caffeine": "caffeine", "weapon-melatonin": "melatonin", "weapon-chlorophyll": "chlorophyll" };
+  var GUN_PACKS = { "weapon-h2o2": "foamer", "weapon-sio2": "quartz", "weapon-nepetalactone": "catnip", "weapon-caffeine": "caffeine", "weapon-melatonin": "melatonin", "weapon-chlorophyll": "chlorophyll",
+    "weapon-al2o3": "ruby", "weapon-caso4": "plaster", "weapon-polythene": "polynet", "weapon-aspirin": "aspirin", "weapon-sf6": "heavygas", "weapon-nahco3": "bicarb", "weapon-cellulose": "bow" };
   var PARTICLE_PRICE = 2;
   // The Shop (Nov 2026): the same table as GAME_ITEMS on the accounts server. Never rename an id.
   var GAME_ITEMS = {
@@ -123,6 +141,9 @@
     "boost-ammo": { price: 5 },
     "boost-shield": { price: 10 },
     "boost-life": { price: 15 },
+    "item-arrow-fire": { price: 1 },
+    "item-arrow-blast": { price: 2 },
+    "item-arrow-spider": { price: 4 },
     "look-shot-red": { price: 50, keep: true },
     "look-shot-lime": { price: 50, keep: true },
     "look-shot-cyan": { price: 50, keep: true },
@@ -138,7 +159,9 @@
     "look-skin-gold": { price: 300, keep: true },
   };
   var ITEM_HOLD_MAX = 99;                      // the most of one used-up item an account can hold (as on the server)
-  var CARRY_MAX = { "item-pop": 3, "item-flash": 2 };   // the most taken into one run (as in the game: player.gd)
+  var THROWN = ["item-pop", "item-flash"];
+  var ARROW_PACK = { "item-arrow-fire": 10, "item-arrow-blast": 5, "item-arrow-spider": 5 };   // the Shop sells arrows in these numbers
+  var CARRY_MAX = { "item-pop": 3, "item-flash": 2, "item-arrow-fire": 20, "item-arrow-blast": 10, "item-arrow-spider": 5 };   // the most taken into one run (as in the game: player.gd)
 
   /* ---- courses: the worlds are the same for everyone; the mission pack (pieces, final task, questions)
      changes with the course. Packs are built from the site's banks by _dev/velvet-worlds/build_packs.py
@@ -327,12 +350,15 @@
     "24": { name: "The Chrome Garage", enemies: "shell robots", tip: "Cars cross the two lanes: look before you step out." }
   };
   var WORLD = "1";                               // the world being played (chosen in an element's panel, or by the top bar's Play / Continue)
-  var ATOM_OF = { 1: "H", 6: "C", 7: "N", 8: "O", 11: "Na", 12: "Mg", 14: "Si", 16: "S", 17: "Cl" };   // Mg again from 4 Dec 2026: the Chlorophyll Beam needs one      // atomic number -> key in GAME_ATOMS (thrown items are bought with coins since 23 Nov 2026, so magnesium atoms are no longer built)
-  var ATOM_ISO = { H: "hydrogen-1", C: "carbon-12", O: "oxygen-16", Mg: "magnesium-24", N: "nitrogen-14", Na: "sodium-23", S: "sulfur-32", Cl: "chlorine-35", Si: "silicon-28" };
+  var ATOM_OF = { 1: "H", 6: "C", 7: "N", 8: "O", 9: "F", 11: "Na", 12: "Mg", 13: "Al", 14: "Si", 16: "S", 17: "Cl", 20: "Ca", 24: "Cr" };   // Mg again from 4 Dec 2026: the Chlorophyll Beam needs one      // atomic number -> key in GAME_ATOMS (thrown items are bought with coins since 23 Nov 2026, so magnesium atoms are no longer built)
+  var ATOM_ISO = { H: "hydrogen-1", C: "carbon-12", O: "oxygen-16", Mg: "magnesium-24", N: "nitrogen-14", Na: "sodium-23", S: "sulfur-32", Cl: "chlorine-35", Si: "silicon-28", F: "fluorine-19", Al: "aluminium-27", Ca: "calcium-40", Cr: "chromium-52" };
   // The Shop's words. `swatch` is the colour shown beside a look (the game holds the same colours: game.gd).
   var SHOP_INFO = {
     "item-pop": { name: "Hydrogen Pop", formula: "H<sub>2</sub>", what: "hydrogen gas", blurb: "Throw it. Everything close to where it goes off takes 3 hits, and crates break. Hydrogen gas burns with a squeaky pop: that is the test for it." },
     "item-flash": { name: "Magnesium Flash", formula: "Mg", what: "magnesium metal", blurb: "Throw it. Enemies near the flash are stunned for 4 seconds (a boss for less). Magnesium burns with a bright white flame." },
+    "item-arrow-fire": { name: "Fire arrows", blurb: "For the Cellulose Bow. Sets the monster it hits alight: for 3 seconds it runs about, cannot hurt you and loses health." },
+    "item-arrow-blast": { name: "Explosive arrows", blurb: "For the Cellulose Bow. Goes off where it lands: every other monster within 3 metres takes 3, and crates break." },
+    "item-arrow-spider": { name: "Spider arrows", blurb: "For the Cellulose Bow. Bursts where it lands into six small spiders that run to the other monsters within 6 metres and bite them." },
     "boost-ammo": { name: "Ammo pack", blurb: "Start the run with 20 more ammo." },
     "boost-shield": { name: "Shield", blurb: "Takes the first 50 damage of the run." },
     "boost-life": { name: "Extra life", blurb: "Once in the run, come back at half health." },
@@ -361,6 +387,13 @@
     "weapon-caffeine": { name: "Caffeine Repeater", formula: "C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>", blurb: "Fires coffee beans, faster the longer you hold the trigger, and you run faster while firing. Caffeine keeps you alert by blocking the receptors for adenosine, a molecule that makes you feel sleepy. Starts with 40 ammo and carries 120." },
     "weapon-melatonin": { name: "Melatonin Snoozer", formula: "C<sub>13</sub>H<sub>16</sub>N<sub>2</sub>O<sub>2</sub>", blurb: "Fires sleep darts. A hit puts the enemy to sleep for 8 seconds: it stays still and cannot hurt you, and the next hit wakes it and does double damage. Bosses only nap. Your body makes melatonin in the dark to bring on sleep. Each shot uses 2 ammo." },
     "weapon-chlorophyll": { name: "Chlorophyll Beam", formula: "C<sub>55</sub>H<sub>72</sub>MgN<sub>4</sub>O<sub>5</sub>", blurb: "A green beam that hurts for as long as you hold the trigger. Rest a moment and its ammo slowly comes back, like a leaf making food from light. Chlorophyll absorbs red and blue light and reflects green; a magnesium atom sits at its centre." },
+    "weapon-al2o3": { name: "Ruby Laser", formula: "Al<sub>2</sub>O<sub>3</sub> + Cr", blurb: "A red laser that hits at once for 4 and heats the monster for 2 seconds. Slow, and each shot uses 3 ammo. Ruby is aluminium oxide coloured red by a trace of chromium. The first laser, built in 1960, used a ruby crystal." },
+    "weapon-caso4": { name: "Plaster Caster", formula: "(CaSO<sub>4</sub>)<sub>2</sub>&middot;H<sub>2</sub>O", blurb: "Fires wet plaster. A hit sets the monster in a cast for 5 seconds: it cannot move or hurt you, and the next hit breaks the cast and does triple damage. Bosses break free sooner. Plaster of Paris is calcium sulfate hemihydrate; mixed with water it sets hard as gypsum. Each shot uses 2 ammo." },
+    "weapon-polythene": { name: "Polythene Net", formula: "(C<sub>2</sub>H<sub>4</sub>)<sub>n</sub>", blurb: "Lobs a net. Every monster within 3 metres of where it lands is tangled for 3.5 seconds. Poly(ethene) is a polymer: very long chains of ethene units. Its cost here counts 10 units. Each shot uses 3 ammo." },
+    "weapon-aspirin": { name: "Aspirin Dart", formula: "C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>", blurb: "Fires a dart that does 1. Where it lands, a healing spot stays for 8 seconds: stand in it to gain 2 health a second. Aspirin is a painkiller made from salicylic acid; a related compound is found in willow bark. Each shot uses 2 ammo." },
+    "weapon-sf6": { name: "Heavy Gas", formula: "SF<sub>6</sub>", blurb: "Lobs a canister of sulfur hexafluoride. It bursts into a low cloud for 12 seconds that slows every monster in it. The gas is about five times as dense as air, so it lies low. It is colourless: the game tints it so you can see it. Each shot uses 3 ammo." },
+    "weapon-nahco3": { name: "Bicarb Fizzer", formula: "NaHCO<sub>3</sub>", blurb: "Fires puffs of sodium hydrogencarbonate (baking soda) that do 1. Hit a monster the Acid Sprayer is corroding and you get a burst of carbon dioxide: every monster within 3 metres takes 3 and is thrown back. An acid and a hydrogencarbonate react to make a salt, water and carbon dioxide. Starts with 30 ammo and carries 90." },
+    "weapon-cellulose": { name: "Cellulose Bow", formula: "(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>", blurb: "Hold the trigger to draw and let go to shoot: the longer the draw, the faster the arrow and the harder it hits. Normal arrows are free and never run out; fire, explosive and spider arrows are in the Shop, and X changes arrow. Wood is mostly cellulose, a polymer made from glucose. Its cost here counts 2 units." },
     "blaster-supporter": { name: "Supporter Blaster", blurb: "A thank-you for supporting the site. Same power as the Starter." }
   };
   var PNAME = { p: "Protons", n: "Neutrons", e: "Electrons" };
@@ -634,6 +667,12 @@
   }
   function buildFilters() {
     var chip = function (group, key, label, color) { var on = (group === "cat" ? fCat : fView) === key; return '<button type="button" class="chip" data-k="f:' + group + ":" + key + '" aria-pressed="' + on + '"' + (color ? ' style="--chipc:' + color + '"' : "") + ">" + label + "</button>"; };
+    if (FULL) {   /* 11 Dec 2026: the twelve family buttons became one drop-down list */
+      $("filters").innerHTML = chip("view", "all", "All") + chip("view", "owned", 'Collected (<span id="fOwnedN">' + ownedCount() + "</span>)", "#39ff14") + chip("view", "afford", "Can afford", "#00f0ff") +
+        '<select id="catSel" class="chipsel" aria-label="Element family"><option value="all">All 118</option>' +
+        Object.keys(CATS).map(function (k) { return '<option value="' + k + '"' + (fCat === k ? " selected" : "") + ">" + CATS[k].label + "</option>"; }).join("") + "</select>";
+      return;
+    }
     $("filters").innerHTML = chip("view", "all", "All") + chip("view", "owned", "Collected", "#39ff14") + chip("view", "afford", "Can afford", "#00f0ff") + '<span class="sep"></span>' + chip("cat", "all", "All 118") +
       Object.keys(CATS).map(function (k) { return chip("cat", k, CATS[k].label, CATS[k].color); }).join("");
   }
@@ -695,7 +734,7 @@
     ["fun", "How much fun was the game?", [["1", "1 &middot; none"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 &middot; loads"]]],
     ["clear", "How easy was it to work out what to do?", [["1", "1 &middot; very hard"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 &middot; very easy"]]],
     ["speed", "How did it run on your computer?", [["smooth", "Smoothly"], ["jerky", "A bit jerky"], ["slow", "Too slow to play"]]],
-    ["forge", "Did you make a weapon in The Forge?", [["yes", "Yes"], ["stuck", "I tried but got stuck"], ["no", "I did not try"]]],
+    ["forge", "Did you make a weapon?", [["yes", "Yes"], ["stuck", "I tried but got stuck"], ["no", "I did not try"]]],
     ["lessons", "Would you do mini-lessons to earn coins for new worlds?", [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]]]
   ];
   var FB_MORE = [["worlds", "More worlds"], ["weapons", "More weapons"], ["monsters", "More kinds of enemy"], ["harder", "Harder levels"], ["easier", "Easier levels"], ["moreq", "More questions"], ["fewerq", "Fewer questions"]];
@@ -764,7 +803,7 @@
     });
     $("map").innerHTML = h;
     $("legend").innerHTML = Object.keys(CATS).map(function (k) { return '<span><i style="background:' + CATS[k].color + '"></i>' + CATS[k].label + "</span>"; }).join("");
-    $("coinGlyph").innerHTML = vcoin(26);
+    if ($("coinGlyph")) $("coinGlyph").innerHTML = vcoin(26);
   }
   function renderMap() {
     var bal = coins(), si = signedIn();
@@ -787,6 +826,8 @@
       }
       var lab = el.name + (gs.length ? ". Stars: " + gs.map(function (g, i) { return "level " + (i + 1) + " " + (g ? GRADES[g].toLowerCase() : "not finished"); }).join(", ") : "");
       if (t.getAttribute("aria-label") !== lab) t.setAttribute("aria-label", lab);
+      var tip = FULL && !own ? el.name + " \u00b7 collect for " + el.n + " coins" : el.name;
+      if (t.getAttribute("title") !== tip) t.setAttribute("title", tip);
       t.className = cls;
     });
   }
@@ -835,7 +876,7 @@
   }
   function forgePanel() {
     var all = Object.keys(GAME_WEAPONS).filter(function (id) { return WEAPON_INFO[id]; });   // guns that can be made first, then those still to come
-    var ids = ["blaster-starter"].concat(all.filter(function (id) { return !WEAPON_INFO[id].soon; })), cur = picked(), h = '<h2 class="arth"><img src="' + BASE + 'img/forge.svg" alt="" width="72" height="72">The Forge</h2><p class="soft">Bond atoms into a compound to make its weapon. A weapon you make works in every world.</p>';
+    var ids = ["blaster-starter"].concat(all.filter(function (id) { return !WEAPON_INFO[id].soon; })), cur = picked(), h = '<h2 class="arth"><img src="' + BASE + 'img/forge.svg" alt="" width="72" height="72">Weapons</h2><p class="soft">Bond atoms into a compound to make its weapon. A weapon you make works in every world.</p>';
     if (ownsWeapon("blaster-supporter")) ids.push("blaster-supporter");
     ids = ids.concat(all.filter(function (id) { return WEAPON_INFO[id].soon; }));
     if (inBank()) { var at = game.atoms || {}; h += '<p>Your atoms: ' + Object.keys(GAME_ATOMS).map(function (s) { return "<b>" + (at[s] || 0) + "</b> " + BYSYM[s].name.toLowerCase(); }).join(", ") + ".</p>"; }
@@ -852,20 +893,28 @@
   }
   /* The Shop (Nov 2026). It took the Particle Bank's place: the counts and the particle buttons are here now. */
   function shopPanel() {
-    var bal = coins(), h = '<h2 class="arth"><img src="' + BASE + 'img/shop.svg" alt="" width="72" height="72">The Shop</h2><p class="soft">Spend your Velvet Coins here. The protons, neutrons and electrons you find build atoms for the Forge.</p>' +
+    var bal = coins(), h = '<h2 class="arth"><img src="' + BASE + 'img/shop.svg" alt="" width="72" height="72">Shop</h2><p class="soft">Spend your Velvet Coins here. The protons, neutrons and electrons you find build atoms for your weapons.</p>' +
       '<div class="counts"><div><b>' + bal + "</b>Velvet Coins</div>" + partsHtml(hand()) + "</div>";
     if (!signedIn()) return h + '<p><b>Sign in to keep your particles on your account and to use the Shop.</b> Until then your particles are kept on this device only.</p><div class="row">' + btn("signin", "Sign in or make an account") + "</div>";
     if (!inBank()) return h + '<p class="soft">The Shop is not switched on yet. You can still play, and what you find is kept on this device.</p>';
     if (!shopOn()) return h + particlesPart(bal);   // an accounts server from before the Shop: particles only, as the Particle Bank was
     // thrown items
     h += '<h3>Thrown items</h3><p class="soft">In a world, press F to throw and Q to change item. You only use one up when you throw it.</p>';
-    Object.keys(CARRY_MAX).forEach(function (id) {
+    THROWN.forEach(function (id) {
       var info = SHOP_INFO[id], spec = GAME_ITEMS[id], n = itemCount(id), need = spec.needs && !ownsEl(+spec.needs) ? +spec.needs : 0, b;
       if (need) b = btn("el:" + need, "Collect " + esc(ELS[need - 1].name) + " first &middot; " + need + " coins");   // the Flash is sold only to an account that owns Magnesium
       else if (n >= ITEM_HOLD_MAX) b = btn("", "You cannot hold more", "", true);
       else b = btn("shopbuy:" + id, "Buy 1 &middot; " + spec.price + " coins", "", bal < spec.price) + (n + 5 <= ITEM_HOLD_MAX ? btn("shopbuy:" + id + ":5", "Buy 5 &middot; " + 5 * spec.price + " coins", "", bal < 5 * spec.price) : "");
       h += '<div class="item"><h4>' + info.name + ' <span class="have">You have ' + n + "</span></h4><p><span class=\"formula\">" + info.formula + "</span> &nbsp;" + info.what +
         "</p><p>" + info.blurb + '</p><p class="soft">A run carries up to ' + CARRY_MAX[id] + '.</p><div class="row">' + b + "</div></div>";
+    });
+    // the bow's arrows (10 Dec 2026)
+    h += '<h3>Arrows</h3><p class="soft">For the Cellulose Bow (make it in Weapons). Normal arrows are free. In a world, press X to change arrow. You only use one up when you shoot it.</p>';
+    Object.keys(ARROW_PACK).forEach(function (id) {
+      var info = SHOP_INFO[id], price = GAME_ITEMS[id].price, n = itemCount(id), k = ARROW_PACK[id], b;
+      if (n + k > ITEM_HOLD_MAX) b = btn("", "You cannot hold more", "", true);
+      else b = btn("shopbuy:" + id + ":" + k, "Buy " + k + " &middot; " + k * price + " coins", "", bal < k * price);
+      h += '<div class="item"><h4>' + info.name + ' <span class="have">You have ' + n + "</span></h4><p>" + info.blurb + '</p><p class="soft">A run carries up to ' + CARRY_MAX[id] + '.</p><div class="row">' + b + "</div></div>";
     });
     // boosts
     h += '<h3>Boosts</h3><p class="soft">Tick the ones to take into your next run. A boost is used up when the run starts.</p>';
@@ -899,19 +948,22 @@
     var d = $("drawer");
     document.body.classList.toggle("vw-drawer", !!drawer);
     if (!drawer) { d.classList.remove("open"); return; }
-    d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>The Forge</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>The Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
+    d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
     d.classList.add("open");
   }
   function render() {
     var w = wallet(), oc = ownedCount(), hd = hand(), f = found(), s = GAME_WORLDS[WORLD];
-    $("hCoins").textContent = w ? (w.coins || 0) : 0;
-    $("hOwned").textContent = oc + " / 118"; $("hBar").style.width = (oc / 118 * 100).toFixed(1) + "%";
-    $("hCap").innerHTML = !signedIn() ? '<a href="#" data-k="signin">Log in</a> to start collecting. Your coins and elements save to your account.' :
+    if ($("hCoins")) $("hCoins").textContent = w ? (w.coins || 0) : 0;
+    if ($("hOwned")) { $("hOwned").textContent = oc + " / 118"; $("hBar").style.width = (oc / 118 * 100).toFixed(1) + "%"; }
+    if ($("fOwnedN")) $("fOwnedN").textContent = oc;
+    if ($("hCap")) $("hCap").innerHTML = !signedIn() ? '<a href="#" data-k="signin">Log in</a> to start collecting. Your coins and elements save to your account.' :
       (w && typeof w.capRemaining === "number" ? "Earnable today: <b>" + w.capRemaining + "</b> / " + (w.dailyCap || 150) + " coins" : "");
     if (FULL) {
       var fs = fbState(); $("fbBtn").style.display = fs ? "none" : ""; if ($("endFb")) $("endFb").style.display = fs ? "none" : "";
-      $("hParts").innerHTML = ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span>' + hd[t] + "</span>"; }).join("");
-      $("courseChip").innerHTML = "<b>" + esc(courseName()) + "</b> " + btn("open:course", course.chosen ? "Change" : "Choose your course", course.chosen ? "" : "pick");
+      var PSYM = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" };
+      $("hParts").setAttribute("aria-label", "Particles");
+      $("hParts").innerHTML = ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PSYM[t] + "</span>" + hd[t] + "</span>"; }).join("");
+      $("courseChip").innerHTML = course.chosen ? '<button type="button" class="cbtn" data-k="open:course" title="Change your course">' + esc(courseName()) + ' <span aria-hidden="true">&#9662;</span></button>' : btn("open:course", "Choose your course", "pick");
       if (!started) {   // the top bar's button: Play for a new player, Continue after a first win; the note says where it leads
         var nx = nextPlay(), pb = $("playBtn");
         pb.textContent = nx && !nx.fresh ? "Continue" : "Play"; pb.disabled = !canPlay || !nx;
@@ -920,6 +972,9 @@
     }
     renderMap(); renderDrawer();
   }
+  document.addEventListener("change", function (ev) {
+    if (ev.target && ev.target.id === "catSel") { fCat = ev.target.value; track("filter", { which: fCat }); renderMap(); }
+  });
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("[data-k]"); if (!b || b.disabled) return;
     var k = b.getAttribute("data-k"), parts = k.split(":");

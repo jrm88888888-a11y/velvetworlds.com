@@ -230,3 +230,22 @@
   .topic .ttitle{font-weight:700;line-height:1.3}
   .topic .soft{font-size:12px}
   #endDose{font-weight:700}
+
+  /* The Blaster page's slim top bar (11 Dec 2026, Billy): course, particles, Weapons and Shop in one row. #lobby.slim is set
+     on the Blaster page only; the Element Shop keeps the rules above. */
+  #lobby.slim .marquee{margin-bottom:12px}
+  #lobby.slim .hud{align-items:center;gap:10px;margin-bottom:12px}
+  #lobby.slim .hud .cell{padding:7px 12px;border-width:2.5px}
+  #lobby.slim #cellCourse{background:none;border:0;box-shadow:none;padding:0}
+  #lobby.slim .cbtn{font:600 15px var(--disp);color:var(--text);background:transparent;border:2px solid var(--cyan);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:none}
+  #lobby.slim .cbtn:hover{background:#00f0ff1a}
+  #lobby.slim .parts{gap:16px}
+  #lobby.slim .parts span{font-size:17px}
+  #lobby.slim .parts .psym{font:600 14px var(--disp);color:var(--dim);margin-right:4px}
+  #lobby.slim .parts .psym sup{font-size:10px}
+  #lobby.slim .hud .acts{flex-direction:row;margin-left:auto;gap:10px}
+  #lobby.slim .hud .acts button.picbtn{padding:4px 16px 4px 8px}
+  #lobby.slim .mapcard{padding-top:12px}
+  #lobby.slim .filters{margin-top:0;margin-bottom:6px}
+  .chipsel{font:600 12px var(--disp);letter-spacing:.5px;color:var(--text);background:#0a0a28;border:2px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
+  @media (max-width:700px){#lobby.slim .hud .acts{margin-left:0}}
