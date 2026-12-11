@@ -8,7 +8,7 @@
   var root = document.getElementById("vg-app");
   var SITE = window.AISM_SITE || "https://aistudymethod.com";
   var ENGINE = "/velvet-worlds/game/index", ENGINE_BYTES = 39514754;   // the same engine files as Velvet Blaster
-  var PCK = "/golf/game/golf.pck", PCK_V = "20261123m", PCK_BYTES = 5691852;
+  var PCK = "/golf/game/golf.pck", PCK_V = "20261211a", PCK_BYTES = 5764636;
   var PACKS = "/velvet-worlds/packs/", PACKS_V = "20261122c";
   var LS_LOCAL = "vg-local", LS_SEL = "vg-course";
 
@@ -42,6 +42,18 @@
     "ball-pink": { price: 50, keep: true, slot: "ball" },
     "ball-violet": { price: 50, keep: true, slot: "ball" },
     "ball-gold": { price: 300, keep: true, slot: "ball" },
+    "club-cradle": { price: 150, keep: true, slot: "club" },
+    "club-fork": { price: 150, keep: true, slot: "club" },
+    "club-magnet": { price: 150, keep: true, slot: "club" },
+    "club-tesla": { price: 150, keep: true, slot: "club" },
+    "club-pendulum": { price: 150, keep: true, slot: "club" },
+    "club-gold": { price: 400, keep: true, slot: "club" },
+    "flag-quark": { price: 80, keep: true, slot: "flag" },
+    "flag-lepton": { price: 80, keep: true, slot: "flag" },
+    "flag-boson": { price: 80, keep: true, slot: "flag" },
+    "flag-higgs": { price: 80, keep: true, slot: "flag" },
+    "flag-graviton": { price: 80, keep: true, slot: "flag" },
+    "flag-gold": { price: 250, keep: true, slot: "flag" },
     "boost-mulligan": { price: 5 },              // replay one putt
     "up-aim": { levels: [100, 200, 300] },       // a longer aim line
   };
@@ -74,6 +86,25 @@
   var BALL_COLOURS = { "": "#ffffff", "ball-red": "#f23338", "ball-blue": "#4080ff", "ball-lime": "#99f233", "ball-orange": "#ff8c1f", "ball-pink": "#ff73bf", "ball-violet": "#9e66ff", "ball-gold": "#ffcc33" };
   var BALL_NAMES = { "": "White", "ball-red": "Red", "ball-blue": "Blue", "ball-lime": "Lime", "ball-orange": "Orange", "ball-pink": "Pink", "ball-violet": "Violet", "ball-gold": "Gold" };
   /* The course a student chose in Velvet Blaster decides which questions golf asks (the same packs). */
+  /* Putters and flags (Dec 2026). "" is everyone's default (the wooden putter, the red flag). Each look the account
+     wears is fetched as its own small pack, look-<pack>.pck, when a game starts. The facts are worded for accuracy. */
+  var LOOKS = {
+    "club": { "": { name: "Wooden", img: "club-wood", fact: "Everyone's first putter." },
+      "club-cradle": { name: "Newton's Cradle", pack: "cradle", fact: "Momentum is passed along the line of balls." },
+      "club-fork": { name: "Tuning Fork", pack: "fork", fact: "It vibrates at one frequency: the higher the frequency, the higher the pitch." },
+      "club-magnet": { name: "Horseshoe Magnet", pack: "magnet", fact: "Its magnetic field runs from the north pole to the south pole." },
+      "club-tesla": { name: "Tesla Coil", pack: "tesla", fact: "A transformer that makes voltages high enough to spark through air." },
+      "club-pendulum": { name: "Pendulum", pack: "pendulum", fact: "For small swings, its period depends on its length, not the mass of the bob." },
+      "club-gold": { name: "Gold", pack: "goldclub", fact: "Gold is so unreactive that it does not tarnish." } },
+    "flag": { "": { name: "Red", img: "flag-red", fact: "The flag on every course." },
+      "flag-quark": { name: "Quark", pack: "quark", fact: "Quarks carry a colour charge: red, green or blue." },
+      "flag-lepton": { name: "Lepton", pack: "lepton", fact: "The electron is a lepton." },
+      "flag-boson": { name: "Boson", pack: "boson", fact: "The photon, the particle of light, is a boson." },
+      "flag-higgs": { name: "Higgs", pack: "higgs", fact: "The Higgs field gives many particles their mass." },
+      "flag-graviton": { name: "Graviton", pack: "graviton", fact: "A hypothetical particle that would carry gravity." },
+      "flag-gold": { name: "Gold", pack: "goldflag", fact: "For the finest golfers." } }
+  };
+  var LOOK_PACK_BYTES = { cradle: 387656, fork: 209956, magnet: 547208, tesla: 417684, pendulum: 388140, goldclub: 496364, quark: 278132, lepton: 381304, boson: 402836, higgs: 371972, graviton: 449404, goldflag: 291980 };
   var LIBS = { ks3: { chemistry: "ks3-science" }, gcse: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics" },
     ib: { biology: "ib-biology", chemistry: "ib-chemistry", physics: "ib-physics" }, alevel: { biology: "alevel-biology", chemistry: "alevel-chemistry", physics: "alevel-physics" },
     ap: { biology: "ap-biology", chemistry: "ap-chemistry", "physics-1": "ap-physics-1", "physics-2": "ap-physics-2", "physics-c-mechanics": "ap-physics-c-mechanics", "physics-c-em": "ap-physics-c-em" } };
@@ -189,7 +220,20 @@
       var label = on ? "Wearing" : have ? "Wear" : price + " ●";
       h += '<button type="button" class="ball' + (on ? " on" : "") + '" data-ball="' + id + '"' + ((on || busy || !signedIn() || (!have && coins() < price)) ? " disabled" : "") + ' aria-label="' + BALL_NAMES[id] + " ball: " + label + '"><i style="background:' + BALL_COLOURS[id] + '"></i>' + BALL_NAMES[id] + "<span>" + label + "</span></button>";
     });
-    h += "</div><h3>Help on the course</h3>";
+    h += "</div>";
+    [["club", "Putters"], ["flag", "Flags"]].forEach(function (sl) {
+      var slot = sl[0], on = golf.equip[slot] || "";
+      h += "<h3>" + sl[1] + '</h3><div class="looks">';
+      Object.keys(LOOKS[slot]).forEach(function (id) {
+        var L = LOOKS[slot][id], have = id === "" || owned(id), price = id ? GOLF_ITEMS[id].price : 0, wearing = on === id;
+        var label = wearing ? "Wearing" : have ? "Wear" : price + " ●";
+        h += '<button type="button" class="look' + (wearing ? " on" : "") + '" data-look="' + id + '" data-slot="' + slot + '"' + ((wearing || busy || !signedIn() || (!have && coins() < price)) ? " disabled" : "")
+          + ' title="' + esc(L.fact) + '" aria-label="' + esc(L.name) + " " + (slot === "club" ? "putter" : "flag") + ": " + label + '"><img src="/golf/img/looks/' + (L.img || id) + '.webp" alt="" width="56" height="56" loading="lazy">'
+          + esc(L.name) + "<small>" + esc(L.fact) + "</small><span>" + label + "</span></button>";
+      });
+      h += "</div>";
+    });
+    h += "<h3>Help on the course</h3>";
     var mull = golf.items["boost-mulligan"] || 0, mp = GOLF_ITEMS["boost-mulligan"].price;
     h += '<div class="buyrow"><div class="t">Mulligan<small>Take back one putt. You have ' + mull + '. You can also win them by answering questions.</small></div>'
       + '<button type="button" data-buy="boost-mulligan" data-count="1"' + (!signedIn() || busy || coins() < mp ? " disabled" : "") + ">1 for " + mp + " ●</button>"
@@ -197,7 +241,7 @@
     var lv = golf.upgrades["up-aim"] || 0, levels = GOLF_ITEMS["up-aim"].levels, next = levels[lv];
     h += '<div class="buyrow"><div class="t">Longer aim line<small>Level ' + lv + " of " + levels.length + ". Each level makes the line half as long again.</small></div>"
       + (lv >= levels.length ? "<button type=\"button\" disabled>Full</button>" : '<button type="button" data-upgrade="up-aim"' + (!signedIn() || busy || coins() < next ? " disabled" : "") + ">Level " + (lv + 1) + " for " + next + " ●</button>") + "</div>";
-    h += '<p class="soonlist">Coming to the shop: ball trails, cup effects, flags, putters and putt sounds.</p>';
+    h += '<p class="soonlist">Coming to the shop: ball trails, cup effects and putt sounds.</p>';
     return h + "</div>";
   }
   function paint() {
@@ -232,7 +276,7 @@
 
   /* ---- clicks ---- */
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-course],[data-play],[data-open],[data-ball],[data-buy],[data-upgrade],[data-signin],[data-out]") : null;
+    var t = e.target.closest ? e.target.closest("[data-course],[data-play],[data-open],[data-ball],[data-look],[data-buy],[data-upgrade],[data-signin],[data-out]") : null;
     if (!t) return;
     if (t.hasAttribute("data-out")) { track("go to lessons"); return; }
     if (t.hasAttribute("data-signin")) { e.preventDefault(); if (auth && auth.open) auth.open("login", { source: "golf" }); return; }
@@ -244,6 +288,12 @@
       var id = t.getAttribute("data-ball");
       if (id === "" || owned(id)) act({ op: "golf-equip", slot: "ball", item: id }, function () { track("ball worn", { item: id || "white" }); });
       else act({ op: "golf-shop", item: id }, function () { track("bought", { item: id }); act({ op: "golf-equip", slot: "ball", item: id }); });
+      return;
+    }
+    if (t.hasAttribute("data-look")) {
+      var look = t.getAttribute("data-look"), slot = t.getAttribute("data-slot");
+      if (look === "" || owned(look)) act({ op: "golf-equip", slot: slot, item: look }, function () { track(slot + " worn", { item: look || "default" }); });
+      else act({ op: "golf-shop", item: look }, function () { track("bought", { item: look }); act({ op: "golf-equip", slot: slot, item: look }); });
       return;
     }
     if (t.hasAttribute("data-buy")) { var item = t.getAttribute("data-buy"), n = +t.getAttribute("data-count") || 1; act({ op: "golf-shop", item: item, count: n }, function () { track("bought", { item: item, count: String(n) }); }); return; }
@@ -268,9 +318,12 @@
       window.vgState = stateForGame(course, level, cur.questions);
       if (!window.Engine) await loadScript(ENGINE + ".js");
       var sizes = {}; sizes[ENGINE + ".wasm"] = ENGINE_BYTES; sizes[PCK] = PCK_BYTES;
+      var lookPacks = ["club", "flag"].map(function (slot) { var L = LOOKS[slot][golf.equip[slot] || ""]; return L && L.pack; }).filter(Boolean);
+      lookPacks.forEach(function (p) { sizes["/golf/game/looks/look-" + p + ".pck"] = LOOK_PACK_BYTES[p]; });
       engine = new window.Engine({ canvas: document.getElementById("canvas"), executable: ENGINE, canvasResizePolicy: 2, focusCanvas: true, fileSizes: sizes, args: [],
         onProgress: function (c, t) { if (t > 0) document.getElementById("loadBar").value = Math.min(100, Math.round(100 * c / t)); } });
-      await Promise.all([engine.init(ENGINE), engine.preloadFile(PCK + "?v=" + PCK_V, "index.pck")]);
+      await Promise.all([engine.init(ENGINE), engine.preloadFile(PCK + "?v=" + PCK_V, "index.pck")]
+        .concat(lookPacks.map(function (p) { return engine.preloadFile("/golf/game/looks/look-" + p + ".pck?v=" + PCK_V, "look-" + p + ".pck").catch(function () { track("look pack failed", { pack: p }); }); })));   // the default putter or flag is better than no game
       await engine.start({ args: ["--main-pack", "index.pck"] });
     } catch (err) {
       track("load failed"); playing = false; document.body.style.overflow = ""; document.body.classList.remove("vg-playing"); say("The game could not load. Check your connection and try again.");
