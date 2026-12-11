@@ -26,6 +26,8 @@
                    collected, and the daily limit belongs where coins are earned. The Element Shop (collection mode) keeps them. */
     ["#lobby .hud .cell.coins", "#lobby .hud .cell.prog", "#mSub", "#mapTitle", "#mapLead", "#cellCourse .k", "#cellParts .k"].forEach(function (s) { var e = document.querySelector(s); if (e) e.remove(); });
     document.getElementById("lobby").classList.add("slim");
+    document.body.classList.add("vw-modal");   /* 11 Dec 2026: panels open as pop-ups over a faded map */
+    document.body.insertAdjacentHTML("beforeend", '<div id="vwVeil" data-k="close" aria-hidden="true"></div>');
   }
   if (!FULL) {
     ["cellPlay", "cellCourse", "notComputer", "cellParts", "acts", "stage", "keyWorld", "credits"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
@@ -868,76 +870,135 @@
     if (a && GAME_ATOM_NEEDS[a] && !shopOn() && signedIn()) a = null;   // magnesium atoms came with the Shop: not offered against an older accounts server
     if (a) {
       var c = GAME_ATOMS[a], have = (inBank() && game.atoms && game.atoms[a]) || 0, hd = hand();
-      h += "<h3>" + esc(el.name) + ' atoms</h3><p>One atom of ' + ATOM_ISO[a] + " needs " + costText(c) + '.</p><p class="soft">You have ' + plural(have, "atom") + ".</p>";
+      h += '<h3 id="elAtoms">' + esc(el.name) + ' atoms</h3><p>One atom of ' + ATOM_ISO[a] + " needs " + costText(c) + '.</p><p class="soft">You have ' + plural(have, "atom") + ".</p>";
       var needEl = GAME_ATOM_NEEDS[a] && !ownsEl(+GAME_ATOM_NEEDS[a]);   // magnesium: only with the element collected
       h += '<div class="row">' + (needEl ? '<span class="soft">Collect ' + esc(el.name) + " to build its atoms.</span>" : inBank() ? btn("atom:" + a, "Build 1 atom", "", !(hd.p >= c.z && hd.n >= c.n && hd.e >= c.z)) : (si ? '<span class="soft">The Shop is not switched on yet.</span>' : btn("signin", "Sign in to build atoms"))) + "</div>";
     }
     return h;
   }
-  function forgePanel() {
-    var all = Object.keys(GAME_WEAPONS).filter(function (id) { return WEAPON_INFO[id]; });   // guns that can be made first, then those still to come
-    var ids = ["blaster-starter"].concat(all.filter(function (id) { return !WEAPON_INFO[id].soon; })), cur = picked(), h = '<h2 class="arth"><img src="' + BASE + 'img/forge.svg" alt="" width="72" height="72">Weapons</h2><p class="soft">Bond atoms into a compound to make its weapon. A weapon you make works in every world.</p>';
-    if (ownsWeapon("blaster-supporter")) ids.push("blaster-supporter");
-    ids = ids.concat(all.filter(function (id) { return WEAPON_INFO[id].soon; }));
-    if (inBank()) { var at = game.atoms || {}; h += '<p>Your atoms: ' + Object.keys(GAME_ATOMS).map(function (s) { return "<b>" + (at[s] || 0) + "</b> " + BYSYM[s].name.toLowerCase(); }).join(", ") + ".</p>"; }
-    else h += '<div class="row">' + (signedIn() ? '<span class="soft">The Shop is not switched on yet.</span>' : btn("signin", "Sign in to make weapons")) + "</div>";
-    ids.forEach(function (id) {
-      var info = WEAPON_INFO[id], r = GAME_WEAPONS[id], mine = ownsWeapon(id), b;
-      if (info.soon) { h += '<div class="item"><h4>' + info.name + ' <span class="have">Coming soon</span></h4><p><span class="formula">' + info.formula + "</span> &nbsp;" + recipeText(r) + "</p></div>"; return; }
-      if (mine) b = id === cur ? btn("", "In your hand", "", true) : btn("pick:" + id, "Use this", "pick");
-      else b = btn("make:" + id, "Make it", "", !(inBank() && Object.keys(r).every(function (s) { return ((game.atoms || {})[s] || 0) >= r[s]; })));
-      h += '<div class="item' + (id === cur ? " on" : "") + '"><img src="' + BASE + "img/" + id + '.webp" alt="" width="300" height="84"><h4>' + info.name + "</h4>" +
-        (r ? '<p><span class="formula">' + info.formula + "</span> &nbsp;" + recipeText(r) + "</p>" : "") + "<p>" + info.blurb + '</p><div class="row">' + b + "</div></div>";
-    });
-    return h + '<p class="soft" style="margin-top:14px">Build atoms by choosing an element on the map: ' + Object.keys(ATOM_OF).map(function (n) { return BYSYM[ATOM_OF[n]].name.toLowerCase(); }).join(", ") + '. Thrown items, boosts and looks are in the Shop.</p>';
+  /* ---- Weapons and the Shop as squares (11 Dec 2026, Billy): a picture and a formula on each square; hovering or
+     clicking a square shows it in the details box beside the grid, with its button. The atoms are a row of small tiles. ---- */
+  var wSel = "", sSel = "";
+  function atomCount(s) { return (inBank() && game.atoms && +game.atoms[s]) || 0; }
+  function atomSyms() { return Object.keys(GAME_ATOMS).sort(function (x, y) { return BYSYM[x].n - BYSYM[y].n; }); }
+  function atomTray(rec) {   // rec: the recipe to light up (green = enough, red = short), or null
+    return '<div class="sgl">Atoms</div><div class="atray" id="atray">' + atomSyms().map(function (s) {
+      var n = atomCount(s), el = BYSYM[s], need = rec && rec[s] ? rec[s] : 0;
+      return '<button type="button" class="at' + (n ? "" : " zero") + (need ? (n >= need ? " ok" : " short") : "") + '" data-k="elatom:' + el.n + '" data-at="' + s + '" style="--c:' + ((CATS[el.cat] || {}).color || "#e9e9ff") + '" title="' + el.name + ": " + plural(n, "atom") + '. Click to build more."><span class="asym">' + s + '</span><span class="anum">' + n + "</span></button>";
+    }).join("") + "</div>";
   }
-  /* The Shop (Nov 2026). It took the Particle Bank's place: the counts and the particle buttons are here now. */
+  function lightTray(rec) {
+    [].forEach.call(document.querySelectorAll("#atray .at"), function (t) {
+      var s = t.getAttribute("data-at"), need = rec && rec[s] ? rec[s] : 0, n = atomCount(s);
+      t.classList.toggle("ok", !!need && n >= need); t.classList.toggle("short", !!need && n < need);
+    });
+  }
+  function canMake(id) { var r = GAME_WEAPONS[id]; return !!(r && inBank() && Object.keys(r).every(function (s) { return atomCount(s) >= r[s]; })); }
+  function weaponIds() {   // in your hand, yours, ready to make, the rest, then any still to come
+    var ids = ["blaster-starter"].concat(ownsWeapon("blaster-supporter") ? ["blaster-supporter"] : [], Object.keys(GAME_WEAPONS).filter(function (id) { return WEAPON_INFO[id]; })), cur = picked();
+    var rank = function (id) { return id === cur ? 0 : ownsWeapon(id) ? 1 : WEAPON_INFO[id].soon ? 4 : canMake(id) ? 2 : 3; };
+    return ids.map(function (id, i) { return [id, i]; }).sort(function (x, y) { return rank(x[0]) - rank(y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
+  }
+  function wSquare(id) {
+    var info = WEAPON_INFO[id], cur = id === picked(), mine = ownsWeapon(id), st = cur ? "cur" : mine ? "own" : info.soon ? "no soon" : canMake(id) ? "can" : "no";
+    return '<button type="button" class="sq ' + st + (id === wSel ? " sel" : "") + '" data-k="wsel:' + id + '" data-wh="' + id + '" aria-label="' + esc(info.name) + '"><img src="' + BASE + "img/" + id + '.webp" alt="" loading="lazy"><span class="fm">' +
+      (info.formula || esc(info.name.split(" ")[0])) + "</span>" + (cur ? '<span class="tag" title="In your hand">&#10003;</span>' : "") + "</button>";
+  }
+  function wDetail(id) {
+    var info = WEAPON_INFO[id], r = GAME_WEAPONS[id], mine = ownsWeapon(id), cur = id === picked(), b;
+    if (info.soon) b = '<span class="soft">Coming soon</span>';
+    else if (cur) b = btn("", "&#10003; In your hand", "", true);
+    else if (mine) b = btn("pick:" + id, "Use this", "pick");
+    else if (!inBank()) b = signedIn() ? '<span class="soft">The Shop is not switched on yet.</span>' : btn("signin", "Sign in to make it", "go");
+    else b = btn("make:" + id, "Make it", "go", !canMake(id));
+    var rec = r && !mine ? '<div class="recipe">' + Object.keys(r).map(function (s) { var n = atomCount(s); return '<span class="rc ' + (n >= r[s] ? "ok" : "short") + '" title="' + BYSYM[s].name + '"><b>' + s + "</b> " + Math.min(n, r[s]) + "/" + r[s] + "</span>"; }).join("") + "</div>" : "";
+    return '<img class="dimg" src="' + BASE + "img/" + id + '.webp" alt=""><h4>' + info.name + "</h4>" + (info.formula ? '<div class="formula">' + info.formula + "</div>" : "") + rec + "<p>" + info.blurb + '</p><div class="row">' + b + "</div>";
+  }
+  function forgePanel() {
+    var ids = weaponIds(); if (ids.indexOf(wSel) < 0) wSel = picked();
+    return (inBank() ? atomTray(ownsWeapon(wSel) ? null : GAME_WEAPONS[wSel]) : "") +
+      '<div class="pgrid"><div><div class="sgl">Weapons</div><div class="sqs" id="wGrid">' + ids.map(wSquare).join("") + '</div></div><aside class="pdet" id="pDet" data-id="' + wSel + '">' + wDetail(wSel) + "</aside></div>";
+  }
+  /* The Shop's squares: no pictures exist for its items, so each has a small drawn sign. */
+  var ARROW_COL = { "item-arrow-fire": "#ff8a1f", "item-arrow-blast": "#ff4d4d", "item-arrow-spider": "#b373ff" };
+  function shopIcon(id) {
+    if (id === "item-pop") return '<span class="ico fx">H<sub>2</sub></span>';
+    if (id === "item-flash") return '<span class="ico fx">Mg</span>';
+    if (ARROW_COL[id]) return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L36 12" stroke="#d9c08c" stroke-width="4" stroke-linecap="round"/><path d="M30 8h12v12z" fill="' + ARROW_COL[id] + '"/><path d="M8 40l-2-8M8 40l8 2" stroke="#e9e9ff" stroke-width="3" stroke-linecap="round"/>' + (id === "item-arrow-blast" ? '<circle cx="38" cy="10" r="7" fill="none" stroke="#ffd83d" stroke-width="2" stroke-dasharray="3 3"/>' : "") + "</svg>";
+    if (id === "boost-ammo") return '<span class="ico fx">+20</span>';
+    if (id === "boost-shield") return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z" fill="#4d9eff" stroke="#e9e9ff" stroke-width="2.5"/></svg>';
+    if (id === "boost-life") return '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 23-17 23z" fill="#ff4f7a" stroke="#e9e9ff" stroke-width="2.5"/></svg>';
+    if (id.indexOf("part-") === 0) return '<span class="ico"><span class="dot big ' + id.slice(5) + '"></span></span>';
+    var sw = (SHOP_INFO[id] || {}).swatch || "#888";
+    return '<span class="ico sw ' + lookKind(id) + '" style="background:' + sw + '"></span>';
+  }
+  function shopGroups() {
+    return [["Throw", THROWN.slice()], ["Arrows", Object.keys(ARROW_PACK)], ["Boosts", ["boost-ammo", "boost-shield", "boost-life"]]]
+      .concat(LOOK_GROUPS.map(function (g) { return [g[1], Object.keys(GAME_ITEMS).filter(function (id) { return id.indexOf("look-" + g[0] + "-") === 0; })]; }))
+      .concat([["Particles", ["part-p", "part-n", "part-e"]]]);
+  }
+  function sPrice(id) { return id.indexOf("part-") === 0 ? 5 * PARTICLE_PRICE : ARROW_PACK[id] ? ARROW_PACK[id] * GAME_ITEMS[id].price : GAME_ITEMS[id].price; }
+  function sSquare(id) {
+    var part = id.indexOf("part-") === 0, look = !part && GAME_ITEMS[id].keep, n = part ? hand()[id.slice(5)] : look ? 0 : itemCount(id);
+    var mine = look && ownsLook(id), used = mine && lsGet(LS_LOOKS, {})[lookKind(id)] === id, ticked = id.indexOf("boost-") === 0 && n > 0 && lsGet(LS_BOOSTS, {})[id];
+    var price = sPrice(id), name = part ? "5 " + PNAME[id.slice(5)].toLowerCase() : SHOP_INFO[id].name;
+    return '<button type="button" class="sq s' + (used || ticked ? " cur" : mine || n > 0 ? " own" : "") + (!mine && coins() < price ? " poor" : "") + (id === sSel ? " sel" : "") + '" data-k="ssel:' + id + '" data-sh="' + id + '" aria-label="' + esc(name) + '">' +
+      shopIcon(id) + (mine ? '<span class="pr own">Yours</span>' : '<span class="pr">' + vcoin(13) + price + (ARROW_PACK[id] ? ' <small>&times;' + ARROW_PACK[id] + "</small>" : part ? ' <small>&times;5</small>' : "") + "</span>") +
+      (used || ticked ? '<span class="tag">&#10003;</span>' : !look && n > 0 ? '<span class="cnt">' + n + "</span>" : "") + "</button>";
+  }
+  function sDetail(id) {
+    var bal = coins(), h = "", b = "";
+    if (id.indexOf("part-") === 0) {
+      var t = id.slice(5), k = "buy:" + t, cost = 5 * PARTICLE_PRICE;
+      h = "<h4>5 " + PNAME[t].toLowerCase() + '</h4><p class="soft">You have ' + hand()[t] + ". Finding them in a world is free.</p>";
+      b = sure === k ? btn(k, "Spend " + cost + " coins?", "sure") : btn(k, vcoin(14) + " " + cost, "go", bal < cost);
+      return h + '<div class="row">' + b + "</div>";
+    }
+    var info = SHOP_INFO[id], spec = GAME_ITEMS[id], n = itemCount(id);
+    h = "<h4>" + info.name + "</h4>" + (info.formula ? '<div class="formula">' + info.formula + '</div>' : "") + (info.blurb ? "<p>" + info.blurb + "</p>" : "");
+    if (spec.keep) {
+      var mine = ownsLook(id), cur = mine && lsGet(LS_LOOKS, {})[lookKind(id)] === id, k2 = "shopbuy:" + id;
+      b = mine ? btn("look:" + id, cur ? "&#10003; In use" : "Use this", cur ? "pick" : "") : sure === k2 ? btn(k2, "Spend " + spec.price + " coins?", "sure") : btn(k2, vcoin(14) + " " + spec.price, "go", bal < spec.price);
+    } else {
+      if (!/^look/.test(id)) h += '<p class="soft">You have ' + n + (CARRY_MAX[id] ? " &middot; a run carries " + CARRY_MAX[id] : "") + "</p>";
+      var need = spec.needs && !ownsEl(+spec.needs) ? +spec.needs : 0, pk = ARROW_PACK[id] || 1;
+      if (need) b = btn("el:" + need, "Collect " + esc(ELS[need - 1].name) + " first");
+      else if (n + pk > ITEM_HOLD_MAX) b = btn("", "You cannot hold more", "", true);
+      else {
+        b = btn("shopbuy:" + id + (pk > 1 ? ":" + pk : ""), "Buy " + pk + " &middot; " + vcoin(14) + " " + pk * spec.price, "go", bal < pk * spec.price);
+        if (THROWN.indexOf(id) > -1 && n + 5 <= ITEM_HOLD_MAX) b += btn("shopbuy:" + id + ":5", "Buy 5 &middot; " + vcoin(14) + " " + 5 * spec.price, "", bal < 5 * spec.price);
+      }
+      if (id.indexOf("boost-") === 0 && n > 0) { var on = lsGet(LS_BOOSTS, {})[id]; b += btn("boost:" + id, on ? "&#10003; In your next run" : "Take into next run", on ? "pick" : ""); }
+    }
+    return h + '<div class="row">' + b + "</div>";
+  }
+  function shopHead() {
+    var hd = hand(), PS = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" };
+    return '<div class="shead"><span class="bal" title="Velvet Coins">' + vcoin(20) + "<b>" + coins() + '</b></span><span class="parts" aria-label="Particles">' +
+      ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PS[t] + "</span>" + hd[t] + "</span>"; }).join("") + "</span></div>";
+  }
   function shopPanel() {
-    var bal = coins(), h = '<h2 class="arth"><img src="' + BASE + 'img/shop.svg" alt="" width="72" height="72">Shop</h2><p class="soft">Spend your Velvet Coins here. The protons, neutrons and electrons you find build atoms for your weapons.</p>' +
-      '<div class="counts"><div><b>' + bal + "</b>Velvet Coins</div>" + partsHtml(hand()) + "</div>";
-    if (!signedIn()) return h + '<p><b>Sign in to keep your particles on your account and to use the Shop.</b> Until then your particles are kept on this device only.</p><div class="row">' + btn("signin", "Sign in or make an account") + "</div>";
-    if (!inBank()) return h + '<p class="soft">The Shop is not switched on yet. You can still play, and what you find is kept on this device.</p>';
-    if (!shopOn()) return h + particlesPart(bal);   // an accounts server from before the Shop: particles only, as the Particle Bank was
-    // thrown items
-    h += '<h3>Thrown items</h3><p class="soft">In a world, press F to throw and Q to change item. You only use one up when you throw it.</p>';
-    THROWN.forEach(function (id) {
-      var info = SHOP_INFO[id], spec = GAME_ITEMS[id], n = itemCount(id), need = spec.needs && !ownsEl(+spec.needs) ? +spec.needs : 0, b;
-      if (need) b = btn("el:" + need, "Collect " + esc(ELS[need - 1].name) + " first &middot; " + need + " coins");   // the Flash is sold only to an account that owns Magnesium
-      else if (n >= ITEM_HOLD_MAX) b = btn("", "You cannot hold more", "", true);
-      else b = btn("shopbuy:" + id, "Buy 1 &middot; " + spec.price + " coins", "", bal < spec.price) + (n + 5 <= ITEM_HOLD_MAX ? btn("shopbuy:" + id + ":5", "Buy 5 &middot; " + 5 * spec.price + " coins", "", bal < 5 * spec.price) : "");
-      h += '<div class="item"><h4>' + info.name + ' <span class="have">You have ' + n + "</span></h4><p><span class=\"formula\">" + info.formula + "</span> &nbsp;" + info.what +
-        "</p><p>" + info.blurb + '</p><p class="soft">A run carries up to ' + CARRY_MAX[id] + '.</p><div class="row">' + b + "</div></div>";
-    });
-    // the bow's arrows (10 Dec 2026)
-    h += '<h3>Arrows</h3><p class="soft">For the Cellulose Bow (make it in Weapons). Normal arrows are free. In a world, press X to change arrow. You only use one up when you shoot it.</p>';
-    Object.keys(ARROW_PACK).forEach(function (id) {
-      var info = SHOP_INFO[id], price = GAME_ITEMS[id].price, n = itemCount(id), k = ARROW_PACK[id], b;
-      if (n + k > ITEM_HOLD_MAX) b = btn("", "You cannot hold more", "", true);
-      else b = btn("shopbuy:" + id + ":" + k, "Buy " + k + " &middot; " + k * price + " coins", "", bal < k * price);
-      h += '<div class="item"><h4>' + info.name + ' <span class="have">You have ' + n + "</span></h4><p>" + info.blurb + '</p><p class="soft">A run carries up to ' + CARRY_MAX[id] + '.</p><div class="row">' + b + "</div></div>";
-    });
-    // boosts
-    h += '<h3>Boosts</h3><p class="soft">Tick the ones to take into your next run. A boost is used up when the run starts.</p>';
-    var on = lsGet(LS_BOOSTS, {});
-    ["boost-ammo", "boost-shield", "boost-life"].forEach(function (id) {
-      var info = SHOP_INFO[id], price = GAME_ITEMS[id].price, n = itemCount(id), ticked = n > 0 && on[id];
-      h += '<div class="item' + (ticked ? " on" : "") + '"><h4>' + info.name + ' <span class="have">You have ' + n + "</span></h4><p>" + info.blurb + '</p><div class="row">' +
-        btn("shopbuy:" + id, "Buy 1 &middot; " + price + " coins", "", bal < price || n >= ITEM_HOLD_MAX) + (n > 0 ? btn("boost:" + id, ticked ? "&#10003; In your next run" : "Take into your next run", ticked ? "pick" : "") : "") + "</div></div>";
-    });
-    // looks
-    var inUse = lsGet(LS_LOOKS, {});
-    LOOK_GROUPS.forEach(function (g) {
-      h += "<h3>" + g[1] + '</h3><p class="soft">' + g[2] + ' Bought once and kept.</p><div class="looks">';
-      Object.keys(GAME_ITEMS).filter(function (id) { return id.indexOf("look-" + g[0] + "-") === 0; }).forEach(function (id) {
-        var info = SHOP_INFO[id], price = GAME_ITEMS[id].price, mine = ownsLook(id), cur = mine && inUse[g[0]] === id, k = "shopbuy:" + id, b;
-        if (mine) b = btn("look:" + id, cur ? "&#10003; In use" : "Use this", cur ? "pick" : "");
-        else if (sure === k) b = btn(k, "Spend " + price + " coins?", "sure");
-        else b = btn(k, price + " coins", "", bal < price);
-        h += '<div class="look' + (cur ? " on" : "") + '"><span class="swatch" style="background:' + info.swatch + '"></span><b>' + info.name + "</b>" + b + "</div>";
-      });
-      h += "</div>";
-    });
-    return h + particlesPart(bal);
+    var h = shopHead();
+    if (!signedIn()) return h + '<div class="row" style="margin-top:14px">' + btn("signin", "Sign in to use the Shop", "go") + "</div>";
+    if (!inBank()) return h + '<p class="soft">The Shop is not switched on yet.</p>';
+    if (!shopOn()) return h + particlesPart(coins());   // an accounts server from before the Shop
+    var gs = shopGroups(), all = [].concat.apply([], gs.map(function (g) { return g[1]; }));
+    if (all.indexOf(sSel) < 0) sSel = all[0];
+    return h + '<div class="pgrid"><div>' + gs.map(function (g) { return '<div class="sgl">' + g[0] + '</div><div class="sqs sm">' + g[1].map(sSquare).join("") + "</div>"; }).join("") +
+      '</div><aside class="pdet" id="pDet" data-id="' + sSel + '">' + sDetail(sSel) + "</aside></div>";
+  }
+  /* Hovering a square previews it in the details box; a click (or a tap) chooses it. Off the squares, the box shows the
+     chosen one again, so its button always acts on the square that was clicked. The grid is not redrawn. */
+  function showDet(id, choose) {
+    var d = $("pDet"); if (!d || !drawer) return;
+    var weap = drawer.kind === "forge";
+    if (choose) {
+      if (weap) wSel = id; else { if (sSel !== id) sure = ""; sSel = id; }
+      [].forEach.call(document.querySelectorAll("#drawer .sq"), function (q) { q.classList.toggle("sel", q.getAttribute(weap ? "data-wh" : "data-sh") === id); });
+    }
+    if (d.getAttribute("data-id") === id && !choose) return;
+    if (weap) { d.innerHTML = wDetail(id); lightTray(ownsWeapon(id) ? null : GAME_WEAPONS[id]); } else d.innerHTML = sDetail(id);
+    d.setAttribute("data-id", id); d.classList.toggle("peek", id !== (weap ? wSel : sSel));
   }
   function particlesPart(bal) {   // this was the Particle Bank
     var cost = 5 * PARTICLE_PRICE;
@@ -947,6 +1008,7 @@
   function renderDrawer() {
     var d = $("drawer");
     document.body.classList.toggle("vw-drawer", !!drawer);
+    d.setAttribute("data-kind", drawer ? drawer.kind : "");
     if (!drawer) { d.classList.remove("open"); return; }
     d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
     d.classList.add("open");
@@ -987,6 +1049,8 @@
     if (parts[0] === "course") { var change = {}; change[parts[1]] = parts[2]; setCourse(change); render(); return; }
     if (parts[0] === "open") { drawer = { kind: parts[1] }; sure = ""; track("drawer", { which: parts[1] }); render(); return; }
     if (parts[0] === "el") { drawer = { kind: "el", n: +parts[1] }; sure = ""; render(); return; }
+    if (parts[0] === "elatom") { drawer = { kind: "el", n: +parts[1] }; sure = ""; render(); var ea = $("elAtoms"); if (ea) ea.scrollIntoView({ block: "start" }); return; }
+    if (parts[0] === "wsel" || parts[0] === "ssel") { showDet(parts.slice(1).join(":"), true); return; }
     if (parts[0] === "play") { var pl = +parts[2] || 1; if (worldOpen(+parts[1]) && pl <= levelsOf(+parts[1]) && levelOpen(+parts[1], pl)) { setWorld(parts[1]); LEVEL = pl; PRACTICE = null; drawer = null; render(); play(); } return; }
     if (parts[0] === "topics") { drawer = { kind: "topics", n: +parts[1] }; sure = ""; track("drawer", { which: "topics" }); render(); return; }
     if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); drawer = { kind: "el", n: +parts[2] }; render(); return; }
@@ -1012,6 +1076,11 @@
       var body = { op: "particles", p: 0, n: 0, e: 0 }; body[parts[1]] = 5; b.disabled = true;
       act(body, "particles bought", { kind: parts[1], count: 5 });
     }
+  });
+  document.addEventListener("mouseover", function (ev) {   // hovering a square previews it; anywhere else in the pop-up, the chosen one is shown
+    if (!drawer || (drawer.kind !== "forge" && drawer.kind !== "shop") || !ev.target.closest || !ev.target.closest("#drawer")) return;
+    var t = ev.target.closest("[data-wh], [data-sh]");
+    showDet(t ? (t.getAttribute("data-wh") || t.getAttribute("data-sh")) : drawer.kind === "forge" ? wSel : sSel, false);
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && drawer && !started) { drawer = null; render(); } });
   document.addEventListener("input", function (ev) {   // the topic list's "Find a topic" box
