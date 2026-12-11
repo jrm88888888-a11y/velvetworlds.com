@@ -54,7 +54,7 @@
   .tile.own{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,#10103a);color:#fff;box-shadow:0 0 10px -2px var(--c)}
   .tile.own .sy{align-items:flex-start;justify-content:flex-end;padding:1px 4px;font-size:10px;text-shadow:0 1px 2px #000}
   .tile.can{border-style:dashed;border-color:var(--yellow)}
-  .tile.world{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow),0 0 18px var(--yellow);animation:pulse 1.8s ease-in-out infinite}
+  .tile.world{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow),0 0 18px var(--yellow)}   /* still since 11 Dec 2026: the pulse redrew the whole page every frame */
   .tile.world::after{content:"PLAY";position:absolute;left:0;right:0;bottom:0;font:700 8px var(--disp);letter-spacing:1px;background:var(--yellow);color:#1a1300;text-align:center;line-height:1.5}
   .tile.sel{outline:3px solid #fff;outline-offset:1px;z-index:2}
   @keyframes pulse{50%{box-shadow:0 0 0 2px var(--yellow),0 0 30px var(--yellow)}}
@@ -252,12 +252,12 @@
 
   /* Pop-ups (11 Dec 2026, Billy): on the Blaster page every panel opens in the middle over a faded map. body.vw-modal is set
      on the Blaster page only; the Element Shop keeps the side drawer above. */
-  #vwVeil{position:fixed;inset:0;z-index:19;background:rgba(4,4,22,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .15s}
+  #vwVeil{position:fixed;inset:0;z-index:19;background:rgba(4,4,22,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .1s}
   body.vw-modal.vw-drawer #vwVeil{opacity:1;pointer-events:auto}
   body.vw-modal.vw-drawer{overflow:hidden}
   @media (min-width:1100px){body.vw-modal.vw-drawer{padding-right:16px}}
   body.vw-modal #drawer{top:50%;left:50%;right:auto;bottom:auto;width:min(560px,94vw);max-height:90vh;border:3px solid var(--cyan);border-radius:22px;
-    box-shadow:0 24px 80px #000d;transform:translate(-50%,-47%) scale(.97);opacity:0;pointer-events:none;transition:transform .15s,opacity .15s}
+    box-shadow:none;transform:translate(-50%,-48%);opacity:0;pointer-events:none;transition:transform .1s,opacity .1s}   /* no big shadow: it slowed scrolling inside (11 Dec 2026) */
   body.vw-modal #drawer.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
   body.vw-modal #drawer[data-kind=forge],body.vw-modal #drawer[data-kind=shop]{width:min(1000px,96vw)}
   @media (prefers-reduced-motion:reduce){body.vw-modal #drawer,#vwVeil{transition:none}}
