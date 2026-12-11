@@ -28,6 +28,11 @@
     document.getElementById("lobby").classList.add("slim");
     document.body.classList.add("vw-modal");   /* 11 Dec 2026: panels open as pop-ups over a faded map */
     document.body.insertAdjacentHTML("beforeend", '<div id="vwVeil" data-k="close" aria-hidden="true"></div>');
+    var scrollT = 0;   /* while the page scrolls, the map takes no hover (see app.css: vw-scrolling) */
+    window.addEventListener("scroll", function () {
+      if (!scrollT) document.body.classList.add("vw-scrolling");
+      clearTimeout(scrollT); scrollT = setTimeout(function () { scrollT = 0; document.body.classList.remove("vw-scrolling"); }, 150);
+    }, { passive: true });
   }
   if (!FULL) {
     ["cellPlay", "cellCourse", "notComputer", "cellParts", "acts", "stage", "keyWorld", "credits"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });

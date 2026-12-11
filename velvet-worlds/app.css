@@ -252,13 +252,14 @@
 
   /* Pop-ups (11 Dec 2026, Billy): on the Blaster page every panel opens in the middle over a faded map. body.vw-modal is set
      on the Blaster page only; the Element Shop keeps the side drawer above. */
-  #vwVeil{position:fixed;inset:0;z-index:19;background:rgba(4,4,22,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .1s}
-  body.vw-modal.vw-drawer #vwVeil{opacity:1;pointer-events:auto}
+  #vwVeil{position:fixed;inset:0;z-index:19;background:rgba(4,4,22,.76);opacity:0;visibility:hidden;pointer-events:none;will-change:opacity;transition:opacity .1s,visibility 0s .1s}   /* no blur since 11 Dec 2026: speed */
+  body.vw-modal.vw-drawer #vwVeil{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .1s}
   body.vw-modal.vw-drawer{overflow:hidden}
   @media (min-width:1100px){body.vw-modal.vw-drawer{padding-right:16px}}
   body.vw-modal #drawer{top:50%;left:50%;right:auto;bottom:auto;width:min(560px,94vw);max-height:90vh;border:3px solid var(--cyan);border-radius:22px;
-    box-shadow:none;transform:translate(-50%,-48%);opacity:0;pointer-events:none;transition:transform .1s,opacity .1s}   /* no big shadow: it slowed scrolling inside (11 Dec 2026) */
-  body.vw-modal #drawer.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+    box-shadow:none;transform:translate(-50%,-50%);opacity:0;visibility:hidden;pointer-events:none;will-change:opacity;transition:opacity .1s,visibility 0s .1s}   /* no big shadow: it slowed scrolling inside (11 Dec 2026) */
+  body.vw-modal #drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .1s}
+  body.vw-scrolling .map{pointer-events:none}   /* no hover while scrolling (11 Dec 2026) */
   body.vw-modal #drawer[data-kind=forge],body.vw-modal #drawer[data-kind=shop]{width:min(1000px,96vw)}
   @media (prefers-reduced-motion:reduce){body.vw-modal #drawer,#vwVeil{transition:none}}
   .sgl{font:600 11px var(--disp);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:12px 0 6px}
