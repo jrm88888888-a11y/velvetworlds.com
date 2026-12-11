@@ -110,7 +110,7 @@ body {
 
 		<script src="/velvet-worlds/game/index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "/velvet-worlds/game/index", "experimentalVK": false, "fileSizes": {"golf.pck": 5694476, "/velvet-worlds/game/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "golf.pck"};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "/velvet-worlds/game/index", "experimentalVK": false, "fileSizes": {"golf.pck": 5764636, "/velvet-worlds/game/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "golf.pck"};
 // ?stub pretends to be the golf page: a signed-in account with a red ball, aim level 1, two bought mulligans and two questions.
 // What the game tells the page is printed to the console as VGEVENT lines.
 if (/[?&]stub\b/.test(location.search)) {
@@ -124,13 +124,17 @@ if (/[?&]stub\b/.test(location.search)) {
 }
 // test switches: ?hole=2 starts at a hole; ?selftest runs the checks and prints them to the console
 (function () {
-	const allowed = ['selftest', 'hole', 'course', 'bot', 'botonly', 'bothole', 'bottrace'];
+	const allowed = ['selftest', 'hole', 'course', 'bot', 'botonly', 'bothole', 'bottrace', 'club', 'flag'];
 	const out = [];
 	new URLSearchParams(location.search).forEach(function (v, k) {
-		if (allowed.indexOf(k) >= 0 && /^[a-z0-9,]*$/i.test(v)) { out.push('--' + k + (v ? '=' + v : '')); }
+		if (allowed.indexOf(k) >= 0 && /^[a-z0-9,-]*$/i.test(v)) { out.push('--' + k + (v ? '=' + v : '')); }
 	});
 	if (out.length) { GODOT_CONFIG.args = ['--'].concat(out); }
 }());
+// ?club=club-tesla&flag=flag-quark: fetch those looks' packs, as the Golf page will for what an account wears
+const LOOK_PACKS = { 'club-cradle': 'cradle', 'club-fork': 'fork', 'club-magnet': 'magnet', 'club-tesla': 'tesla', 'club-pendulum': 'pendulum', 'club-gold': 'goldclub',
+	'flag-quark': 'quark', 'flag-lepton': 'lepton', 'flag-boson': 'boson', 'flag-higgs': 'higgs', 'flag-graviton': 'graviton', 'flag-gold': 'goldflag' };
+const LOOK_WANTED = ['club', 'flag'].map(function (k) { return LOOK_PACKS[new URLSearchParams(location.search).get(k) || ''] || ''; }).filter(Boolean);
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -218,7 +222,9 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		(LOOK_WANTED.length ? engine.init(GODOT_CONFIG.executable).then(function () {
+			return Promise.all(LOOK_WANTED.map(function (n) { return engine.preloadFile('/golf/game/looks/look-' + n + '.pck?v=20261211a', 'look-' + n + '.pck'); }));
+		}) : Promise.resolve()).then(function () { return engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -228,7 +234,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('max');
 				}
 			},
-		}).then(() => {
+		}); }).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
