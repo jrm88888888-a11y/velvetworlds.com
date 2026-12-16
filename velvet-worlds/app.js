@@ -438,6 +438,7 @@
   function note(text, bad) { var n = $("note"); n.textContent = text || ""; n.className = bad ? "bad" : ""; n.style.display = text ? "block" : "none"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   function vcoin(size) { return (auth && auth._coin) ? auth._coin(size) : ""; }
+  function coinTxt(n, size) { var c = vcoin(size || 16), e = n === "" || n == null; return c ? '<span class="cn">' + c + (e ? "" : n) + "</span>" : (e ? "coins" : n + " coins"); }   // 16 Dec 2026 (Billy): the coin picture, not the word
 
   /* ---- the course the player is studying ---- */
   function levelOf(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return null; }
@@ -671,7 +672,7 @@
   async function collectElement(n) {
     var el = ELS[n - 1], r = await auth.buy("periodic-table", String(n));
     if (r.ok) { note(""); track("element collected", { element: el.sym, number: String(n) }); }
-    else if (r.error !== "already-owned") { toast(r.error === "insufficient" ? "Not enough coins for " + el.name : "Could not collect " + el.name, true); }
+    else if (r.error !== "already-owned") { toast(r.error === "insufficient" ? "Not enough " + coinTxt("") + " for " + esc(el.name) : "Could not collect " + esc(el.name), true, true); }
     render();
     if (r.ok) { snd("unlock", sfxUnlock); celebrate(n); sharePrompt(el); }
   }
@@ -695,7 +696,7 @@
     $("filters").innerHTML = chip("view", "all", "All") + chip("view", "owned", "Collected", "#39ff14") + chip("view", "afford", "Can afford", "#00f0ff") + '<span class="sep"></span>' + chip("cat", "all", "All 118") +
       Object.keys(CATS).map(function (k) { return chip("cat", k, CATS[k].label, CATS[k].color); }).join("");
   }
-  function toast(msg, bad) { var t = $("vwToast"); t.textContent = msg; t.className = (bad ? "err " : "") + "show"; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = bad ? "err" : ""; }, 2600); }
+  function toast(msg, bad, isHtml) { var t = $("vwToast"); if (isHtml) t.innerHTML = msg; else t.textContent = msg; t.className = (bad ? "err " : "") + "show"; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = bad ? "err" : ""; }, 2600); }
   function muted() { try { return localStorage.getItem("aism-arcade-muted") === "1"; } catch (e) { return false; } }
   function tone(freq, dur, type, when, vol) {
     try {
@@ -767,14 +768,14 @@
   function fbRender(done) {
     var m = $("fbModal"), h = '<div class="fbx"><button type="button" class="x" data-k="fbclose" aria-label="Close">&times;</button>';
     if (done) h += "<h2>Thank you!</h2><p>" + done + '</p><div class="row" style="justify-content:center">' + btn("fbclose", "Close", "go") + "</div>";
-    else if (!signedIn()) h += "<h2>Tell us what you think</h2><p>Sign in first, so we can add your 20 coins.</p>" + '<div class="row" style="justify-content:center">' + btn("signin", "Sign in or make an account", "go") + "</div>";
-    else if (!runs().runs) h += "<h2>Tell us what you think</h2><p>Play a world first, then come back and tell us about it. It takes about a minute, and we add <b>20 coins</b> to your account.</p>" + '<div class="row" style="justify-content:center">' + btn("fbclose", "OK", "go") + "</div>";
+    else if (!signedIn()) h += "<h2>Tell us what you think</h2><p>Sign in first, so we can add your " + coinTxt(20) + ".</p>" + '<div class="row" style="justify-content:center">' + btn("signin", "Sign in or make an account", "go") + "</div>";
+    else if (!runs().runs) h += "<h2>Tell us what you think</h2><p>Play a world first, then come back and tell us about it. It takes about a minute, and we add <b>" + coinTxt(20) + "</b> to your account.</p>" + '<div class="row" style="justify-content:center">' + btn("fbclose", "OK", "go") + "</div>";
     else {
-      h += "<h2>Tell us what you think</h2><p class=\"soft\">Six taps and one box. It is sent without your username. Then we add <b>20 coins</b> to your account.</p>";
+      h += "<h2>Tell us what you think</h2><p class=\"soft\">Six taps and one box. It is sent without your username. Then we add <b>" + coinTxt(20) + "</b> to your account.</p>";
       FB_Q.forEach(function (q) { h += '<p class="fq">' + q[1] + '</p><div class="chips" role="radiogroup">' + q[2].map(function (o) { return '<button type="button" class="chip" data-k="fa:' + q[0] + ":" + o[0] + '" aria-pressed="' + (fbAns[q[0]] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>"; });
       h += '<p class="fq">What should we add next? <span class="soft">(pick any)</span></p><div class="chips">' + FB_MORE.map(function (o) { return '<button type="button" class="chip" data-k="ft:' + o[0] + '" aria-pressed="' + !!fbTicks[o[0]] + '">' + o[1] + "</button>"; }).join("") + "</div>";
       h += '<p class="fq"><label for="fbText">Anything confusing, broken or missing? Any ideas? <span class="soft">(optional)</span></label></p><textarea id="fbText" maxlength="1500" rows="3"></textarea>';
-      h += '<p class="soft" id="fbMsg"></p><div class="row" style="justify-content:center">' + btn("fbsend", "Send and get 20 coins", "go") + "</div>";
+      h += '<p class="soft" id="fbMsg"></p><div class="row" style="justify-content:center">' + btn("fbsend", "Send and get +" + coinTxt(20), "go") + "</div>";
     }
     var keep = $("fbText") ? $("fbText").value : "";
     m.innerHTML = h + "</div>"; m.classList.add("show");
@@ -783,8 +784,8 @@
   function fbOpen(where) { if (fbState()) { toast("You have already sent your feedback. Thank you!"); return; } track("feedback opened", { where: where }); fbRender(); }
   async function fbClaim(show) {
     var r = await auth.treat(FB_CAMPAIGN);
-    if (r && r.ok) { setFbState("paid"); if (show) fbRender(r.paid ? "Your answers are on their way to us, and <b>" + (r.coins || 20) + " coins</b> have been added to your account." : "Your answers are on their way to us."); render(); return true; }
-    if (show) fbRender("Your answers are on their way to us. Your 20 coins will be added the next time you open this page.");
+    if (r && r.ok) { setFbState("paid"); if (show) fbRender(r.paid ? "Your answers are on their way to us, and <b>" + coinTxt(r.coins || 20) + "</b> have been added to your account." : "Your answers are on their way to us."); render(); return true; }
+    if (show) fbRender("Your answers are on their way to us. Your " + coinTxt(20) + " will be added the next time you open this page.");
     return false;
   }
   async function fbSend() {
@@ -883,7 +884,7 @@
       h += '<div class="row">';
       if (!si) h += btn("signin", "Sign in to collect", "go");
       else if (bal >= n) h += btn("buyel:" + n, vcoin(16) + " Collect &middot; " + n, "go");
-      else h += btn("", vcoin(16) + " " + n, "", true) + '<span class="soft">' + (n - bal) + " more coin" + (n - bal === 1 ? "" : "s") + " needed</span>";
+      else h += btn("", vcoin(16) + " " + n, "", true) + '<span class="soft">' + coinTxt(n - bal) + " more needed</span>";
       h += "</div>";
     }
     if (w && wi) {
@@ -1033,14 +1034,14 @@
     if (id.indexOf("part-") === 0) {
       var t = id.slice(5), k = "buy:" + t, cost = 5 * PARTICLE_PRICE;
       h = "<h4>5 " + PNAME[t].toLowerCase() + '</h4><p class="soft">You have ' + hand()[t] + ". Finding them in a world is free.</p>";
-      b = sure === k ? btn(k, "Spend " + cost + " coins?", "sure") : btn(k, vcoin(14) + " " + cost, "go", bal < cost);
+      b = sure === k ? btn(k, "Spend " + coinTxt(cost, 14) + "?", "sure") : btn(k, vcoin(14) + " " + cost, "go", bal < cost);
       return h + '<div class="row">' + b + "</div>";
     }
     var info = SHOP_INFO[id], spec = GAME_ITEMS[id], n = itemCount(id);
     h = "<h4>" + info.name + "</h4>" + (info.formula ? '<div class="formula">' + info.formula + '</div>' : "") + (info.blurb ? "<p>" + info.blurb + "</p>" : "");
     if (spec.keep) {
       var mine = ownsLook(id), cur = mine && lsGet(LS_LOOKS, {})[lookKind(id)] === id, k2 = "shopbuy:" + id;
-      b = mine ? btn("look:" + id, cur ? "&#10003; In use" : "Use this", cur ? "pick" : "") : sure === k2 ? btn(k2, "Spend " + spec.price + " coins?", "sure") : btn(k2, vcoin(14) + " " + spec.price, "go", bal < spec.price);
+      b = mine ? btn("look:" + id, cur ? "&#10003; In use" : "Use this", cur ? "pick" : "") : sure === k2 ? btn(k2, "Spend " + coinTxt(spec.price, 14) + "?", "sure") : btn(k2, vcoin(14) + " " + spec.price, "go", bal < spec.price);
     } else {
       if (!/^look/.test(id)) h += '<p class="soft">You have ' + n + (CARRY_MAX[id] ? " &middot; a run carries " + CARRY_MAX[id] : "") + "</p>";
       var need = spec.needs && !ownsEl(+spec.needs) ? +spec.needs : 0, pk = ARROW_PACK[id] || 1;
@@ -1084,8 +1085,8 @@
   }
   function particlesPart(bal) {   // this was the Particle Bank
     var cost = 5 * PARTICLE_PRICE;
-    return "<h3>Particles</h3><p>A particle costs " + PARTICLE_PRICE + ' Velvet Coins. Finding them in a world is free.</p><div class="row">' +
-      ["p", "n", "e"].map(function (t) { var k = "buy:" + t; return sure === k ? btn(k, "Spend " + cost + " coins?", "sure") : btn(k, "5 " + PNAME[t].toLowerCase() + " &middot; " + cost, "", bal < cost); }).join("") + "</div>";
+    return "<h3>Particles</h3><p>1 particle = " + coinTxt(PARTICLE_PRICE) + '. Free in the worlds.</p><div class="row">' +
+      ["p", "n", "e"].map(function (t) { var k = "buy:" + t; return sure === k ? btn(k, "Spend " + coinTxt(cost, 14) + "?", "sure") : btn(k, "5 " + PNAME[t].toLowerCase() + " &middot; " + cost, "", bal < cost); }).join("") + "</div>";
   }
   function renderDrawer() {
     var d = $("drawer");
@@ -1104,6 +1105,7 @@
       (w && typeof w.capRemaining === "number" ? "Earnable today: <b>" + w.capRemaining + "</b> / " + (w.dailyCap || 150) + " coins" : "");
     if (FULL) {
       var fs = fbState(); $("fbBtn").style.display = fs ? "none" : ""; if ($("endFb")) $("endFb").style.display = fs ? "none" : "";
+      var fbl = "Feedback &middot; +" + coinTxt(20); if ($("fbBtn").innerHTML !== fbl) { $("fbBtn").innerHTML = fbl; $("endFb").innerHTML = fbl; }
       var PSYM = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" };
       $("hParts").setAttribute("aria-label", "Particles");
       $("hParts").innerHTML = ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PSYM[t] + "</span>" + hd[t] + "</span>"; }).join("");
@@ -1222,22 +1224,26 @@
         var got = starsFor(p), st = lsGet(LS_STARS, {}); st[lib] = st[lib] || {}; st[lib][sk] = Math.max(+st[lib][sk] || 0, got); lsSet(LS_STARS, st);
         if (signedIn() && bankOn) api("POST", lvl > 1 ? { op: "win", lib: lib, world: WORLD, level: lvl, stars: got } : { op: "win", lib: lib, world: WORLD, stars: got }); }   // on this device, and on the account when signed in
       var f2 = { p: +p.p || 0, n: +p.n || 0, e: +p.e || 0 }; setLocalFound(f2); pendingSend = f2; sendFound(true);
-      $("endTitle").textContent = p.result === "win" ? "Collection complete!" : "The " + WORLD_INFO[WORLD].enemies + " got you";
-      $("endText").textContent = "Particles found this run: " + (+p.particles_this_run || 0) + ". In this world so far: " + f2.p + " protons, " + f2.n + " neutrons, " + f2.e + " electrons.";
-      if (p.result === "win" && PRACTICE) $("endText").textContent += " Practice run: no star. Play this world's own topic for stars.";
-      else if (p.result === "win") { var lv2 = Math.min(3, Math.max(1, +p.level || LEVEL));
-        $("endText").textContent += " Level " + lv2 + ": " + GRADES[starsFor(p)] + " star. (Bronze for finishing; silver with the final task right first time or 8 in 10 questions right first time; gold with both.)" +
-          (lv2 < levelsOf(+WORLD) ? " Level " + (lv2 + 1) + " is now open." : ""); }
-      var nk = p.result === "win" && LEVEL < levelsOf(+WORLD) && levelOpen(+WORLD, LEVEL + 1) ? kindOf(+WORLD, LEVEL + 1) : null;   // the next level, straight from the end panel
+      /* The end panel with less text (16 Dec 2026, Billy: "students won't read any of that"): the star, the particles, the answers
+         and the time, each a picture and a number; the sentences are hover text. Coins are the coin picture. */
+      var win = p.result === "win", lvE = Math.min(3, Math.max(1, +p.level || LEVEL)), gE = win && !PRACTICE ? starsFor(p) : 0, wt = GAME_WORLDS[WORLD] || {}, run = +p.particles_this_run || 0;
+      var PSE = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" }, eh = "";
+      $("endTitle").textContent = win ? "Complete!" : "The " + WORLD_INFO[WORLD].enemies + " got you";
+      if (win && !PRACTICE) eh += '<span class="estar" title="' + esc(GRADES[gE] + " star. Bronze: finish the level. Silver: the final task right first time, or 8 in 10 questions right first time. Gold: both.") + '"><span class="lstar g' + gE + '">\u2605</span><span class="elv">Level ' + lvE + "</span></span>";
+      else if (win) eh += '<span class="epr">Practice \u00b7 no stars</span>';
+      eh += '<span class="pchips" title="' + esc("Particles found this run: " + run + ". In this world so far: " + f2.p + " protons, " + f2.n + " neutrons, " + f2.e + " electrons.") + '"><span class="erun">+' + run + "</span>" +
+        ["p", "n", "e"].map(function (t) { return '<span><span class="dot ' + t + '"></span><span class="psym">' + PSE[t] + "</span>" + f2[t] + (wt[t] ? "<small>/" + wt[t] + "</small>" : "") + "</span>"; }).join("") + "</span>";
+      $("endText").innerHTML = eh;
+      var nk = win && LEVEL < levelsOf(+WORLD) && levelOpen(+WORLD, LEVEL + 1) ? kindOf(+WORLD, LEVEL + 1) : null;   // the next level, straight from the end panel
       $("nextBtn").style.display = nk ? "" : "none"; $("againBtn").className = nk ? "" : "go";
-      if (nk) $("nextBtn").textContent = "Next: level " + (LEVEL + 1) + " \u00b7 " + nk[0];
+      if (nk) { $("nextBtn").innerHTML = "\u25B6 Level " + (LEVEL + 1); $("nextBtn").title = "Level " + (LEVEL + 1) + ": " + nk[0] + ", " + nk[1]; }
       var first = (PRACTICE ? PRACTICE.lessons : lessonsFor(+WORLD))[0];   // the world's own lesson (was one fixed link for every world and course)
       $("endLessonRow").style.display = first ? "" : "none";
-      if (first) { $("endLesson").href = siteUrl(first.url); $("endLesson").setAttribute("data-w", WORLD); $("endLesson").textContent = "Earn coins: " + first.lesson + (first.mission ? ", Mission " + first.mission : "") + " mini-lesson"; }
-      var usedUp = [[+p.pops || 0, "Hydrogen Pop"], [+p.flashes || 0, "Magnesium Flash"]].filter(function (u) { return u[0] > 0; }).map(function (u) { return u[0] + " " + u[1] + (u[0] === 1 ? "" : u[1] === "Magnesium Flash" ? "es" : "s"); });
-      if (usedUp.length) $("endText").textContent += " Thrown this run: " + usedUp.join(", ") + ".";
-      $("endSave").textContent = signedIn() && bankOn ? "Saved to your account." : "Kept on this device. Sign in to save them to your account.";
-      $("endDose").textContent = doseText(p);
+      if (first) { $("endLesson").href = siteUrl(first.url); $("endLesson").setAttribute("data-w", WORLD); $("endLesson").title = first.lesson + (first.mission ? ", Mission " + first.mission : "") + " mini-lesson (opens in a new tab)";
+        $("endLesson").innerHTML = "Earn " + coinTxt("") + ": " + esc(first.mission && first.title ? first.title : first.lesson) + ' <span aria-hidden="true">\u2197</span>'; }
+      $("endSave").innerHTML = signedIn() && bankOn ? "\u2713 Saved" : 'Not saved \u00b7 <a href="#" data-k="signin">Sign in</a>';
+      var askedE = +p.asked || 0, secsE = +p.seconds || 0, timeE = "\u23F1 " + Math.floor(secsE / 60) + ":" + ("0" + (secsE % 60)).slice(-2);
+      $("endDose").innerHTML = '<span title="' + esc(doseText(p)) + '">' + (askedE ? "\u2713 " + (+p.right || 0) + "/" + askedE + ' <span class="soft">right</span> \u00b7 ' : "") + timeE + "</span>";
       $("endPanel").classList.add("show"); $("exit").style.display = "block";
       if (p.result === "win" && !PRACTICE) { var starSnd = ["", "star-bronze", "star-silver", "star-gold"][starsFor(p)] || "star-bronze"; setTimeout(function () { snd(starSnd); }, 3500); }   // after the game's level-complete jingle and Velvet One's closing call
       var mins = Math.floor((+p.seconds || 0) / 60);

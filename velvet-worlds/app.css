@@ -358,3 +358,17 @@
   .linkbtn:active{transform:none;box-shadow:none}
   #drawer .cnotes p{font-size:13.5px;line-height:1.5;color:var(--dim)}
   .mnote{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+  /* The end panel with less text, and coin pictures (16 Dec 2026, Billy) */
+  #endPanel .panel{max-width:460px}
+  #endText{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
+  .estar{display:flex;flex-direction:column;align-items:center;cursor:help}
+  .estar .lstar{font-size:68px;line-height:1;text-shadow:0 0 22px currentColor}
+  .estar .elv{font:600 14px var(--disp);color:var(--dim)}
+  .epr{color:var(--yellow);font-size:15px;margin-top:4px}
+  #endText .pchips{margin-top:6px;cursor:help;align-items:baseline}
+  .erun{font:700 20px var(--disp);color:var(--green)}
+  #endDose{margin-top:10px;font:700 18px var(--disp)}
+  #endDose > span{cursor:help}
+  #endSave{font-size:13px;margin-top:4px}
+  #endSave a{color:var(--cyan)}
+  .cn{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px;white-space:nowrap}
