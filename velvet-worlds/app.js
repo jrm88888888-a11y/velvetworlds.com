@@ -26,6 +26,7 @@
                    collected, and the daily limit belongs where coins are earned. The Element Shop (collection mode) keeps them. */
     ["#lobby .hud .cell.coins", "#lobby .hud .cell.prog", "#mSub", "#mapTitle", "#mapLead", "#cellCourse .k", "#cellParts .k"].forEach(function (s) { var e = document.querySelector(s); if (e) e.remove(); });
     document.getElementById("lobby").classList.add("slim");
+    document.getElementById("courseChip").insertAdjacentHTML("afterend", '<span id="topicChip"></span>');   /* 16 Dec 2026: "Practise a topic" moved here from the element pop-up */
     document.body.classList.add("vw-modal");   /* 11 Dec 2026: panels open as pop-ups over a faded map */
     document.body.insertAdjacentHTML("beforeend", '<div id="vwVeil" data-k="close" aria-hidden="true"></div>');
     var scrollT = 0;   /* while the page scrolls, the map takes no hover (see app.css: vw-scrolling) */
@@ -282,9 +283,9 @@
     h += '<input type="search" id="topicFind" class="tfind" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off">';
     h += '<div class="topics" id="topicList">' + list.map(function (t) {
       return '<button type="button" class="topic" data-k="topic:' + t.id + ":" + n + '" aria-pressed="' + (!!cur && cur.id === t.id) + '" data-t="' + esc((t.spec + " " + t.title).toLowerCase()) + '"><span class="tspec">' + esc(t.spec) + '</span><span class="ttitle">' + esc(t.title) + '</span><span class="soft">' +
-        t.questions + " questions · " + (t.task === "order" ? "put in order" : "match terms") + (t.id === own ? " · this world's own topic" : !topicFits(t, n, 1) ? " · too many pieces for level 1 here" : "") + "</span></button>";
+        t.questions + " questions · " + (t.task === "order" ? "put in order" : "match terms") + (n && t.id === own ? " · this world's own topic" : n && !topicFits(t, n, 1) ? " · too many pieces for level 1 here" : "") + "</span></button>";
     }).join("") + "</div>";
-    return h + '<div class="row">' + (cur ? btn("topic:none:" + n, "Stop practising") : "") + btn("el:" + n, "Cancel") + "</div>";
+    return h + '<div class="row">' + (cur ? btn("topic:none:" + n, "Stop practising") : "") + btn(n ? "el:" + n : "close", "Cancel") + "</div>";
   }
 
   /* ---- the worlds that exist so far (key = atomic number) ---- */
@@ -838,7 +839,72 @@
       t.className = cls;
     });
   }
+  /* ---- The element pop-up on the Blaster page (16 Dec 2026, Billy: too much text). Picture and name; the three levels on one row
+     with their stars; the particles found; the lessons. The world's description, the specification line (now the hover text of
+     "Learn it first"), the gun tip, the Number/Mass/Group boxes and the topic line went; the topic is chosen in the top bar.
+     The Element Shop (collection mode) keeps elementPanel below. ---- */
+  var LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+  function lvTile(n, L, el, ms, pt, nextL) {   // one level: its star above, and a square that plays it (or says why it cannot)
+    var built = L <= levelsOf(n), g = built ? gradeAt(n, L) : 0, locked = built && (!worldOpen(n) || !levelOpen(n, L)), why = "", k = "";
+    if (!built) why = "Coming soon";
+    else if (!worldOpen(n)) why = "Collect " + el.name + " to open its world";
+    else if (!levelOpen(n, L)) why = "Finish level " + (L - 1) + " first";
+    else if (!canPlay) why = "The worlds need a keyboard and mouse";
+    else if (pt && !topicFits(pt, n, L)) why = "This topic has " + pt.pieces + " pieces; level 1 here has room for " + placesOf(n) + ". Try level 2 or another world";
+    else if (!pt && !ms) why = !courseIndex ? "Loading your course\u2026" : "Not ready for " + courseName() + " yet";
+    else k = pt ? "practise:" + n + ":" + L : "play:" + n + (L > 1 ? ":" + L : "");
+    var lab = "Level " + L + (built ? ": " + levelName(n, L) : "") + (g ? " \u00b7 " + GRADES[g] + " star" : "") + (why ? " \u00b7 " + why : "");
+    return '<div class="lvc"><span class="lstar g' + g + '" aria-hidden="true">' + (g ? "\u2605" : "\u2606") + '</span><button type="button" class="lv' + (k ? (L === nextL ? " next" : "") : " off") + (built ? "" : " soon") + '" data-k="' + (k || "lvwhy") + '"' +
+      (k ? "" : ' data-why="' + esc(why) + '"') + ' title="' + esc(lab) + '" aria-label="' + esc(lab) + '">' + L + (locked ? LOCK : "") + "</button></div>";
+  }
+  function learnMini(n, list, spec) {   // up to three lesson titles; each opens in a new tab
+    var ls = (list || lessonsFor(n)).slice(0, 3);
+    if (!ls.length) return "";
+    return '<div class="learn"><h3' + (spec ? ' title="' + esc(spec) + '"' : "") + ">Learn it first</h3><ul>" + ls.map(function (e) {
+      return "<li>" + lessonLink(e.url, "drawer", n, esc(e.mission ? e.title : e.lesson) + ' <span class="ext" aria-hidden="true">\u2197</span>') + "</li>";
+    }).join("") + "</ul>" + (course.level === "gcse" && course.board !== "aqa" ? '<p class="soft">These are AQA lessons.</p>' : "") + "</div>";
+  }
+  function elementPop(n) {
+    var el = ELS[n - 1], cat = CATS[el.cat] || {}, own = ownsEl(n), si = signedIn(), bal = coins(), w = GAME_WORLDS[String(n)], wi = WORLD_INFO[String(n)], h = "";
+    h += '<div class="ehead"><div class="art" style="--c:' + (cat.color || "") + '"' + (own ? ' title="' + esc(el.fact) + '"' : "") + ">" + (own ? '<img alt="" src="' + ART + velvetArtPath(el) + '">' : '<span class="q">?</span>') + "</div>" +
+      "<div><h2>" + esc(el.name) + '</h2><div class="soft">' + el.n + " \u00b7 " + esc(cat.label || "") + " \u00b7 " + esc(el.mass) + "</div></div></div>";
+    if (!own) {
+      h += '<div class="row">';
+      if (!si) h += btn("signin", "Sign in to collect", "go");
+      else if (bal >= n) h += btn("buyel:" + n, vcoin(16) + " Collect &middot; " + n, "go");
+      else h += btn("", vcoin(16) + " " + n, "", true) + '<span class="soft">' + (n - bal) + " more coin" + (n - bal === 1 ? "" : "s") + " needed</span>";
+      h += "</div>";
+    }
+    if (w && wi) {
+      var ms = missionFor(n), pt = practiceTopic(n), nextL = 0;
+      for (var L = 1; L <= levelsOf(n) && !nextL; L++) if (worldOpen(n) && levelOpen(n, L) && (pt || !gradeAt(n, L))) nextL = L;
+      if (pt) h += '<div class="pnote">Practising <b>' + esc(pt.title) + '</b> <span class="soft">\u00b7 no stars</span></div>';
+      h += '<div class="lvs" role="group" aria-label="Levels">' + [1, 2, 3].map(function (L) { return lvTile(n, L, el, ms, pt, nextL); }).join("") + "</div>";
+      if (worldOpen(n)) {
+        var f = found(String(n)), PSYM = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" };
+        h += '<div class="pchips" aria-label="Particles found in this world">' + ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PSYM[t] + "</span>" + f[t] + "<small>/" + w[t] + "</small></span>"; }).join("") + "</div>";
+      }
+      h += pt ? learnMini(n, pt.lessons, courseIndex.name + ", " + pt.spec) : ms ? learnMini(n, null, ms.spec) : "";
+    } else h += '<p class="soft">World coming soon</p>';
+    var a = ATOM_OF[n];
+    if (a && GAME_ATOM_NEEDS[a] && !shopOn() && signedIn()) a = null;   // magnesium atoms came with the Shop: not offered against an older accounts server
+    if (a) {
+      var c = GAME_ATOMS[a], have = (inBank() && game.atoms && game.atoms[a]) || 0, hd = hand(), needEl = GAME_ATOM_NEEDS[a] && !ownsEl(+GAME_ATOM_NEEDS[a]);
+      h += '<h3 id="elAtoms">Atoms <span class="soft">\u00b7 you have ' + have + '</span></h3><div class="row"><span class="acost" title="One atom of ' + ATOM_ISO[a] + '"><span class="dot p"></span>' + c.z + ' <span class="dot n"></span>' + c.n + ' <span class="dot e"></span>' + c.z + " \u2192 1</span>" +
+        (needEl ? '<span class="soft">Collect ' + esc(el.name) + " first</span>" : inBank() ? btn("atom:" + a, "Build 1 atom", "", !(hd.p >= c.z && hd.n >= c.n && hd.e >= c.z)) : (si ? '<span class="soft">The Shop is not switched on yet.</span>' : btn("signin", "Sign in to build atoms"))) + "</div>";
+    }
+    return h;
+  }
+  /* the top bar's topic button (16 Dec 2026) */
+  function topicChipHtml() {
+    if (!topicList().length) return "";
+    var ct = chosenTopic();
+    if (!ct) return '<button type="button" class="cbtn" data-k="topics:0" title="Practise any topic of your course in any world">Practise a topic <span aria-hidden="true">&#9662;</span></button>';
+    return '<button type="button" class="cbtn tsel" data-k="topics:0" title="Practising: ' + esc(ct.title) + " (" + esc(ct.spec) + '). Practice runs earn no stars.">Practising: ' + esc(ct.title) + ' <span aria-hidden="true">&#9662;</span></button>' +
+      '<button type="button" class="tx" data-k="topic:none:0" title="Back to each world\u2019s own topic" aria-label="Stop practising">&times;</button>';
+  }
   function elementPanel(n) {
+    if (FULL) return elementPop(n);
     var el = ELS[n - 1], cat = CATS[el.cat] || {}, own = ownsEl(n), si = signedIn(), bal = coins(), w = GAME_WORLDS[String(n)], wi = WORLD_INFO[String(n)], h = "";
     h += '<div class="soft">No. ' + el.n + " &middot; " + esc(cat.label || "") + " &middot; " + esc(el.state) + "</div><h2>" + esc(el.name) + "</h2>";
     h += '<div class="art" style="--c:' + (cat.color || "") + '">' + (own ? '<img alt="" src="' + ART + velvetArtPath(el) + '">' : '<span class="q">?</span>') + "</div>";
@@ -1015,7 +1081,7 @@
     document.body.classList.toggle("vw-drawer", !!drawer);
     d.setAttribute("data-kind", drawer ? drawer.kind : "");
     if (!drawer) { d.classList.remove("open"); return; }
-    d.innerHTML = '<div class="dnav">' + (!FULL ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
+    d.innerHTML = '<div class="dnav">' + (!FULL || (drawer.kind !== "forge" && drawer.kind !== "shop") ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
     d.classList.add("open");
   }
   function render() {
@@ -1031,6 +1097,7 @@
       $("hParts").setAttribute("aria-label", "Particles");
       $("hParts").innerHTML = ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PSYM[t] + "</span>" + hd[t] + "</span>"; }).join("");
       $("courseChip").innerHTML = course.chosen ? '<button type="button" class="cbtn" data-k="open:course" title="Change your course">' + esc(courseName()) + ' <span aria-hidden="true">&#9662;</span></button>' : btn("open:course", "Choose your course", "pick");
+      if ($("topicChip")) $("topicChip").innerHTML = course.chosen ? topicChipHtml() : "";
       if (!started) {   // the top bar's button: Play for a new player, Continue after a first win; the note says where it leads
         var nx = nextPlay(), pb = $("playBtn");
         pb.textContent = nx && !nx.fresh ? "Continue" : "Play"; pb.disabled = !canPlay || !nx;
@@ -1058,7 +1125,8 @@
     if (parts[0] === "wsel" || parts[0] === "ssel") { showDet(parts.slice(1).join(":"), true); return; }
     if (parts[0] === "play") { var pl = +parts[2] || 1; if (worldOpen(+parts[1]) && pl <= levelsOf(+parts[1]) && levelOpen(+parts[1], pl)) { setWorld(parts[1]); LEVEL = pl; PRACTICE = null; drawer = null; render(); play(); } return; }
     if (parts[0] === "topics") { drawer = { kind: "topics", n: +parts[1] }; sure = ""; track("drawer", { which: "topics" }); render(); return; }
-    if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); drawer = { kind: "el", n: +parts[2] }; render(); return; }
+    if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); drawer = +parts[2] ? { kind: "el", n: +parts[2] } : null; render(); return; }
+    if (k === "lvwhy") { toast(b.getAttribute("data-why") || ""); return; }   // a level that cannot be played says why (touch screens have no hover)
     if (parts[0] === "practise") {   // a practice run: the chosen topic in this world, at a level already open
       var pn = +parts[1], pL = +parts[2] || 1, ptc = practiceTopic(pn);
       if (ptc && worldOpen(pn) && pL <= levelsOf(pn) && levelOpen(pn, pL) && topicFits(ptc, pn, pL)) { setWorld(parts[1]); LEVEL = pL; PRACTICE = ptc; drawer = null; render(); play(); }

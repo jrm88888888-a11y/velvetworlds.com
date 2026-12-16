@@ -310,3 +310,40 @@
   .shead .bal{display:flex;align-items:center;gap:6px;font:700 20px var(--disp);color:var(--yellow)}
   .shead .parts{display:flex;gap:14px} .shead .parts span{font:700 16px var(--disp)} .shead .psym{font:600 13px var(--disp);color:var(--dim);margin-right:3px}
   @media (max-width:760px){.pgrid{grid-template-columns:1fr}.pdet{position:static;margin-top:0;order:-1}}
+  /* The element pop-up with less text (16 Dec 2026, Billy). Blaster page only: the Element Shop never builds these. */
+  body.vw-modal #drawer[data-kind=el]{width:min(440px,94vw)}
+  body.vw-modal #drawer[data-kind=el] .dnav{position:absolute;top:14px;right:14px;margin:0}
+  .ehead{display:flex;gap:14px;align-items:center;padding-right:44px}
+  .ehead .art{width:92px;height:92px;flex:none;margin:0;border-radius:14px}
+  .ehead .art img{max-height:80px;max-width:80px}
+  .ehead .art .q{font-size:40px}
+  #drawer .ehead h2{margin:0}
+  .ehead .soft{font-size:14px;margin-top:2px}
+  .pnote{margin-top:14px;text-align:center;font-size:14px;color:var(--yellow)}
+  .pnote b{color:var(--text)}
+  .lvs{display:flex;justify-content:center;gap:20px;margin-top:16px}
+  .lvc{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .lvc .lstar{font-size:30px}
+  .lv{position:relative;width:74px;height:58px;padding:0;border:2.5px solid var(--cyan);border-radius:14px;background:#0a0a28;color:var(--text);font:700 26px var(--disp);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:6px}
+  .lv.next{background:var(--yellow);border-color:#fff3b0;color:#1a1300;box-shadow:0 0 16px #ffe60066}
+  .lv.next::before{content:"\25B6";font-size:14px}
+  .lv.off{border-color:var(--line);color:var(--dim);cursor:help}
+  .lv.soon{opacity:.45}
+  .lv:active{transform:none}
+  .lv .lk{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--dim)}
+  .pchips{display:flex;justify-content:center;gap:20px;margin-top:16px;font:700 18px var(--disp)}
+  .pchips .psym{font:600 14px var(--disp);color:var(--dim);margin-right:4px}
+  .pchips .psym sup{font-size:10px}
+  .pchips small{font-size:14px;color:var(--dim)}
+  #drawer[data-kind=el] .learn{margin-top:18px}
+  .learn .ext{color:var(--cyan);font-size:.85em;display:inline-block;text-decoration:none}
+  #drawer[data-kind=el] #elAtoms{margin-top:18px}
+  .acost{font:700 16px var(--disp)}
+  .acost .dot{margin-left:4px}
+  /* the top bar's topic button (16 Dec 2026) */
+  #lobby.slim #cellCourse > div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #topicChip{display:flex;gap:4px;align-items:center}
+  #topicChip:empty{display:none}
+  #lobby.slim .cbtn.tsel{border-color:var(--yellow);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lobby.slim .tx{font:700 18px/1 var(--disp);width:32px;height:32px;padding:0;border:2px solid var(--line);border-radius:50%;background:transparent;box-shadow:none;color:var(--dim)}
+  #lobby.slim .tx:hover{color:var(--text);border-color:var(--yellow)}
