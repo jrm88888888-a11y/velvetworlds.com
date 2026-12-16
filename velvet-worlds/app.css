@@ -372,3 +372,11 @@
   #endSave{font-size:13px;margin-top:4px}
   #endSave a{color:var(--cyan)}
   .cn{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px;white-space:nowrap}
+  /* The feedback form with less text (16 Dec 2026, Billy) */
+  .fbx h2 .fbc{font-size:18px;color:var(--yellow);vertical-align:2px}
+  .fbx .fqr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:10px;padding:4px 6px;border-radius:12px}
+  .fbx .fqr .fq{margin:0;min-width:150px;flex:0 0 auto}
+  .fbx .fqr .chips{margin:0}
+  .fbx .fqr.miss{outline:2px solid #ff524d;background:#ff524d14}
+  .fbx textarea{margin-top:12px}
+  #fbMsg{color:#ff8f8c;text-align:center;min-height:1em}

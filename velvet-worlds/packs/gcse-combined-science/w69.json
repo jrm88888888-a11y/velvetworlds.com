@@ -1,0 +1,306 @@
+{
+ "id": "gcse-combined-science-w69",
+ "title": "Chemistry — Chemical bonds, ionic, covalent and metallic",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.2.1.2 to 5.2.1.5",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Chemistry (8462) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.2.1-c09 bank term, first sentence of the bank's definition; 4.2.1-c28 bank term, first sentence of the bank's definition; 4.2.1-c19 bank term, first sentence of the bank's definition; 4.2.1-c06 bank term, first sentence of the bank's definition. Questions: 4.2.1-q07, 4.2.1-q15, 4.2.1-q20, 4.2.1-q29, 4.2.1-q08, 4.2.1-q16, 4.2.1-q21, 4.2.1-q30, 4.2.1-q09, 4.2.1-q17, 4.2.1-q22, 4.2.1-q32. The independent review of 16 Dec 2026 removed 1 question.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.2.1-c09",
+    "label": "Noble gas electronic structure",
+    "symbol": "Noble gas electronic structure",
+    "clue": "The full outer shell arrangement of a Group 0 element."
+   },
+   {
+    "id": "4.2.1-c28",
+    "label": "Alloy",
+    "symbol": "Alloy",
+    "clue": "A mixture containing a metal and one or more other elements."
+   },
+   {
+    "id": "4.2.1-c19",
+    "label": "Polymer",
+    "symbol": "Polymer",
+    "clue": "A covalently bonded substance whose molecules are very large: many small molecules joined into long chains."
+   },
+   {
+    "id": "4.2.1-c06",
+    "label": "Electron transfer",
+    "symbol": "Electron transfer",
+    "clue": "The movement of electrons from the outer shell of a metal atom to the outer shell of a non-metal atom when the two react."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.1-q07",
+   "stem": "A magnesium atom reacts with oxygen. What happens to magnesium's outer electrons?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "six more are gained for a full outer shell",
+     "correct": false
+    },
+    {
+     "text": "they are lost, giving a 2- charged ion",
+     "correct": false
+    },
+    {
+     "text": "they are shared with the oxygen atom",
+     "correct": false
+    },
+    {
+     "text": "they are transferred, giving a 2+ ion",
+     "correct": true
+    }
+   ],
+   "explanation": "Metal atoms lose the electrons in their outer shell and become positively charged ions."
+  },
+  {
+   "id": "4.2.1-q15",
+   "stem": "What holds an ionic compound together?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "strong bonds pointing from each ion to its partner",
+     "correct": false
+    },
+    {
+     "text": "pairs of electrons shared between the ions",
+     "correct": false
+    },
+    {
+     "text": "attraction between ions and loose electrons",
+     "correct": false
+    },
+    {
+     "text": "strong electrostatic forces between charged ions",
+     "correct": true
+    }
+   ],
+   "explanation": "The specification states that ionic compounds are held together by strong electrostatic forces of attraction between oppositely charged ions."
+  },
+  {
+   "id": "4.2.1-q29",
+   "stem": "How are the atoms arranged in a pure metal?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "in a giant structure with a regular pattern",
+     "correct": true
+    },
+    {
+     "text": "randomly, in a closely packed jumble of atoms",
+     "correct": false
+    },
+    {
+     "text": "a lattice of positive and negative ions",
+     "correct": false
+    },
+    {
+     "text": "in small groups of a few joined atoms",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification states that metals consist of giant structures of atoms arranged in a regular pattern."
+  },
+  {
+   "id": "4.2.1-q08",
+   "stem": "Which ions have the electronic structure of a noble gas?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "none, since an ion keeps its structure",
+     "correct": false
+    },
+    {
+     "text": "those formed by Groups 1, 2, 6 and 7",
+     "correct": true
+    },
+    {
+     "text": "only those whose charge equals the group",
+     "correct": false
+    },
+    {
+     "text": "only metal ions, since they lose electrons",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification names exactly these: ions produced by metals in Groups 1 and 2 and by non-metals in Groups 6 and 7."
+  },
+  {
+   "id": "4.2.1-q16",
+   "stem": "Why does the specification say that the forces in an ionic lattice act in all directions?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "each ion is bonded to one partner ion only",
+     "correct": false
+    },
+    {
+     "text": "the bonds point along fixed lines like sticks",
+     "correct": false
+    },
+    {
+     "text": "each ion attracts oppositely charged ions around it",
+     "correct": true
+    },
+    {
+     "text": "the ions only touch where the sticks join them",
+     "correct": false
+    }
+   ],
+   "explanation": "The attraction is between oppositely charged ions and is not confined to a line, so it holds the whole lattice together."
+  },
+  {
+   "id": "4.2.1-q21",
+   "stem": "Which of these substances consists of small molecules?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "NaCl, a short two-symbol formula",
+     "correct": false
+    },
+    {
+     "text": "SiO2, which looks just like CO2",
+     "correct": false
+    },
+    {
+     "text": "CH4, a compound of two non-metals",
+     "correct": true
+    },
+    {
+     "text": "MgO, a compound made of two elements",
+     "correct": false
+    }
+   ],
+   "explanation": "Carbon and hydrogen are both non-metals, and methane is one of the small molecules named in the specification."
+  },
+  {
+   "id": "4.2.1-q30",
+   "stem": "Which statement about the electrons in a metal is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "each atom keeps its outer electrons, loosely",
+     "correct": false
+    },
+    {
+     "text": "every electron in every atom is delocalised",
+     "correct": false
+    },
+    {
+     "text": "the outer electrons are free to move about",
+     "correct": true
+    },
+    {
+     "text": "the electrons are transferred to the ions",
+     "correct": false
+    }
+   ],
+   "explanation": "The electrons in the outer shell of metal atoms are delocalised and so are free to move through the whole structure."
+  },
+  {
+   "id": "4.2.1-q09",
+   "stem": "A sodium atom, 2,8,1, forms a sodium ion. What is the ion's electronic structure and charge?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "2,8 with a charge of 1+, the same as neon",
+     "correct": true
+    },
+    {
+     "text": "2,8,8 with a charge of 7-, like argon",
+     "correct": false
+    },
+    {
+     "text": "2,8,1 with a 1+ charge, shells unchanged",
+     "correct": false
+    },
+    {
+     "text": "2,8 but with a 1- charge, like neon",
+     "correct": false
+    }
+   ],
+   "explanation": "One outer electron is lost, leaving a full second shell and one more proton than electron."
+  },
+  {
+   "id": "4.2.1-q17",
+   "stem": "A diagram shows a regular cube of alternating small and large spheres, one element a metal. What is it?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "separate molecules of the compound stacked up",
+     "correct": false
+    },
+    {
+     "text": "a metal, its atoms in a random jumble",
+     "correct": false
+    },
+    {
+     "text": "a giant covalent structure of shared pairs",
+     "correct": false
+    },
+    {
+     "text": "a giant ionic lattice with the ions alternating",
+     "correct": true
+    }
+   ],
+   "explanation": "A regular alternating array of two elements, one a metal, is the giant ionic structure of a compound such as sodium chloride."
+  },
+  {
+   "id": "4.2.1-q22",
+   "stem": "Poly(ethene) is a covalently bonded substance with very large molecules. What does that mean?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "its molecules are very large but separate",
+     "correct": true
+    },
+    {
+     "text": "it has a giant covalent structure like diamond",
+     "correct": false
+    },
+    {
+     "text": "the covalent bonds in it must be weaker",
+     "correct": false
+    },
+    {
+     "text": "it is a mixture of very many small molecules",
+     "correct": false
+    }
+   ],
+   "explanation": "A polymer consists of very large molecules; each chain is a separate molecule."
+  },
+  {
+   "id": "4.2.1-q32",
+   "stem": "What gives rise to the strong metallic bonds in copper?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "attraction between metal ions and delocalised electrons",
+     "correct": true
+    },
+    {
+     "text": "attraction between positive and negative ions",
+     "correct": false
+    },
+    {
+     "text": "shared pairs of electrons between two metal atoms",
+     "correct": false
+    },
+    {
+     "text": "each atom holding on to its own outer electrons",
+     "correct": false
+    }
+   ],
+   "explanation": "The sharing of delocalised electrons gives strong metallic bonds: the positive metal ions are attracted to the electrons."
+  }
+ ],
+ "derivedFrom": "gcse-chemistry"
+}

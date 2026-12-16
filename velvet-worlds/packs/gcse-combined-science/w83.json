@@ -1,0 +1,335 @@
+{
+ "id": "gcse-combined-science-w83",
+ "title": "Physics — Energy transfers",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.2.4.2 to 6.2.4.3",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.2.4-c27 bank term, clue written for the game from the bank's definition; 4.2.4-c25 bank term, clue written for the game from the bank's definition; 4.2.4-c26 bank term, clue written for the game from the bank's definition; 4.2.4.2-xt1 term and clue written for the game. Questions: 4.2.4-q08, 4.2.4-q25, 4.2.4-q09, 4.2.4-q26, 4.2.4-q10, 4.2.4-q27, 4.2.4-q11, 4.2.4-q28, 4.2.4-q12, 4.2.4-q13, 4.2.4-q14, 4.2.4-q15.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.2.4-c27",
+    "label": "Step-down transformer",
+    "symbol": "Step-down transformer",
+    "clue": "Lowers the potential difference to a safe value for homes.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.4-c25",
+    "label": "The National Grid",
+    "symbol": "The National Grid",
+    "clue": "The system of cables and transformers linking power stations to consumers.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.4-c26",
+    "label": "Step-up transformer",
+    "symbol": "Step-up transformer",
+    "clue": "Increases the potential difference before electricity enters the long-distance cables.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.4.2-xt1",
+    "label": "Electric motor",
+    "symbol": "Electric motor",
+    "clue": "Part of a food mixer or drill that spins; energy from the mains becomes its kinetic energy.",
+    "clueWritten": true,
+    "termWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.4-q08",
+   "stem": "An electric kettle is plugged into the mains and switched on. Which statement best describes why the kettle is built as it is?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is designed to create new energy from the mains supply that it uses.",
+     "correct": false
+    },
+    {
+     "text": "It is designed to store the electrical energy the mains delivers.",
+     "correct": false
+    },
+    {
+     "text": "It is designed to bring about a particular energy transfer.",
+     "correct": true
+    },
+    {
+     "text": "It is designed to use up the current flowing in from the mains.",
+     "correct": false
+    }
+   ],
+   "explanation": "Everyday electrical appliances are designed to bring about energy transfers, here to the thermal store of the water."
+  },
+  {
+   "id": "4.2.4-q25",
+   "stem": "What is the National Grid?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A system of cables alone that links all of the power stations to consumers.",
+     "correct": false
+    },
+    {
+     "text": "A system of cables and transformers linking power stations to consumers.",
+     "correct": true
+    },
+    {
+     "text": "A system of power stations that generates all of the energy consumers use.",
+     "correct": false
+    },
+    {
+     "text": "A system of transformers that increases the energy that is sent to consumers.",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the specification's description of the National Grid."
+  },
+  {
+   "id": "4.2.4-q09",
+   "stem": "A 2000 W kettle is switched on for 2 minutes. A 100 W lamp is switched on for 1 hour. Which transfers more energy?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The kettle, because it has the higher power rating of the two appliances.",
+     "correct": false
+    },
+    {
+     "text": "The kettle, because its rating already gives the energy it transfers.",
+     "correct": false
+    },
+    {
+     "text": "They are equal, because both of them are supplied by the same mains.",
+     "correct": false
+    },
+    {
+     "text": "The lamp, because energy transferred depends on the time as well as the power.",
+     "correct": true
+    }
+   ],
+   "explanation": "E = P t: 100 W for 3600 s is 360 000 J, while 2000 W for 120 s is only 240 000 J."
+  },
+  {
+   "id": "4.2.4-q26",
+   "stem": "Electrical power is transferred from a power station to homes. In which order are transformers used along the way?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Step-down transformers first, then step-up transformers near the consumers.",
+     "correct": false
+    },
+    {
+     "text": "Step-up transformers at both ends, to keep the pd high all the way.",
+     "correct": false
+    },
+    {
+     "text": "Step-up transformers first, then step-down transformers near consumers.",
+     "correct": true
+    },
+    {
+     "text": "No transformers are needed; the cables carry it straight to homes.",
+     "correct": false
+    }
+   ],
+   "explanation": "Step-up transformers raise the pd for the transmission cables; step-down transformers lower it to a much lower value for domestic use."
+  },
+  {
+   "id": "4.2.4-q10",
+   "stem": "A hairdryer has a power of 1500 W. It is switched on for 4 minutes. How much energy does it transfer?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "90 000 J",
+     "correct": false
+    },
+    {
+     "text": "360 000 J",
+     "correct": true
+    },
+    {
+     "text": "6000 J",
+     "correct": false
+    },
+    {
+     "text": "375 J",
+     "correct": false
+    }
+   ],
+   "explanation": "4 minutes = 240 s, so E = P t = 1500 x 240 = 360 000 J."
+  },
+  {
+   "id": "4.2.4-q27",
+   "stem": "Why is the National Grid an efficient way to transfer energy from power stations to consumers?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A high pd gives a low current, so less energy is wasted heating the cables.",
+     "correct": true
+    },
+    {
+     "text": "A high pd makes the energy travel along the transmission cables much faster.",
+     "correct": false
+    },
+    {
+     "text": "A high pd lowers the resistance of the long cables used in the National Grid.",
+     "correct": false
+    },
+    {
+     "text": "A high pd increases the power that the power station is able to supply.",
+     "correct": false
+    }
+   ],
+   "explanation": "For a given power, raising the pd lowers the current, and the power wasted is I^2 R."
+  },
+  {
+   "id": "4.2.4-q11",
+   "stem": "A food mixer is plugged into a wall socket and switched on. How is energy transferred while it is in use?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Electrically from the ac mains to the thermal store of the mixer motor.",
+     "correct": false
+    },
+    {
+     "text": "Electrically from batteries to the kinetic energy of the motor.",
+     "correct": false
+    },
+    {
+     "text": "Electrically from the ac mains to the kinetic energy of the motor.",
+     "correct": true
+    },
+    {
+     "text": "From the mains supply to the chemical store of the mixer.",
+     "correct": false
+    }
+   ],
+   "explanation": "A mixer is designed to turn a blade, so the useful transfer is to the kinetic energy of an electric motor."
+  },
+  {
+   "id": "4.2.4-q28",
+   "stem": "A transmission cable of resistance 5.0 ohms carries a current of 1000 A. What power is wasted in heating the cable?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "10 000 W",
+     "correct": false
+    },
+    {
+     "text": "5000 W",
+     "correct": false
+    },
+    {
+     "text": "200 W",
+     "correct": false
+    },
+    {
+     "text": "5 000 000 W",
+     "correct": true
+    }
+   ],
+   "explanation": "P = I^2 R = 1000^2 x 5.0 = 5 000 000 W wasted in heating the cable."
+  },
+  {
+   "id": "4.2.4-q12",
+   "stem": "A cordless drill and an electric kettle are both in use. Which statement about their supplies is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The drill is supplied by batteries and the kettle by the ac mains.",
+     "correct": true
+    },
+    {
+     "text": "The drill is supplied by the ac mains and the kettle by its batteries.",
+     "correct": false
+    },
+    {
+     "text": "Both are supplied by the ac mains, as both contain a heating device.",
+     "correct": false
+    },
+    {
+     "text": "Both are supplied by batteries which are recharged after use.",
+     "correct": false
+    }
+   ],
+   "explanation": "Portable appliances are supplied by batteries; appliances plugged into sockets use the ac mains."
+  },
+  {
+   "id": "4.2.4-q13",
+   "stem": "A lamp is connected to a cell and lights up. Which statement about work in this circuit is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "No work is done, because nothing in the circuit can be seen moving.",
+     "correct": false
+    },
+    {
+     "text": "Work is done, because the lamp uses up the current.",
+     "correct": false
+    },
+    {
+     "text": "Work is done, because charge is flowing through the lamp.",
+     "correct": true
+    },
+    {
+     "text": "Work is done only while the lamp is warming up to temperature.",
+     "correct": false
+    }
+   ],
+   "explanation": "Work is done when charge flows in a circuit, and that work transfers energy to the lamp."
+  },
+  {
+   "id": "4.2.4-q14",
+   "stem": "Which equation does the specification give for the energy transferred by electrical work in terms of power?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "energy transferred = power x time, with the time measured in seconds.",
+     "correct": true
+    },
+    {
+     "text": "energy transferred = power / time, with the time given in seconds.",
+     "correct": false
+    },
+    {
+     "text": "energy transferred = power x time, with time given in minutes.",
+     "correct": false
+    },
+    {
+     "text": "energy transferred = power + time, with the time in seconds.",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the equation the specification gives for the energy transferred by electrical work, E = P t."
+  },
+  {
+   "id": "4.2.4-q15",
+   "stem": "A kettle has a power of 2000 W. It is switched on for 90 s. How much energy does it transfer?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "2090 J",
+     "correct": false
+    },
+    {
+     "text": "180 J",
+     "correct": false
+    },
+    {
+     "text": "22 J",
+     "correct": false
+    },
+    {
+     "text": "180 000 J",
+     "correct": true
+    }
+   ],
+   "explanation": "E = P t = 2000 x 90 = 180 000 J, with the power in watts and the time in seconds."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

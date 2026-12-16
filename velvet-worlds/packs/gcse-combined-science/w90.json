@@ -1,0 +1,210 @@
+{
+ "id": "gcse-combined-science-w90",
+ "title": "Physics — Atoms and nuclear radiation",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.4.2.2",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.4.2-c07 bank term, first sentence of the bank's definition; 4.4.2-c05 bank term, first sentence of the bank's definition; 4.4.2-c11 bank term, first sentence of the bank's definition; 4.4.2-c06 bank term, first sentence of the bank's definition. Questions: 4.4.2-q16, 4.4.2-q17, 4.4.2-q18, 4.4.2-q19, 4.4.2-q20, 4.4.2-q21, 4.4.2-q22.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.4.2-c07",
+    "label": "Geiger-Muller tube",
+    "symbol": "Geiger-Muller tube",
+    "clue": "A detector of nuclear radiation."
+   },
+   {
+    "id": "4.4.2-c05",
+    "label": "Becquerel (Bq)",
+    "symbol": "Becquerel (Bq)",
+    "clue": "The unit in which activity is measured."
+   },
+   {
+    "id": "4.4.2-c11",
+    "label": "Gamma ray (γ)",
+    "symbol": "Gamma ray (γ)",
+    "clue": "Electromagnetic radiation emitted from the nucleus."
+   },
+   {
+    "id": "4.4.2-c06",
+    "label": "Count-rate",
+    "symbol": "Count-rate",
+    "clue": "The number of decays recorded each second by a detector."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.4.2-q16",
+   "stem": "In a nuclear equation, which symbol represents an alpha particle?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The symbol ²₄He, with the 2 written above the 4.",
+     "correct": false
+    },
+    {
+     "text": "The symbol ⁰₋₁e, an electron from the nucleus.",
+     "correct": false
+    },
+    {
+     "text": "The symbol ⁴₂He, which is a helium nucleus.",
+     "correct": true
+    },
+    {
+     "text": "The symbol ¹₁H, which is a single proton leaving.",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification represents an alpha particle by ⁴₂He."
+  },
+  {
+   "id": "4.4.2-q17",
+   "stem": "Which symbol is used for a beta particle in a nuclear equation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "⁰₋₁e, so the mass number is 0 and the charge is −1.",
+     "correct": true
+    },
+    {
+     "text": "⁰₊₁e, so the mass number is 0 and charge is +1.",
+     "correct": false
+    },
+    {
+     "text": "¹₋₁e, giving a mass number of 1 and charge −1.",
+     "correct": false
+    },
+    {
+     "text": "¹₁p, so the mass number is 1 and the charge is +1.",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification represents a beta particle by ⁰₋₁e."
+  },
+  {
+   "id": "4.4.2-q18",
+   "stem": "A nucleus emits an alpha particle. How do its mass number and atomic number change?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The mass number falls by 2 and so does the atomic number.",
+     "correct": false
+    },
+    {
+     "text": "The mass number falls by 4 and the atomic number falls by 2.",
+     "correct": true
+    },
+    {
+     "text": "The mass number falls by 4 but the atomic number does not.",
+     "correct": false
+    },
+    {
+     "text": "The mass number falls by 1 and the atomic number by 2.",
+     "correct": false
+    }
+   ],
+   "explanation": "Four nucleons leave, two of which are protons, so both mass and charge decrease."
+  },
+  {
+   "id": "4.4.2-q19",
+   "stem": "A nucleus emits a beta particle. What happens to the mass and the charge of the nucleus?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The mass falls by 1 and the charge of the nucleus increases by 1.",
+     "correct": false
+    },
+    {
+     "text": "The mass does not change and the charge of the nucleus falls by 1.",
+     "correct": false
+    },
+    {
+     "text": "The mass does not change but the charge increases by 1.",
+     "correct": true
+    },
+    {
+     "text": "Both the mass and the charge of the nucleus fall by 1.",
+     "correct": false
+    }
+   ],
+   "explanation": "A neutron becomes a proton, so the nucleon count holds and the charge rises."
+  },
+  {
+   "id": "4.4.2-q20",
+   "stem": "When a nuclear equation for alpha decay is balanced, which quantities must be equal on both sides?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The number of protons only, as neutrons carry no charge.",
+     "correct": false
+    },
+    {
+     "text": "The mass numbers only, as charge leaves with the alpha.",
+     "correct": false
+    },
+    {
+     "text": "The number of neutrons on each side of the equation.",
+     "correct": false
+    },
+    {
+     "text": "The total mass number and the total atomic number.",
+     "correct": true
+    }
+   ],
+   "explanation": "Balancing is limited to making the mass numbers and the atomic numbers match."
+  },
+  {
+   "id": "4.4.2-q21",
+   "stem": "Carbon-14 decays by beta emission: ¹⁴₆C → ᴬZ N + ⁰₋₁e. Which values of A and Z balance this equation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A = 13 and Z = 7, since a particle has left the nucleus here.",
+     "correct": false
+    },
+    {
+     "text": "A = 14 and Z = 7, since the charge rises as the mass stays the same.",
+     "correct": true
+    },
+    {
+     "text": "A = 14 and Z = 5, since a negative particle has been lost.",
+     "correct": false
+    },
+    {
+     "text": "A = 13 and Z = 5, since both of the numbers must fall.",
+     "correct": false
+    }
+   ],
+   "explanation": "Mass numbers 14 = 14 + 0 and atomic numbers 6 = 7 + (−1) both balance."
+  },
+  {
+   "id": "4.4.2-q22",
+   "stem": "A nucleus emits a gamma ray. What happens to the mass and the charge of the nucleus?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The mass number falls a little because energy has been carried off.",
+     "correct": false
+    },
+    {
+     "text": "The charge falls by one but the mass number is the same.",
+     "correct": false
+    },
+    {
+     "text": "Neither the mass nor the charge of the nucleus is changed at all.",
+     "correct": true
+    },
+    {
+     "text": "The mass number falls by four and the charge falls by two.",
+     "correct": false
+    }
+   ],
+   "explanation": "A gamma ray has no mass number and no charge, so both numbers are unchanged."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

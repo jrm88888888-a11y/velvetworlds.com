@@ -184,7 +184,7 @@
   /* ---- courses: the worlds are the same for everyone; the mission pack (pieces, final task, questions)
      changes with the course. Packs are built from the site's banks by _dev/velvet-worlds/build_packs.py
      into /velvet-worlds/packs/<library>/ (index.json lists the worlds that have a pack; wN.json is the pack). ---- */
-  var PACKS = BASE + "packs/", PACKS_V = "20261122c", LS_COURSE = "vw-course", LS_WINS = "vw-wins";
+  var PACKS = BASE + "packs/", PACKS_V = "20261216a", LS_COURSE = "vw-course", LS_WINS = "vw-wins";
   var LEVELS = [
     { id: "ks3", label: "KS3", subjects: { chemistry: "ks3-science" }, note: "Chemistry topics only so far." },
     { id: "gcse", label: "GCSE", subjects: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics", "combined-science": "gcse-combined-science" }, boards: [["aqa", "AQA"], ["other", "Another board"]], tiers: [["foundation", "Foundation"], ["higher", "Higher"]],
@@ -750,14 +750,17 @@
   /* ---- test feedback (Nov 2026): a short form sent through Formspree without the username, then 20 coins once per account (100 until 23 Nov 2026) ---- */
   var FORMSPREE = "https://formspree.io/f/mqevgjke", FB_CAMPAIGN = "velvet-test-2026", LS_RUNS = "vw-runs";
   var FB_Q = [
-    ["level", "What are you studying?", [["ks3", "KS3"], ["gcse", "GCSE"], ["alevel", "A-level or IB"], ["other", "Something else"]]],
-    ["fun", "How much fun was the game?", [["1", "1 &middot; none"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 &middot; loads"]]],
-    ["clear", "How easy was it to work out what to do?", [["1", "1 &middot; very hard"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 &middot; very easy"]]],
-    ["speed", "How did it run on your computer?", [["smooth", "Smoothly"], ["jerky", "A bit jerky"], ["slow", "Too slow to play"]]],
-    ["forge", "Did you make a weapon?", [["yes", "Yes"], ["stuck", "I tried but got stuck"], ["no", "I did not try"]]],
-    ["lessons", "Would you do mini-lessons to earn coins for new worlds?", [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]]]
+    /* 16 Dec 2026 (Billy): shorter words on screen. The keys (first item of each) and the answer keys are unchanged, so the answers
+       sent stay comparable with those before. {coin} becomes the coin picture when the form is drawn. */
+    ["level", "Studying", [["ks3", "KS3"], ["gcse", "GCSE"], ["alevel", "A-level / IB"], ["other", "Other"]]],
+    ["fun", "Fun?", [["1", "1 \uD83D\uDE10"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 \uD83E\uDD29"]]],
+    ["clear", "Easy to work out?", [["1", "1 \uD83D\uDE16"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5 \uD83D\uDE00"]]],
+    ["speed", "How did it run?", [["smooth", "Smooth"], ["jerky", "Jerky"], ["slow", "Too slow"]]],
+    ["forge", "Made a weapon?", [["yes", "Yes"], ["stuck", "Got stuck"], ["no", "Didn\u2019t try"]]],
+    ["lessons", "Mini-lessons for {coin} to open worlds?", [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]]]
   ];
-  var FB_MORE = [["worlds", "More worlds"], ["weapons", "More weapons"], ["monsters", "More kinds of enemy"], ["harder", "Harder levels"], ["easier", "Easier levels"], ["moreq", "More questions"], ["fewerq", "Fewer questions"]];
+  var FB_MORE = [["worlds", "Worlds"], ["weapons", "Weapons"], ["monsters", "Enemies"], ["harder", "Harder"], ["easier", "Easier"], ["moreq", "More questions"], ["fewerq", "Fewer questions"]];
+  var fbMiss = "";   // the first question left unanswered when Send was pressed: its row shows red
   var fbAns = {}, fbTicks = {}, fbBusy = false;
   function fbKey() { return "vw-fb:" + ((auth && auth.userId()) || ""); }
   function fbState() { try { return localStorage.getItem(fbKey()) || ""; } catch (e) { return ""; } }      // "" | "sent" | "paid"
@@ -767,31 +770,32 @@
   function fbClose() { $("fbModal").classList.remove("show"); }
   function fbRender(done) {
     var m = $("fbModal"), h = '<div class="fbx"><button type="button" class="x" data-k="fbclose" aria-label="Close">&times;</button>';
-    if (done) h += "<h2>Thank you!</h2><p>" + done + '</p><div class="row" style="justify-content:center">' + btn("fbclose", "Close", "go") + "</div>";
-    else if (!signedIn()) h += "<h2>Tell us what you think</h2><p>Sign in first, so we can add your " + coinTxt(20) + ".</p>" + '<div class="row" style="justify-content:center">' + btn("signin", "Sign in or make an account", "go") + "</div>";
-    else if (!runs().runs) h += "<h2>Tell us what you think</h2><p>Play a world first, then come back and tell us about it. It takes about a minute, and we add <b>" + coinTxt(20) + "</b> to your account.</p>" + '<div class="row" style="justify-content:center">' + btn("fbclose", "OK", "go") + "</div>";
+    var cRow = '<div class="row" style="justify-content:center">';
+    if (done) h += "<h2>Thank you!</h2><p>" + done + "</p>" + cRow + btn("fbclose", "Close", "go") + "</div>";
+    else if (!signedIn()) h += "<h2>Quick feedback</h2><p>Sign in to get +" + coinTxt(20) + "</p>" + cRow + btn("signin", "Sign in", "go") + "</div>";
+    else if (!runs().runs) h += "<h2>Quick feedback</h2><p>Play a world first, then come back for +" + coinTxt(20) + "</p>" + cRow + btn("fbclose", "OK", "go") + "</div>";
     else {
-      h += "<h2>Tell us what you think</h2><p class=\"soft\">Six taps and one box. It is sent without your username. Then we add <b>" + coinTxt(20) + "</b> to your account.</p>";
-      FB_Q.forEach(function (q) { h += '<p class="fq">' + q[1] + '</p><div class="chips" role="radiogroup">' + q[2].map(function (o) { return '<button type="button" class="chip" data-k="fa:' + q[0] + ":" + o[0] + '" aria-pressed="' + (fbAns[q[0]] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>"; });
-      h += '<p class="fq">What should we add next? <span class="soft">(pick any)</span></p><div class="chips">' + FB_MORE.map(function (o) { return '<button type="button" class="chip" data-k="ft:' + o[0] + '" aria-pressed="' + !!fbTicks[o[0]] + '">' + o[1] + "</button>"; }).join("") + "</div>";
-      h += '<p class="fq"><label for="fbText">Anything confusing, broken or missing? Any ideas? <span class="soft">(optional)</span></label></p><textarea id="fbText" maxlength="1500" rows="3"></textarea>';
-      h += '<p class="soft" id="fbMsg"></p><div class="row" style="justify-content:center">' + btn("fbsend", "Send and get +" + coinTxt(20), "go") + "</div>";
+      h += '<h2>Quick feedback <span class="fbc">+' + coinTxt(20, 20) + '</span></h2><p class="soft">Anonymous</p>';
+      FB_Q.forEach(function (q) { h += '<div class="fqr' + (fbMiss === q[0] ? " miss" : "") + '"><span class="fq">' + q[1].replace("{coin}", coinTxt("")) + '</span><div class="chips" role="radiogroup">' + q[2].map(function (o) { return '<button type="button" class="chip" data-k="fa:' + q[0] + ":" + o[0] + '" aria-pressed="' + (fbAns[q[0]] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>"; });
+      h += '<div class="fqr"><span class="fq">Add next? <span class="soft">(any)</span></span><div class="chips">' + FB_MORE.map(function (o) { return '<button type="button" class="chip" data-k="ft:' + o[0] + '" aria-pressed="' + !!fbTicks[o[0]] + '">' + o[1] + "</button>"; }).join("") + "</div></div>";
+      h += '<textarea id="fbText" maxlength="1500" rows="2" placeholder="Broken? Confusing? Ideas? (optional)" aria-label="Anything confusing, broken or missing? Any ideas? (optional)"></textarea>';
+      h += '<p class="soft" id="fbMsg"></p>' + cRow + btn("fbsend", "Send &middot; +" + coinTxt(20), "go") + "</div>";
     }
     var keep = $("fbText") ? $("fbText").value : "";
     m.innerHTML = h + "</div>"; m.classList.add("show");
     if ($("fbText") && keep) $("fbText").value = keep;
   }
-  function fbOpen(where) { if (fbState()) { toast("You have already sent your feedback. Thank you!"); return; } track("feedback opened", { where: where }); fbRender(); }
+  function fbOpen(where) { if (fbState()) { toast("Feedback already sent. Thanks!"); return; } track("feedback opened", { where: where }); fbRender(); }
   async function fbClaim(show) {
     var r = await auth.treat(FB_CAMPAIGN);
-    if (r && r.ok) { setFbState("paid"); if (show) fbRender(r.paid ? "Your answers are on their way to us, and <b>" + coinTxt(r.coins || 20) + "</b> have been added to your account." : "Your answers are on their way to us."); render(); return true; }
-    if (show) fbRender("Your answers are on their way to us. Your " + coinTxt(20) + " will be added the next time you open this page.");
+    if (r && r.ok) { setFbState("paid"); if (show) fbRender(r.paid ? "Sent. +" + coinTxt(r.coins || 20) + " added." : "Sent."); render(); return true; }
+    if (show) fbRender("Sent. Your +" + coinTxt(20) + " arrive next time you open this page.");
     return false;
   }
   async function fbSend() {
     if (fbBusy) return;
     var missing = FB_Q.filter(function (q) { return !fbAns[q[0]]; });
-    if (missing.length) { $("fbMsg").textContent = "Please answer: " + missing[0][1]; return; }
+    if (missing.length) { fbMiss = missing[0][0]; fbRender(); $("fbMsg").textContent = "Tap one in each row"; return; }
     fbBusy = true; $("fbMsg").textContent = "Sending...";
     var r = runs(), data = { form: "Velvet Worlds test", page: location.pathname, more: Object.keys(fbTicks).filter(function (k) { return fbTicks[k]; }).join(", "), ideas: ($("fbText").value || "").trim(),
       runs: r.runs, wins: r.wins, weapons_made: (game && game.weapons ? game.weapons.length : 0), elements: ownedCount(), weapon_in_hand: picked(), browser: browserName(), screen: window.innerWidth + "x" + window.innerHeight };
@@ -799,7 +803,7 @@
     var ok = false;
     try { var res = await fetch(FORMSPREE, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(data) }); ok = res.ok; } catch (e) {}
     fbBusy = false;
-    if (!ok) { $("fbMsg").textContent = "That did not send. Check your connection and try again."; track("feedback failed"); return; }
+    if (!ok) { $("fbMsg").textContent = "Not sent. Check your connection and try again."; track("feedback failed"); return; }
     setFbState("sent"); track("feedback sent", { fun: data.fun, clear: data.clear, forge: data.forge, lessons: data.lessons, level: data.level });
     await fbClaim(true);
   }
@@ -1129,7 +1133,7 @@
     if (k === "fb") { fbOpen("lobby"); return; }
     if (k === "fbclose") { fbClose(); return; }
     if (k === "fbsend") { fbSend(); return; }
-    if (parts[0] === "fa") { fbAns[parts[1]] = parts[2]; fbRender(); return; }
+    if (parts[0] === "fa") { fbAns[parts[1]] = parts[2]; if (fbMiss === parts[1]) fbMiss = ""; fbRender(); return; }
     if (parts[0] === "ft") { fbTicks[parts[1]] = !fbTicks[parts[1]]; fbRender(); return; }
     if (parts[0] === "course") { var change = {}; change[parts[1]] = parts[2]; setCourse(change); render(); return; }
     if (parts[0] === "open") { drawer = { kind: parts[1] }; sure = ""; track("drawer", { which: parts[1] }); render(); return; }

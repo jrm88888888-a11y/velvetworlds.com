@@ -1,0 +1,288 @@
+{
+ "id": "gcse-combined-science-w79",
+ "title": "Physics — Current, potential difference and resistance",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.2.1.4",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.2.1-c21 bank term, clue written for the game from the bank's definition; 4.2.1-c19 bank term, clue written for the game from the bank's definition; 4.2.1.4-xt3 term and clue written for the game; 4.2.1.4-xt1 term and clue written for the game. Questions: 4.2.1-q15, 4.2.1-q16, 4.2.1-q17, 4.2.1-q18, 4.2.1-q19, 4.2.1-q20, 4.2.1-q21, 4.2.1-q22, 4.2.1-q23, 4.2.1-q24, 4.2.1-q28. The independent review of 16 Dec 2026 removed 1 question.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.2.1-c21",
+    "label": "Thermistor",
+    "symbol": "Thermistor",
+    "clue": "Its resistance decreases as the temperature increases.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.1-c19",
+    "label": "Filament lamp",
+    "symbol": "Filament lamp",
+    "clue": "Its resistance increases as it gets hotter, so its current-voltage graph curves.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.1.4-xt3",
+    "label": "Diode",
+    "symbol": "Diode",
+    "clue": "Component with a very high resistance in the reverse direction, so current flows one way only.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.2.1.4-xt1",
+    "label": "Ohmic conductor",
+    "symbol": "Ohmic conductor",
+    "clue": "Component in which, at constant temperature, current is directly proportional to the pd across it.",
+    "clueWritten": true,
+    "termWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.1-q15",
+   "stem": "Which statement about the resistance of circuit components is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "R is a fixed property of every component, in the way that mass is fixed",
+     "correct": false
+    },
+    {
+     "text": "R never changes, not even in a thermistor or an LDR",
+     "correct": false
+    },
+    {
+     "text": "for some components R is constant, in others it changes with current",
+     "correct": true
+    },
+    {
+     "text": "R only changes in components built to sense their surroundings",
+     "correct": false
+    }
+   ],
+   "explanation": "Exactly the distinction the specification draws: the value of R remains constant for some resistors but can change as the current changes in others."
+  },
+  {
+   "id": "4.2.1-q16",
+   "stem": "The I–V graph for a resistor at constant temperature is a straight line passing through the origin. What does this show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the resistance rises steadily as the potential difference is increased",
+     "correct": false
+    },
+    {
+     "text": "the resistance is equal to the gradient of the line at every point",
+     "correct": false
+    },
+    {
+     "text": "the current does not depend on the resistor, since the cell fixes it",
+     "correct": false
+    },
+    {
+     "text": "the current is directly proportional to the pd, so the resistance is constant",
+     "correct": true
+    }
+   ],
+   "explanation": "A straight line through the origin is what direct proportionality looks like, and it means R remains constant as the current changes."
+  },
+  {
+   "id": "4.2.1-q17",
+   "stem": "As the current through a filament lamp increases, what happens to the resistance of the lamp, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "it increases, because the filament becomes hotter",
+     "correct": true
+    },
+    {
+     "text": "it stays constant, because the lamp is an ohmic conductor",
+     "correct": false
+    },
+    {
+     "text": "it stays constant, because its I–V graph passes through the origin",
+     "correct": false
+    },
+    {
+     "text": "it increases, because a bigger current always raises resistance",
+     "correct": false
+    }
+   ],
+   "explanation": "The resistance of a filament lamp increases as the temperature of the filament increases, and a larger current heats it more."
+  },
+  {
+   "id": "4.2.1-q19",
+   "stem": "A thermistor is taken out of a beaker of iced water and placed in a beaker of hot water. What happens to its resistance?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "it increases, because heating any conductor raises its resistance",
+     "correct": false
+    },
+    {
+     "text": "it stays the same, because resistance depends on the material only",
+     "correct": false
+    },
+    {
+     "text": "it decreases, since a thermistor's resistance falls as it warms",
+     "correct": true
+    },
+    {
+     "text": "it increases, because the warmer thermistor resists the current more",
+     "correct": false
+    }
+   ],
+   "explanation": "The resistance of a thermistor decreases as the temperature increases, which is what makes it useful as a temperature sensor."
+  },
+  {
+   "id": "4.2.1-q20",
+   "stem": "A thermistor is used in a thermostat that switches a heater on when a room becomes too cold. What happens in the circuit as the room cools?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the thermistor's resistance falls, letting a larger current switch it on",
+     "correct": false
+    },
+    {
+     "text": "the thermistor's resistance falls, so the heater stays switched off",
+     "correct": false
+    },
+    {
+     "text": "the thermistor's resistance is unchanged, but the pd across it rises",
+     "correct": false
+    },
+    {
+     "text": "the thermistor's resistance rises, and the circuit then switches the heater on",
+     "correct": true
+    }
+   ],
+   "explanation": "Resistance falls as temperature rises, so cooling raises it; the switching circuit responds to that rise by turning the heater on."
+  },
+  {
+   "id": "4.2.1-q21",
+   "stem": "The light shining on an LDR is made brighter. What happens to the resistance of the LDR?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "it decreases as the light on it gets brighter",
+     "correct": true
+    },
+    {
+     "text": "it increases, as there is more light for it to resist",
+     "correct": false
+    },
+    {
+     "text": "it stays constant whatever the light level may be",
+     "correct": false
+    },
+    {
+     "text": "it rises steadily as the light on it grows brighter",
+     "correct": false
+    }
+   ],
+   "explanation": "The resistance of an LDR decreases as light intensity increases, from millions of ohms in the dark to a few hundred in bright light."
+  },
+  {
+   "id": "4.2.1-q22",
+   "stem": "An LDR is part of a circuit that switches a street lamp on when it gets dark. What happens as darkness falls?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the LDR's resistance falls, so a bigger current can switch the lamp on",
+     "correct": false
+    },
+    {
+     "text": "the LDR's resistance rises, and so the circuit switches the lamp on",
+     "correct": true
+    },
+    {
+     "text": "the LDR's resistance falls, so the lamp is kept switched off",
+     "correct": false
+    },
+    {
+     "text": "the LDR's resistance does not change, but the pd across it falls",
+     "correct": false
+    }
+   ],
+   "explanation": "Less light means a higher LDR resistance, and the switching circuit responds to that change by turning the street lamp on."
+  },
+  {
+   "id": "4.2.1-q23",
+   "stem": "Which circuit would let a student measure the resistance of a fixed resistor?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "a voltmeter in the loop with an ammeter across the resistor",
+     "correct": false
+    },
+    {
+     "text": "an ammeter and a voltmeter both in the loop with the resistor",
+     "correct": false
+    },
+    {
+     "text": "an ammeter in the loop and a voltmeter across the resistor",
+     "correct": true
+    },
+    {
+     "text": "a voltmeter across the cell with an ammeter across the resistor",
+     "correct": false
+    }
+   ],
+   "explanation": "The ammeter gives the current through the component and the voltmeter the pd across it, so R = V ÷ I can be calculated."
+  },
+  {
+   "id": "4.2.1-q24",
+   "stem": "A student plots I–V graphs for a fixed resistor at constant temperature and for a filament lamp. What do the two shapes tell her?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the resistor has the greater resistance, because its line is the steeper",
+     "correct": false
+    },
+    {
+     "text": "both elements are linear, because in each of them the current rises as the pd rises",
+     "correct": false
+    },
+    {
+     "text": "the lamp is linear with constant R, while the resistor's R falls as the current rises",
+     "correct": false
+    },
+    {
+     "text": "the resistor is a linear element of constant R, while the lamp is non-linear and its R rises",
+     "correct": true
+    }
+   ],
+   "explanation": "A straight line through the origin means constant resistance; the lamp's curve flattens because the filament heats and its resistance rises."
+  },
+  {
+   "id": "4.2.1-q28",
+   "stem": "Which description matches the I–V graph of a filament lamp?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "a straight line through the origin, in both directions",
+     "correct": false
+    },
+    {
+     "text": "a straight line whose gradient rises with the pd",
+     "correct": false
+    },
+    {
+     "text": "a curve that becomes steeper as the pd is increased",
+     "correct": false
+    },
+    {
+     "text": "an S-shaped curve that flattens as the pd rises",
+     "correct": true
+    }
+   ],
+   "explanation": "The lamp's resistance rises as the filament heats, so the graph bends over and becomes less steep in both directions."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

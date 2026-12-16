@@ -1,0 +1,238 @@
+{
+ "id": "gcse-combined-science-w100",
+ "title": "Physics — Permanent and induced magnetism, magnetic forces and fields",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.7.1.1",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.7.1-c06 bank term, clue written for the game from the bank's definition; 4.7.1-c04 bank term, clue written for the game from the bank's definition; 4.7.1-c11 bank term, clue written for the game from the bank's definition; 4.7.1-c05 bank term, clue written for the game from the bank's definition. Questions: 4.7.1-q01, 4.7.1-q02, 4.7.1-q03, 4.7.1-q04, 4.7.1-q05, 4.7.1-q06, 4.7.1-q07, 4.7.1-q08.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.7.1-c06",
+    "label": "Magnetic field",
+    "symbol": "Magnetic field",
+    "clue": "The region in which a compass needle experiences a force.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.7.1-c04",
+    "label": "Permanent magnet",
+    "symbol": "Permanent magnet",
+    "clue": "Keeps its own field at all times, with fixed north and south poles.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.7.1-c11",
+    "label": "Magnetic compass",
+    "symbol": "Magnetic compass",
+    "clue": "Contains a small bar that is free to turn and line up with the field.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.7.1-c05",
+    "label": "Induced magnet",
+    "symbol": "Induced magnet",
+    "clue": "Gains north and south poles only while it sits in the field of another.",
+    "clueWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.7.1-q01",
+   "stem": "The north pole of one bar magnet is brought close to the north pole of a second bar magnet. What happens to the magnets?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They repel each other, because the two poles are alike",
+     "correct": true
+    },
+    {
+     "text": "They attract, because magnets always pull each other",
+     "correct": false
+    },
+    {
+     "text": "Nothing happens until the two magnets are touching",
+     "correct": false
+    },
+    {
+     "text": "They repel only if one of the magnets is stronger",
+     "correct": false
+    }
+   ],
+   "explanation": "Two like poles repel each other, so two north poles push apart."
+  },
+  {
+   "id": "4.7.1-q02",
+   "stem": "Two magnets on a bench push each other apart while there is still a 2 cm gap between them. Which statement best describes this force?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is a contact force passed through the bench surface",
+     "correct": false
+    },
+    {
+     "text": "It is a non-contact force, acting across the air gap",
+     "correct": true
+    },
+    {
+     "text": "It is a non-contact force only while they move",
+     "correct": false
+    },
+    {
+     "text": "It is a contact force acting through the air",
+     "correct": false
+    }
+   ],
+   "explanation": "Attraction and repulsion between two magnetic poles are examples of non-contact force, so the force acts over a distance."
+  },
+  {
+   "id": "4.7.1-q03",
+   "stem": "A steel paper clip is held near a strong magnet and becomes magnetic itself. What name is given to the paper clip while it is in the field?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The clip is a permanent magnet",
+     "correct": false
+    },
+    {
+     "text": "The clip is a non-magnetic metal",
+     "correct": false
+    },
+    {
+     "text": "The clip is an induced magnet",
+     "correct": true
+    },
+    {
+     "text": "The clip is a magnetic pole",
+     "correct": false
+    }
+   ],
+   "explanation": "An induced magnet is a material that becomes a magnet when it is placed in a magnetic field."
+  },
+  {
+   "id": "4.7.1-q04",
+   "stem": "A chain of paper clips hangs from a bar magnet. The magnet is taken away. What happens to the paper clips?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They stay in a chain, now permanently magnetic",
+     "correct": false
+    },
+    {
+     "text": "They push each other apart and scatter widely",
+     "correct": false
+    },
+    {
+     "text": "They stay in a chain for the next few hours",
+     "correct": false
+    },
+    {
+     "text": "They lose their magnetism and fall apart",
+     "correct": true
+    }
+   ],
+   "explanation": "When removed from the magnetic field an induced magnet loses most or all of its magnetism quickly."
+  },
+  {
+   "id": "4.7.1-q05",
+   "stem": "The south pole of one bar magnet is brought near the north pole of another. Which row correctly describes the force?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Repulsion, because these two poles are different",
+     "correct": false
+    },
+    {
+     "text": "Attraction, because unlike poles attract each other",
+     "correct": true
+    },
+    {
+     "text": "Attraction, because south poles always attract",
+     "correct": false
+    },
+    {
+     "text": "No force at all, as the poles are not alike",
+     "correct": false
+    }
+   ],
+   "explanation": "Two unlike poles attract each other, and this happens for any pair of N and S poles."
+  },
+  {
+   "id": "4.7.1-q06",
+   "stem": "A student wants two magnets on trolleys to push apart when released. How should the magnets be arranged?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "With a north pole facing a south pole",
+     "correct": false
+    },
+    {
+     "text": "With the two magnets touching end to end",
+     "correct": false
+    },
+    {
+     "text": "With two north poles facing each other",
+     "correct": true
+    },
+    {
+     "text": "With one magnet turned on its side",
+     "correct": false
+    }
+   ],
+   "explanation": "Two like poles repel each other, so N facing N gives a push apart."
+  },
+  {
+   "id": "4.7.1-q07",
+   "stem": "Which statement gives a correct difference between a permanent magnet and an induced magnet?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "An induced magnet keeps its magnetism when it is removed",
+     "correct": false
+    },
+    {
+     "text": "A permanent magnet can only ever attract things",
+     "correct": false
+    },
+    {
+     "text": "An induced magnet has a fixed north pole and south pole",
+     "correct": false
+    },
+    {
+     "text": "A permanent magnet produces its own magnetic field",
+     "correct": true
+    }
+   ],
+   "explanation": "A permanent magnet produces its own magnetic field, while an induced magnet only becomes magnetic in a field."
+  },
+  {
+   "id": "4.7.1-q08",
+   "stem": "An iron nail is brought near the south pole of a magnet and is pulled in. The magnet is then turned round so the north pole faces the nail. What happens?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The nail is still pulled towards the magnet",
+     "correct": true
+    },
+    {
+     "text": "The nail is pushed away, as the pole has changed",
+     "correct": false
+    },
+    {
+     "text": "The nail is pushed away only when it is close",
+     "correct": false
+    },
+    {
+     "text": "The nail now feels no force from this new pole",
+     "correct": false
+    }
+   ],
+   "explanation": "The force between a magnet and a magnetic material is always one of attraction, whichever pole faces it."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

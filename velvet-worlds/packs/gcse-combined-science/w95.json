@@ -1,0 +1,241 @@
+{
+ "id": "gcse-combined-science-w95",
+ "title": "Physics — Describing motion along a line",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.5.4.1.5",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.5.6.1.5-xt2 term and clue written for the game; 4.5.6.1-c02 bank term, clue written for the game from the bank's definition; 4.5.6.1.5-xt4 term and clue written for the game; 4.5.6.1.5-xt3 term and clue written for the game. Questions: 4.5.6.1-q25, 4.5.6.1-q26, 4.5.6.1-q27, 4.5.6.1-q28, 4.5.6.1-q30, 4.5.6.1-q31, 4.5.6.1-q32, 4.5.6.1-q29.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.5.6.1.5-xt2",
+    "label": "Deceleration",
+    "symbol": "Deceleration",
+    "clue": "Slowing down: the change in velocity each second is negative.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.5.6.1-c02",
+    "label": "Displacement",
+    "symbol": "Displacement",
+    "clue": "How far an object is from its start point in a straight line, with the direction.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.6.1.5-xt4",
+    "label": "Terminal velocity",
+    "symbol": "Terminal velocity",
+    "clue": "The steady speed reached by a falling object when the resultant force on it is zero.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.5.6.1.5-xt3",
+    "label": "Gradient",
+    "symbol": "Gradient",
+    "clue": "The steepness of a line on a graph: the vertical change divided by the horizontal change.",
+    "clueWritten": true,
+    "termWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.5.6.1-q25",
+   "stem": "A motorbike speeds up from 5 m/s to 29 m/s in 6.0 s. What is its average acceleration?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "4 m/s^2",
+     "correct": true
+    },
+    {
+     "text": "0.25 m/s^2",
+     "correct": false
+    },
+    {
+     "text": "4.8 m/s^2",
+     "correct": false
+    },
+    {
+     "text": "24 m/s",
+     "correct": false
+    }
+   ],
+   "explanation": "Using a = (change in velocity) / t, the change in velocity is 29 - 5 = 24 m/s, so a = 24 / 6.0 = 4 m/s^2."
+  },
+  {
+   "id": "4.5.6.1-q26",
+   "stem": "A train slows down uniformly from 30 m/s to 10 m/s in 40 s. Which statement is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is now travelling backwards along the track at 10 m/s",
+     "correct": false
+    },
+    {
+     "text": "It is decelerating, and so its acceleration is -0.5 m/s^2",
+     "correct": true
+    },
+    {
+     "text": "It is decelerating at 0.25 m/s^2, from 10 m/s in 40 s",
+     "correct": false
+    },
+    {
+     "text": "It is accelerating at 0.5 m/s^2 along the track",
+     "correct": false
+    }
+   ],
+   "explanation": "An object that slows down is decelerating. The change in velocity is -20 m/s in 40 s, so the acceleration is -0.5 m/s^2."
+  },
+  {
+   "id": "4.5.6.1-q27",
+   "stem": "Which is the best estimate of the acceleration of a family car pulling away from traffic lights?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About 100 m/s^2, so reaching 12 m/s in around 0.1 s",
+     "correct": false
+    },
+    {
+     "text": "About 9.8 m/s^2, the same as an object falling",
+     "correct": false
+    },
+    {
+     "text": "About 2 m/s^2, reaching some 12 m/s in about 6 s",
+     "correct": true
+    },
+    {
+     "text": "About 0.02 m/s^2, reaching 12 m/s in 10 min",
+     "correct": false
+    }
+   ],
+   "explanation": "A sensible everyday estimate: 2 m/s^2 sustained for 6 s gives 12 m/s, a reasonable town speed."
+  },
+  {
+   "id": "4.5.6.1-q28",
+   "stem": "What does the gradient of a velocity-time graph give?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The distance it has travelled",
+     "correct": false
+    },
+    {
+     "text": "The speed it has at that moment",
+     "correct": false
+    },
+    {
+     "text": "The average velocity so far",
+     "correct": false
+    },
+    {
+     "text": "The object's acceleration",
+     "correct": true
+    }
+   ],
+   "explanation": "The acceleration of an object can be calculated from the gradient of a velocity-time graph."
+  },
+  {
+   "id": "4.5.6.1-q30",
+   "stem": "A car accelerates uniformly at 3.5 m/s^2 from an initial velocity of 24 m/s over a distance of 7.0 m. What is its final velocity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "24.5 m/s",
+     "correct": false
+    },
+    {
+     "text": "25 m/s",
+     "correct": true
+    },
+    {
+     "text": "625 m/s",
+     "correct": false
+    },
+    {
+     "text": "7 m/s",
+     "correct": false
+    }
+   ],
+   "explanation": "Using v^2 - u^2 = 2 a s: v^2 = 24^2 + 2 × 3.5 × 7.0 = 576 + 49 = 625, so v = 25 m/s."
+  },
+  {
+   "id": "4.5.6.1-q31",
+   "stem": "A ball is dropped near the Earth's surface. Ignoring air resistance, what is its acceleration as it falls?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About 9.8 m/s^2 if the ball is heavy",
+     "correct": false
+    },
+    {
+     "text": "About 9.8 m/s, growing as the ball falls",
+     "correct": false
+    },
+    {
+     "text": "About 9.8 m/s^2, directed downwards",
+     "correct": true
+    },
+    {
+     "text": "Zero, as it falls at steady speed",
+     "correct": false
+    }
+   ],
+   "explanation": "Near the Earth's surface any object falling freely under gravity has an acceleration of about 9.8 m/s^2."
+  },
+  {
+   "id": "4.5.6.1-q32",
+   "stem": "A skydiver falling through the air reaches terminal velocity. Which statement describes what is happening?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Gravity has stopped acting, so no force acts at all now",
+     "correct": false
+    },
+    {
+     "text": "The skydiver slows down and stops falling in the air",
+     "correct": false
+    },
+    {
+     "text": "The air resistance is now larger than the skydiver's weight",
+     "correct": false
+    },
+    {
+     "text": "The resultant force is zero, so velocity is steady",
+     "correct": true
+    }
+   ],
+   "explanation": "The drag force grows as the skydiver speeds up until it balances the weight; with zero resultant force the velocity stays constant."
+  },
+  {
+   "id": "4.5.6.1-q29",
+   "stem": "A velocity-time graph for a cyclist is a straight line rising from 0 m/s to 15 m/s over 8.0 s. What distance does the cyclist travel in that time?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "60 m",
+     "correct": true
+    },
+    {
+     "text": "1.9 m/s^2",
+     "correct": false
+    },
+    {
+     "text": "7.5 m/s",
+     "correct": false
+    },
+    {
+     "text": "120 m",
+     "correct": false
+    }
+   ],
+   "explanation": "The distance is the area under the line, a triangle: 0.5 × 8.0 s × 15 m/s = 60 m."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

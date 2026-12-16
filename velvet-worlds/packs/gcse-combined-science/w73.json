@@ -1,0 +1,337 @@
+{
+ "id": "gcse-combined-science-w73",
+ "title": "Physics — Energy changes in a system, and the ways energy is stored before and after such changes",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.1.1.4",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.1.1.4-c01 bank term, clue written for the game from the bank's definition; 4.1.1.4-xt2 term and clue written for the game; 4.1.1.4-xt4 term and clue written for the game; 4.1.1.4-xt3 term and clue written for the game. Questions: 4.1.1.4-q01, 4.1.1.4-q02, 4.1.1.4-q03, 4.1.1.4-q04, 4.1.1.4-q05, 4.1.1.4-q06, 4.1.1.4-q07, 4.1.1.4-q08, 4.1.1.4-q09, 4.1.1.4-q10, 4.1.1.4-q11, 4.1.1.4-q12.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.1.1.4-c01",
+    "label": "power",
+    "symbol": "power",
+    "clue": "The rate at which energy is transferred.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.1.1.4-xt2",
+    "label": "Watt",
+    "symbol": "Watt",
+    "clue": "The unit of the rate of energy transfer; equal to 1 J/s.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.1.1.4-xt4",
+    "label": "Work done",
+    "symbol": "Work done",
+    "clue": "Energy transferred when a force moves an object through a distance.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.1.1.4-xt3",
+    "label": "Joule",
+    "symbol": "Joule",
+    "clue": "The unit used for a quantity of energy transferred; one of these each second is 1 W.",
+    "clueWritten": true,
+    "termWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.1.1.4-q01",
+   "stem": "Which statement gives the definition of power?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The rate at which energy is transferred or work is done",
+     "correct": true
+    },
+    {
+     "text": "The total amount of energy that a device transfers",
+     "correct": false
+    },
+    {
+     "text": "The time that an energy transfer takes to finish",
+     "correct": false
+    },
+    {
+     "text": "The force that a machine uses to shift a load",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the definition in the specification: power is a rate, so an energy and a time are both involved."
+  },
+  {
+   "id": "4.1.1.4-q02",
+   "stem": "Which word equation for power is given in the specification?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "power = energy transferred x time",
+     "correct": false
+    },
+    {
+     "text": "power = time taken / energy transferred",
+     "correct": false
+    },
+    {
+     "text": "power = energy transferred / the time",
+     "correct": true
+    },
+    {
+     "text": "power = the work done x time taken",
+     "correct": false
+    }
+   ],
+   "explanation": "Matches power = (energy transferred)/(time), written in symbols as P = E/t."
+  },
+  {
+   "id": "4.1.1.4-q03",
+   "stem": "In the equation P = E/t, which units should be used for E and for t?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "energy in newtons and time in seconds",
+     "correct": false
+    },
+    {
+     "text": "energy in joules and time in seconds",
+     "correct": true
+    },
+    {
+     "text": "energy in watts and time in seconds",
+     "correct": false
+    },
+    {
+     "text": "energy in joules and time in hours",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification gives energy transferred, E, in joules, J, and time, t, in seconds, s."
+  },
+  {
+   "id": "4.1.1.4-q04",
+   "stem": "An energy transfer of 1 joule per second is equal to a power of:",
+   "tier": "both",
+   "options": [
+    {
+     "text": "1 joule",
+     "correct": false
+    },
+    {
+     "text": "60 watts",
+     "correct": false
+    },
+    {
+     "text": "1 kilowatt",
+     "correct": false
+    },
+    {
+     "text": "1 watt",
+     "correct": true
+    }
+   ],
+   "explanation": "This is the statement in the specification: 1 joule per second is a power of 1 watt."
+  },
+  {
+   "id": "4.1.1.4-q05",
+   "stem": "A kettle transfers 360 000 J of energy in 180 s. What is its power?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "0.0005 W",
+     "correct": false
+    },
+    {
+     "text": "120 000 W",
+     "correct": false
+    },
+    {
+     "text": "2000 W",
+     "correct": true
+    },
+    {
+     "text": "64 800 000 W",
+     "correct": false
+    }
+   ],
+   "explanation": "P = E/t = 360 000 / 180 = 2000 W, that is 2000 joules transferred every second."
+  },
+  {
+   "id": "4.1.1.4-q06",
+   "stem": "A crane does 90 000 J of work in 30 s. What is the power of the crane?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "3000 W",
+     "correct": true
+    },
+    {
+     "text": "90 000 W",
+     "correct": false
+    },
+    {
+     "text": "50 W",
+     "correct": false
+    },
+    {
+     "text": "2 700 000 W",
+     "correct": false
+    }
+   ],
+   "explanation": "P = W/t = 90 000 / 30 = 3000 W, using power = (work done)/(time)."
+  },
+  {
+   "id": "4.1.1.4-q07",
+   "stem": "Two electric motors lift identical loads through the same height. Motor A takes 4 s and motor B takes 10 s. Which statement is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Motor A is more powerful, because it must have done extra work on the load",
+     "correct": false
+    },
+    {
+     "text": "Motor B is more powerful, because it keeps working for a longer time",
+     "correct": false
+    },
+    {
+     "text": "Both motors have equal power, because the work done on the load is equal",
+     "correct": false
+    },
+    {
+     "text": "Motor A is more powerful, because it does the same work in a shorter time",
+     "correct": true
+    }
+   ],
+   "explanation": "Equal loads through equal heights means equal work done, so the shorter time gives the greater power."
+  },
+  {
+   "id": "4.1.1.4-q08",
+   "stem": "A 1500 W heater is switched on for 300 s. How much energy does it transfer?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "50 J",
+     "correct": false
+    },
+    {
+     "text": "450 000 J",
+     "correct": true
+    },
+    {
+     "text": "5 J",
+     "correct": false
+    },
+    {
+     "text": "0.2 J",
+     "correct": false
+    }
+   ],
+   "explanation": "Rearranging P = E/t gives E = Pt = 1500 x 300 = 450 000 J."
+  },
+  {
+   "id": "4.1.1.4-q09",
+   "stem": "The specification gives the equation P = W/t. What does W stand for in this equation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the power in watts, as W is its unit",
+     "correct": false
+    },
+    {
+     "text": "the work done, measured in newtons",
+     "correct": false
+    },
+    {
+     "text": "the weight lifted, in newtons",
+     "correct": false
+    },
+    {
+     "text": "the work done, measured in joules",
+     "correct": true
+    }
+   ],
+   "explanation": "The specification pairs work done, W, with joules, J; power is the work done divided by the time."
+  },
+  {
+   "id": "4.1.1.4-q10",
+   "stem": "A motor transfers 15 000 J of energy in 2 minutes. What is its power?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "7500 W",
+     "correct": false
+    },
+    {
+     "text": "125 W",
+     "correct": true
+    },
+    {
+     "text": "0.008 W",
+     "correct": false
+    },
+    {
+     "text": "1 800 000 W",
+     "correct": false
+    }
+   ],
+   "explanation": "2 minutes is 120 s, so P = E/t = 15 000 / 120 = 125 W."
+  },
+  {
+   "id": "4.1.1.4-q11",
+   "stem": "A lamp transfers 500 J of energy while a pump does 500 J of work. Which statement about the units is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Both are in joules, because doing work is a way of transferring energy",
+     "correct": true
+    },
+    {
+     "text": "Work done is in newtons, so the two quantities cannot be compared",
+     "correct": false
+    },
+    {
+     "text": "Energy transferred is in watts, so only the work is in joules",
+     "correct": false
+    },
+    {
+     "text": "Energy transferred is in joules but work done is in watts",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification gives energy transferred, E, in joules, and work done, W, in joules."
+  },
+  {
+   "id": "4.1.1.4-q12",
+   "stem": "Two cranes lift the same load to the same height. Crane X takes 20 s and crane Y takes 50 s. Which quantity is different for the two cranes?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "the work done on the load",
+     "correct": false
+    },
+    {
+     "text": "the energy passed to the load",
+     "correct": false
+    },
+    {
+     "text": "the power of the two cranes",
+     "correct": true
+    },
+    {
+     "text": "the weight of the loads lifted",
+     "correct": false
+    }
+   ],
+   "explanation": "The same work done in different times means different rates of transfer, so the powers differ."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

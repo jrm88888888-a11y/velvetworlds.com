@@ -1,0 +1,193 @@
+{
+ "id": "gcse-combined-science-w87",
+ "title": "Physics — Particle model and pressure",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.3.3.1",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.3.3-c03 bank term, clue written for the game from the bank's definition; 4.3.3.1-xt4 term and clue written for the game; 4.3.3.1-xt3 term and clue written for the game; 4.3.3.1-xt1 term and clue written for the game. Questions: 4.3.3-q01, 4.3.3-q02, 4.3.3-q03, 4.3.3-q04, 4.3.3-q05, 4.3.3-q06.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.3.3-c03",
+    "label": "Gas pressure",
+    "symbol": "Gas pressure",
+    "clue": "Caused by moving molecules colliding with the walls of their container.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.3.3.1-xt4",
+    "label": "Random motion",
+    "symbol": "Random motion",
+    "clue": "Constant movement of gas molecules in all directions and with a range of speeds.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.3.3.1-xt3",
+    "label": "Kinetic energy",
+    "symbol": "Kinetic energy",
+    "clue": "The store that moving molecules have; its average value is greater in a hotter gas.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.3.3.1-xt1",
+    "label": "Temperature",
+    "symbol": "Temperature",
+    "clue": "Measured with a thermometer; for a gas it is related to the average energy of motion of its molecules.",
+    "clueWritten": true,
+    "termWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.3.3-q01",
+   "stem": "Which statement about the molecules of a gas is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They are in constant random motion, and the temperature of the gas is related to their average kinetic energy.",
+     "correct": true
+    },
+    {
+     "text": "They are in constant random motion, and the temperature of the gas is set by their total kinetic energy.",
+     "correct": false
+    },
+    {
+     "text": "They all move at one single fixed speed, and the temperature of the gas is set by that shared speed.",
+     "correct": false
+    },
+    {
+     "text": "They move along fixed repeating paths, and the temperature of the gas is set by their spacing.",
+     "correct": false
+    }
+   ],
+   "explanation": "This is what the specification states: the molecules of a gas are in constant random motion, and the temperature of the gas is related to the average kinetic energy of the molecules."
+  },
+  {
+   "id": "4.3.3-q02",
+   "stem": "A sealed container of gas is heated and the temperature of the gas rises. What happens to the molecules of the gas?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "They all speed up by exactly the same amount and keep sharing one common speed.",
+     "correct": false
+    },
+    {
+     "text": "Their average kinetic energy rises, so the molecules move faster on average.",
+     "correct": true
+    },
+    {
+     "text": "Each molecule expands, so the gas now fills more of the container space.",
+     "correct": false
+    },
+    {
+     "text": "They collide with one another less often, now that they have energy.",
+     "correct": false
+    }
+   ],
+   "explanation": "The temperature of a gas is related to the average kinetic energy of its molecules, so raising the temperature raises that average and the molecules move faster on average."
+  },
+  {
+   "id": "4.3.3-q03",
+   "stem": "A fixed mass of gas is sealed in a rigid container, so its volume cannot change. The gas is then heated. What happens to the pressure the gas exerts?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It stays the same, because the trapped gas is not able to expand.",
+     "correct": false
+    },
+    {
+     "text": "It falls, because the heated molecules swell and spread apart.",
+     "correct": false
+    },
+    {
+     "text": "It increases, because the molecules hit the walls harder.",
+     "correct": true
+    },
+    {
+     "text": "It rises briefly, then falls back to its old value.",
+     "correct": false
+    }
+   ],
+   "explanation": "Changing the temperature of a gas held at constant volume changes the pressure exerted: the faster molecules strike the walls more often and with greater force."
+  },
+  {
+   "id": "4.3.3-q04",
+   "stem": "What causes the pressure that a gas exerts on the walls of its container?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The gas molecules repelling each other and pushing on the walls.",
+     "correct": false
+    },
+    {
+     "text": "The weight of the gas above pressing down on the container.",
+     "correct": false
+    },
+    {
+     "text": "The molecules swelling up and pressing against the walls.",
+     "correct": false
+    },
+    {
+     "text": "The molecules of the gas colliding with the walls of it.",
+     "correct": true
+    }
+   ],
+   "explanation": "Gas pressure comes from the huge number of collisions the randomly moving molecules make with the walls each second, each collision exerting a small force."
+  },
+  {
+   "id": "4.3.3-q05",
+   "stem": "Two identical rigid sealed flasks hold the same gas. Flask X is kept at 20 °C and flask Y at 80 °C. Why is the pressure in flask Y higher?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The molecules in Y have swollen to a larger size, so they press harder on the walls.",
+     "correct": false
+    },
+    {
+     "text": "The molecules in Y have a greater average kinetic energy, so they hit the walls harder.",
+     "correct": true
+    },
+    {
+     "text": "The molecules in Y repel one another far more strongly at the higher temperature.",
+     "correct": false
+    },
+    {
+     "text": "The molecules in Y are packed more closely together than those in flask X.",
+     "correct": false
+    }
+   ],
+   "explanation": "The higher temperature means a higher average kinetic energy, so in the same fixed volume the collisions with the walls are both more frequent and more forceful."
+  },
+  {
+   "id": "4.3.3-q06",
+   "stem": "A fixed mass of gas is cooled while its volume is kept constant. Using the particle model, what happens to the pressure of the gas?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It stays the same, because the rigid container will not let the gas shrink at all.",
+     "correct": false
+    },
+    {
+     "text": "It increases, because the cooled molecules move closer to the walls of it.",
+     "correct": false
+    },
+    {
+     "text": "It decreases, because slower molecules hit the walls less often and less hard.",
+     "correct": true
+    },
+    {
+     "text": "It decreases, because the molecules shrink in size as the gas cools down.",
+     "correct": false
+    }
+   ],
+   "explanation": "Cooling lowers the average kinetic energy, so the molecules collide with the walls both less frequently and with less force, and the pressure falls."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

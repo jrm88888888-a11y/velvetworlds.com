@@ -65,3 +65,45 @@ Bank review status: authored-gated-unreviewed. Built by `_dev/velvet-worlds/buil
 | 59 | review | 5.10.1.1 to 5.10.1.4 | Review: Chemistry — Using the Earth's resources and obtaining potable water | Sedimentation; Renewable resource; Reverse osmosis; Natural resource | 12 / 0 |
 | 60 | unit | 5.11 | Chemistry — Key ideas | Molecule; Element; Rate of reaction; Exothermic reaction | 12 / 0 |
 | 61 | review | 5.11, 6.1.2.1 to 6.1.2.2 | Review: Chemistry — Key ideas; Physics — Conservation and dissipation of energy | Group; Atom; Proton transfer; Dissipation | 6 / 0 |
+| 62 | unit | 4.1.2.3 | Biology — Cell division (derived) | Cell cycle; Gene; Meristem tissue; Stem cell | 6 / 0 |
+| 63 | unit | 5.1.1.6 to 5.1.1.7 | Chemistry — A simple model of the atom, symbols, relative atomic mass, electronic charge and isotopes (derived) | Atomic number; Mass number; Electronic structure; Isotopes | 8 / 0 |
+| 64 | unit | 6.1.1.1 | Physics — Energy changes in a system, and the ways energy is stored before and after such changes (derived) | Energy store; Kinetic store; Energy transfer; Thermal store | 12 / 0 |
+| 65 | unit | 4.1.3.1 to 4.1.3.3 | Biology — Transport in cells (derived) | Concentration gradient; Diffusion; Exchange surface; Osmosis | 9 / 0 |
+| 66 | unit | 5.1.2.4 to 5.1.2.6 | Chemistry — The periodic table (derived) | Noble gases; Diatomic molecule; Alkali metals; Displacement reaction | 12 / 0 |
+| 67 | unit | 6.1.1.2 | Physics — Energy changes in a system, and the ways energy is stored before and after such changes (derived) | Elastic potential energy (Ee); Extension (e); Kinetic energy (Ek); Gravitational field strength (g) | 12 / 0 |
+| 68 | unit | 4.4.1.1 to 4.4.1.3 | Biology — Photosynthesis (derived) | endothermic reaction; limiting factor; nitrate ions; Cellulose | 8 / 2 |
+| 69 | unit | 5.2.1.2 to 5.2.1.5 | Chemistry — Chemical bonds, ionic, covalent and metallic (derived) | Noble gas electronic structure; Alloy; Polymer; Electron transfer | 11 / 0 |
+| 70 | unit | 6.1.1.3 | Physics — Energy changes in a system, and the ways energy is stored before and after such changes (derived) | System; Mass, m; Temperature change, ∆θ; Specific heat capacity, c | 10 / 0 |
+| 71 | unit | 4.4.2.1 to 4.4.2.3 | Biology — Respiration (derived) | Exothermic reaction; Aerobic respiration; Metabolism; Fermentation | 13 / 1 |
+| 72 | unit | 5.2.2.1 | Chemistry — How bonding and structure are related to the properties of substances (derived) | Gas; Melting point; Solid; Liquid | 12 / 2 |
+| 73 | unit | 6.1.1.4 | Physics — Energy changes in a system, and the ways energy is stored before and after such changes (derived) | power; Watt; Work done; Joule | 12 / 0 |
+| 74 | unit | 5.2.2.2 to 5.2.2.3 | Chemistry — How bonding and structure are related to the properties of substances (derived) | Aqueous solution (aq); Polymer; Covalent bond; Intermolecular force | 7 / 0 |
+| 75 | unit | 6.2.1.1 to 6.2.1.2 | Physics — Current, potential difference and resistance (derived) | Ohm (Ω); Ampere (A); Diode; Coulomb (C) | 8 / 0 |
+| 76 | unit | 5.7.1.3 | Chemistry — Carbon compounds as fuels and feedstock (derived) | Butane; Biomass; Evaporation; Condensation | 11 / 0 |
+| 77 | unit | 6.2.1.3 | Physics — Current, potential difference and resistance (derived) | Resistance; Light-dependent resistor (LDR); Electric current; Potential difference (pd) | 7 / 0 |
+| 78 | unit | 5.8.1.2 to 5.8.1.3 | Chemistry — Purity, formulations and chromatography (derived) | Mobile phase; Stationary phase; Origin (baseline); Solvent front | 12 / 0 |
+| 79 | unit | 6.2.1.4 | Physics — Current, potential difference and resistance (derived) | Thermistor; Filament lamp; Diode; Ohmic conductor | 10 / 0 |
+| 80 | unit | 5.9.2.1 to 5.9.2.2 | Chemistry — Carbon dioxide and methane as greenhouse gases (derived) | long wavelength radiation; short wavelength radiation; peer review; greenhouse gas | 12 / 0 |
+| 81 | unit | 6.2.2 | Physics — Series and parallel circuits (derived) | Series connection; Junction; Parallel connection; Equivalent resistance | 12 / 0 |
+| 82 | unit | 5.9.3.2 | Chemistry — Common atmospheric pollutants and their sources (derived) | Combustion; Respiratory problems; Global dimming; Acid rain | 6 / 0 |
+| 83 | unit | 6.2.4.2 to 6.2.4.3 | Physics — Energy transfers (derived) | Step-down transformer; The National Grid; Step-up transformer; Electric motor | 12 / 0 |
+| 84 | unit | 5.10.2.1 | Chemistry — Life cycle assessment and recycling (derived) | Limited raw material; Recycling; Life cycle assessment (LCA); Reuse | 12 / 0 |
+| 85 | unit | 6.3.2.3 | Physics — Internal energy and energy transfers (derived) | Specific latent heat of fusion; Vaporisation; Heating; Internal energy | 11 / 0 |
+| 86 | unit | 5.10.2.2 | Chemistry — Life cycle assessment and recycling (derived) | Recycling; Reuse; Blast furnace; Quarrying | 9 / 0 |
+| 87 | unit | 6.3.3.1 | Physics — Particle model and pressure (derived) | Gas pressure; Random motion; Kinetic energy; Temperature | 6 / 0 |
+| 88 | unit | 6.4.1.2 | Physics — Atoms and isotopes (derived) | Positive ion; Proton; Scientific model; Plum pudding model | 9 / 0 |
+| 89 | unit | 6.4.1.3 | Physics — Atoms and isotopes (derived) | Indivisible sphere model; Bohr model; Alpha particle scattering experiment; Nuclear model | 9 / 0 |
+| 90 | unit | 6.4.2.2 | Physics — Atoms and nuclear radiation (derived) | Geiger-Muller tube; Becquerel (Bq); Gamma ray (γ); Count-rate | 7 / 0 |
+| 91 | unit | 6.4.2.3 to 6.4.2.4 | Physics — Atoms and nuclear radiation (derived) | Irradiation; Peer review; Radioactive contamination; Half-life | 10 / 1 |
+| 92 | unit | 6.5.1.3 to 6.5.1.4 | Physics — Forces and their interactions (derived) | Scalar quantity; Weight; Newtonmeter; Vector quantity | 16 / 4 |
+| 93 | unit | 6.5.3 | Physics — Forces and elasticity (derived) | Stretching; Compressing; Deformation; Extension | 12 / 0 |
+| 94 | unit | 6.5.4.1.1 to 6.5.4.1.2 | Physics — Describing motion along a line (derived) | Scalar quantity; Vector quantity; Speed; Distance | 12 / 0 |
+| 95 | unit | 6.5.4.1.5 | Physics — Describing motion along a line (derived) | Deceleration; Displacement; Terminal velocity; Gradient | 8 / 1 |
+| 96 | unit | 6.5.4.2.1 to 6.5.4.2.3 | Physics — Forces, accelerations and Newton's Laws of motion (derived) | Uniform velocity; Newton's Third Law; Newton's Second Law; Equilibrium | 15 / 4 |
+| 97 | unit | 6.5.4.3.1 to 6.5.4.3.2 | Physics — Forces and braking (derived) | Braking distance; Thinking distance; Reaction time; Stopping distance | 10 / 0 |
+| 98 | unit | 6.6.1.2 | Physics — Waves in air, fluids and solids (derived) | Ripple; Period; Hertz; Frequency | 12 / 0 |
+| 99 | unit | 6.6.2.2 to 6.6.2.3 | Physics — Electromagnetic waves (derived) | Vacuum; Frequency; Ionising radiation; Radiation dose | 18 / 6 |
+| 100 | unit | 6.7.1.1 | Physics — Permanent and induced magnetism, magnetic forces and fields (derived) | Magnetic field; Permanent magnet; Magnetic compass; Induced magnet | 8 / 0 |
+| 101 | unit | 6.8 | Physics — Key ideas (derived) | Directly proportional; Model; Field; Action at a distance | 10 / 0 |
+
+Worlds 62 to 101 (16 Dec 2026) are derived from the separate-science material for Trilogy sub-sections that had no pack, after one independent review round (`_dev/velvet-worlds/combined-science-build/derive-20261216/`).

@@ -1,0 +1,213 @@
+{
+ "id": "gcse-combined-science-w74",
+ "title": "Chemistry — How bonding and structure are related to the properties of substances",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.2.2.2 to 5.2.2.3",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Chemistry (8462) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.2.2-c12 bank term, clue written for the game from the bank's definition; 4.2.2-c22 bank term, first sentence of the bank's definition; 4.2.2-c19 bank term, clue written for the game from the bank's definition; 4.2.2-c18 bank term, clue written for the game from the bank's definition. Questions: 4.2.2-q13, 4.2.2-q16, 4.2.2-q14, 4.2.2-q17, 4.2.2-q15, 4.2.2-q18, 4.2.2-q19.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.2.2-c12",
+    "label": "Aqueous solution (aq)",
+    "symbol": "Aqueous solution (aq)",
+    "clue": "Made by dissolving a substance in water.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.2-c22",
+    "label": "Polymer",
+    "symbol": "Polymer",
+    "clue": "A substance whose molecules are very large."
+   },
+   {
+    "id": "4.2.2-c19",
+    "label": "Covalent bond",
+    "symbol": "Covalent bond",
+    "clue": "A shared pair of electrons holding two atoms together.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.2-c18",
+    "label": "Intermolecular force",
+    "symbol": "Intermolecular force",
+    "clue": "The weak attraction between one molecule and its neighbour.",
+    "clueWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.2-q13",
+   "stem": "What does the state symbol (aq) tell you about a substance in an equation?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is a liquid, whether or not it is water",
+     "correct": false
+    },
+    {
+     "text": "It is the water used as the solvent here",
+     "correct": false
+    },
+    {
+     "text": "It is a gas bubbled through the mixture",
+     "correct": false
+    },
+    {
+     "text": "It is dissolved in water to give a solution",
+     "correct": true
+    }
+   ],
+   "explanation": "(aq) shows an aqueous solution, that is a substance dissolved in water."
+  },
+  {
+   "id": "4.2.2-q16",
+   "stem": "Why is sodium chloride described as a giant ionic lattice?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is built from millions of NaCl molecules joined up",
+     "correct": false
+    },
+    {
+     "text": "Every sodium ion is attracted to just one chloride ion",
+     "correct": false
+    },
+    {
+     "text": "Very many ions sit in a regular repeating pattern",
+     "correct": true
+    },
+    {
+     "text": "The electrostatic forces act along the rows of ions",
+     "correct": false
+    }
+   ],
+   "explanation": "An ionic compound has a regular structure in which very many oppositely charged ions are held in all directions."
+  },
+  {
+   "id": "4.2.2-q14",
+   "stem": "Magnesium ribbon is added to dilute hydrochloric acid. Which equation has the correct state symbols?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Mg(s) + 2HCl(aq) → MgCl2(aq) + H2(g)",
+     "correct": true
+    },
+    {
+     "text": "Mg(aq) + 2HCl(aq) → MgCl2(aq) + H2(g)",
+     "correct": false
+    },
+    {
+     "text": "Mg(s) + 2HCl(aq) → MgCl2(s) + H2(g)",
+     "correct": false
+    },
+    {
+     "text": "Mg(s) + 2HCl(l) → MgCl2(s) + H2(g)",
+     "correct": false
+    }
+   ],
+   "explanation": "The metal is solid, the acid and the salt are dissolved in water, and hydrogen is given off as a gas."
+  },
+  {
+   "id": "4.2.2-q17",
+   "stem": "Why do ionic compounds have high melting points and boiling points?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Breaking the many strong bonds needs large amounts of energy",
+     "correct": true
+    },
+    {
+     "text": "The ions are heavy and packed so tightly they cannot move",
+     "correct": false
+    },
+    {
+     "text": "Every ion in the lattice repels the ions beside it",
+     "correct": false
+    },
+    {
+     "text": "The ions must be split into atoms before it can melt",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the reason given by the specification for the high melting and boiling points of ionic compounds."
+  },
+  {
+   "id": "4.2.2-q15",
+   "stem": "Calcium carbonate chips react with dilute hydrochloric acid. Which equation has the correct state symbols?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "CaCO3(aq) + 2HCl(aq) → CaCl2(aq) + H2O(aq) + CO2(g)",
+     "correct": false
+    },
+    {
+     "text": "CaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g)",
+     "correct": true
+    },
+    {
+     "text": "CaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(aq) + CO2(g)",
+     "correct": false
+    },
+    {
+     "text": "CaCO3(s) + 2HCl(l) → CaCl2(aq) + H2O(l) + CO2(g)",
+     "correct": false
+    }
+   ],
+   "explanation": "The chips are solid, the acid and the salt are aqueous, the water is a pure liquid and carbon dioxide is a gas."
+  },
+  {
+   "id": "4.2.2-q18",
+   "stem": "Solid sodium chloride does not conduct electricity, but molten sodium chloride does. Why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Melting releases electrons that can move through the liquid",
+     "correct": false
+    },
+    {
+     "text": "In the liquid the ions are free to move and carry charge",
+     "correct": true
+    },
+    {
+     "text": "Melting turns the neutral particles into charged ions",
+     "correct": false
+    },
+    {
+     "text": "Liquids conduct just like water does, but solids never can",
+     "correct": false
+    }
+   ],
+   "explanation": "When melted, the ions are no longer held in fixed positions, so charge can flow."
+  },
+  {
+   "id": "4.2.2-q19",
+   "stem": "Sodium chloride is dissolved in water. Why does the solution conduct electricity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Water itself is a very good conductor of electricity",
+     "correct": false
+    },
+    {
+     "text": "Dissolving splits the molecules into atoms",
+     "correct": false
+    },
+    {
+     "text": "The ions separate and are free to move about",
+     "correct": true
+    },
+    {
+     "text": "The water supplies free electrons to the mixture",
+     "correct": false
+    }
+   ],
+   "explanation": "Dissolving frees the ions from the lattice so that charge can flow."
+  }
+ ],
+ "derivedFrom": "gcse-chemistry"
+}
