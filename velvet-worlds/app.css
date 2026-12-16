@@ -347,3 +347,14 @@
   #lobby.slim .cbtn.tsel{border-color:var(--yellow);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #lobby.slim .tx{font:700 18px/1 var(--disp);width:32px;height:32px;padding:0;border:2px solid var(--line);border-radius:50%;background:transparent;box-shadow:none;color:var(--dim)}
   #lobby.slim .tx:hover{color:var(--text);border-color:var(--yellow)}
+  /* Less text under the table (16 Dec 2026, Billy). Blaster page only. */
+  #lobby.slim .key{gap:6px 18px;align-items:center}
+  .key .ks{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px;border:2px solid var(--line)}
+  .key .ks.world{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 0 7px var(--yellow)}
+  .key .ks.can{border:2px dashed var(--yellow)}
+  .key .ks.own{border-color:#4d9eff;background:color-mix(in srgb,#4d9eff 30%,#10103a)}
+  .linkbtn{background:none;border:0;box-shadow:none;padding:0;font:inherit;font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .linkbtn:hover{color:var(--text);filter:none}
+  .linkbtn:active{transform:none;box-shadow:none}
+  #drawer .cnotes p{font-size:13.5px;line-height:1.5;color:var(--dim)}
+  .mnote{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}

@@ -7,6 +7,7 @@
      The collection mode exists so the Element Shop can use the periodic-table page before the game launches.
      At launch, set VW_MODE = "full" in elements.html. */
   var FULL = window.VW_MODE !== "collection";
+  var CREDITS_HTML = "";   // the Blaster page's credits and notes, shown in a pop-up (16 Dec 2026)
   var BASE = "/velvet-worlds/";
   /* The game has its own domain, velvetworlds.com (22 Nov 2026). Its page loads this file and sets
      window.AISM_SITE = "https://aistudymethod.com", so that links back to the site are whole addresses.
@@ -26,7 +27,16 @@
                    collected, and the daily limit belongs where coins are earned. The Element Shop (collection mode) keeps them. */
     ["#lobby .hud .cell.coins", "#lobby .hud .cell.prog", "#mSub", "#mapTitle", "#mapLead", "#cellCourse .k", "#cellParts .k"].forEach(function (s) { var e = document.querySelector(s); if (e) e.remove(); });
     document.getElementById("lobby").classList.add("slim");
-    document.getElementById("courseChip").insertAdjacentHTML("afterend", '<span id="topicChip"></span>');   /* 16 Dec 2026: "Practise a topic" moved here from the element pop-up */
+    document.getElementById("courseChip").insertAdjacentHTML("afterend", '<span id="topicChip"></span>');
+    /* 16 Dec 2026 (Billy): less text under the table. The key is three small samples; the credits and the notes on masses moved,
+       word for word, into a "Credits and notes" pop-up (CREDITS_HTML). */
+    var keyEl = document.querySelector("#lobby .key");
+    if (keyEl) keyEl.innerHTML = '<span><i class="ks world"></i>Play</span><span><i class="ks can"></i>Can afford</span><span><i class="ks own"></i>Collected</span>';
+    [].forEach.call(document.querySelectorAll("#lobby .credits"), function (p, i) {
+      CREDITS_HTML += "<p>" + p.innerHTML + "</p>";
+      if (i) p.remove(); else { p.removeAttribute("id"); p.innerHTML = '<button type="button" class="linkbtn" data-k="open:credits">Credits and notes</button>'; }
+    });
+    CREDITS_HTML += "<p>Numbers above the table are groups (GCSE: 1 to 7 and 0); numbers at the side are periods.</p>";   /* 16 Dec 2026: "Practise a topic" moved here from the element pop-up */
     document.body.classList.add("vw-modal");   /* 11 Dec 2026: panels open as pop-ups over a faded map */
     document.body.insertAdjacentHTML("beforeend", '<div id="vwVeil" data-k="close" aria-hidden="true"></div>');
     var scrollT = 0;   /* while the page scrolls, the map takes no hover (see app.css: vw-scrolling) */
@@ -49,7 +59,7 @@
   var VW_ENGINE_SITE = BASE + "game/index";                                                          // the same files on this site, used if Bunny cannot be reached
   var VW_ENGINE = VW_ENGINE_CDN;
   var VW_PACK = BASE + "game/index.pck";
-  var VW_BUILD = "20261211b";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
+  var VW_BUILD = "20261216a";   // (app.js itself: the ?v= in blaster/index.html)               // change whenever index.pck changes
   var VW_SIZES = { wasm: 39514754, pck: 13175752, worlds: { "2": 1632908, "3": 1154876, "4": 4722060, "5": 2210600, "6": 1199728, "7": 2580884, "8": 2402172, "9": 3132956, "10": 2228968, "11": 826760, "12": 2907640, "13": 2212820, "14": 1054808, "15": 878500, "16": 2116620, "17": 1164920, "18": 898260, "19": 1209244, "20": 1068988, "21": 1151512, "22": 2523888, "23": 1128352, "24": 1036208 }, guns: { "foamer": 729128, "quartz": 789924, "catnip": 1078236, "caffeine": 874708, "melatonin": 870120, "chlorophyll": 884704, "ruby": 223512, "plaster": 264904, "polynet": 344052, "aspirin": 261184, "heavygas": 364632, "bicarb": 275284, "bow": 709328 },   // each world after the first has its own pack, fetched when it is opened
     voice: {"common": 892719, "subject-biology": 588834, "subject-chemistry": 546722, "subject-physics": 704295, "world-01": 351811, "world-02": 358427, "world-03": 401542, "world-04": 463966, "world-05": 494303, "world-06": 345887, "world-07": 370316, "world-08": 447381, "world-09": 378403, "world-10": 313617, "world-11": 338998, "world-12": 463656, "world-13": 478437, "world-14": 335934, "world-15": 338837, "world-16": 479738, "world-17": 314797, "world-18": 316774, "world-19": 324960, "world-20": 481034, "world-21": 331513, "world-22": 426335, "world-23": 327041, "world-24": 337347},   // bytes of each voice bundle (game/voice/<name>.zip)
     ambience: {"airfield": 291505, "bones": 399308, "castle": 358983, "cave": 252803, "chip": 295328, "desert": 338798, "fair": 330231, "farm": 351373, "garage": 366957, "harbour": 366054, "island": 349150, "jungle": 379059, "match": 363359, "moon": 298011, "neon": 350261, "reef": 217051, "scrap": 346810, "spring": 391524, "stadium": 350076, "swamp": 350777, "tundra": 353828, "volcano": 269993, "water": 351656, "weld": 396631},   // bytes of each world ambience loop (game/ambience/<theme>.ogg)
@@ -231,6 +241,7 @@
      The science of the pack being played is read from its Trilogy section (4 biology, 5 chemistry, 6 physics), for the hero's subject lines. */
   var COMBINED_LIB = "gcse-combined-science";
   function scienceOf() { if (courseLib() !== COMBINED_LIB) return ""; var m = curPack && /^[456]/.exec(String(curPack.specRef || "")); return m ? { "4": "biology", "5": "chemistry", "6": "physics" }[m[0]] : "chemistry"; }
+  function voiceSubject() { var s = scienceOf() || String(course.subject || ""); return s.indexOf("physics") === 0 ? "physics" : ["chemistry", "biology"].indexOf(s) >= 0 ? s : "chemistry"; }   // 16 Dec 2026: AP Physics 1, 2 and C had the chemistry voices
   function specKey(s) { return String(s).split(/[^0-9]+/).filter(Boolean).slice(0, 6).map(function (x) { return ("0000" + x).slice(-4); }).join("."); }   // "4.2.3" sorts between 4.2.1.4 and 4.3.1.2
   function ownTopicId(n) { var wi = WORLD_INFO[String(n)]; return (courseLib() === BAKED_LIB && wi && wi.spec ? "b" : "w") + n; }
   /* The unit topics of the chosen course, in specification order: [{ id, n, title, spec, pieces, task, file, questions, lessons }].
@@ -801,8 +812,8 @@
 
   function buildMap() {
     var h = "", g = { 1: "1", 2: "2", 13: "3", 14: "4", 15: "5", 16: "6", 17: "7", 18: "0" };
-    for (var c = 1; c <= 18; c++) h += '<div class="glab" style="grid-area:1 / ' + (c + 1) + '">' + (g[c] || "") + "</div>";
-    for (var p = 1; p <= 7; p++) h += '<div class="plab" style="grid-area:' + (p + 1) + ' / 1">' + p + "</div>";
+    for (var c = 1; c <= 18; c++) h += '<div class="glab" style="grid-area:1 / ' + (c + 1) + '"' + (FULL && g[c] ? ' title="Group ' + g[c] + ' (GCSE numbering: 1 to 7 and 0)"' : "") + ">" + (g[c] || "") + "</div>";
+    for (var p = 1; p <= 7; p++) h += '<div class="plab" style="grid-area:' + (p + 1) + ' / 1"' + (FULL ? ' title="Period ' + p + '"' : "") + ">" + p + "</div>";
     h += '<div class="gap" style="grid-area:9 / 1 / 10 / 20;height:8px"></div>';
     h += '<div class="fnote" style="grid-row:10">58 to 71</div><div class="fnote" style="grid-row:11">90 to 103</div>';
     ELS.forEach(function (el) {
@@ -867,7 +878,7 @@
   function elementPop(n) {
     var el = ELS[n - 1], cat = CATS[el.cat] || {}, own = ownsEl(n), si = signedIn(), bal = coins(), w = GAME_WORLDS[String(n)], wi = WORLD_INFO[String(n)], h = "";
     h += '<div class="ehead"><div class="art" style="--c:' + (cat.color || "") + '"' + (own ? ' title="' + esc(el.fact) + '"' : "") + ">" + (own ? '<img alt="" src="' + ART + velvetArtPath(el) + '">' : '<span class="q">?</span>') + "</div>" +
-      "<div><h2>" + esc(el.name) + '</h2><div class="soft">' + el.n + " \u00b7 " + esc(cat.label || "") + " \u00b7 " + esc(el.mass) + "</div></div></div>";
+      "<div><h2>" + esc(el.name) + '</h2><div class="soft">' + el.n + " \u00b7 " + esc(cat.label || "") + " \u00b7 " + (String(el.mass).charAt(0) === "[" ? '<span class="mnote" title="The mass number of the longest-lived isotope: this element has no stable isotope">' + esc(el.mass) + "</span>" : esc(el.mass)) + "</div></div></div>";
     if (!own) {
       h += '<div class="row">';
       if (!si) h += btn("signin", "Sign in to collect", "go");
@@ -1081,7 +1092,7 @@
     document.body.classList.toggle("vw-drawer", !!drawer);
     d.setAttribute("data-kind", drawer ? drawer.kind : "");
     if (!drawer) { d.classList.remove("open"); return; }
-    d.innerHTML = '<div class="dnav">' + (!FULL || (drawer.kind !== "forge" && drawer.kind !== "shop") ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : shopPanel());
+    d.innerHTML = '<div class="dnav">' + (!FULL || (drawer.kind !== "forge" && drawer.kind !== "shop") ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : drawer.kind === "credits" ? '<h2>Credits and notes</h2><div class="cnotes">' + CREDITS_HTML + "</div>" : shopPanel());
     d.classList.add("open");
   }
   function render() {
@@ -1238,7 +1249,7 @@
   /* ---- starting the game ---- */
   /* The guns this account owns: the game lets the player change between them during a run (G, 1 to 9, the wheel). */
   function ownedWeapons() { return Object.keys(GAME_WEAPONS).concat(["blaster-supporter"]).filter(ownsWeapon); }
-  function startState() { var st = { blaster: picked(), weapons: ownedWeapons(), world: WORLD, level: LEVEL, collected: found(), friends: curFriends, subject: scienceOf() || course.subject || "chemistry" }; if (curPack) st.pack = curPack;
+  function startState() { var st = { blaster: picked(), weapons: ownedWeapons(), world: WORLD, level: LEVEL, collected: found(), friends: curFriends, subject: voiceSubject() }; if (curPack) st.pack = curPack;
     if (shopOn()) { st.items = carried(); st.boosts = boostsOn(); st.looks = looksInUse(); }   // the Shop: thrown items carried, boosts ticked, looks in use
     return st; }
   
@@ -1308,7 +1319,7 @@
       var amb = WORLD_AMBIENCE[WORLD], ambUrl = amb && BASE + "game/ambience/" + amb + ".ogg?v=" + VW_BUILD;
       if (amb) sizes[ambUrl] = VW_SIZES.ambience[amb] || 0;
       /* Voices (25 Nov 2026): this world's lines, the course subject's pool and the shared lines; the game reads them as voice-<part>.zip. */
-      var subj = scienceOf() || (["chemistry", "physics", "biology"].indexOf(course.subject) >= 0 ? course.subject : "chemistry");
+      var subj = voiceSubject();
       var voiceParts = { world: "world-" + ("0" + WORLD).slice(-2), subject: "subject-" + subj, common: "common" };
       var voiceUrl = function (part) { return BASE + "game/voice/" + voiceParts[part] + ".zip?v=" + VW_BUILD; };
       Object.keys(voiceParts).forEach(function (part) { if (VW_SIZES.voice[voiceParts[part]]) sizes[voiceUrl(part)] = VW_SIZES.voice[voiceParts[part]]; });
