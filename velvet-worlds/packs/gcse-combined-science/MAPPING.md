@@ -107,3 +107,16 @@ Bank review status: authored-gated-unreviewed. Built by `_dev/velvet-worlds/buil
 | 101 | unit | 6.8 | Physics — Key ideas (derived) | Directly proportional; Model; Field; Action at a distance | 10 / 0 |
 
 Worlds 62 to 101 (16 Dec 2026) are derived from the separate-science material for Trilogy sub-sections that had no pack, after one independent review round (`_dev/velvet-worlds/combined-science-build/derive-20261216/`).
+| 102 | unit | 4.6.3.1 to 4.6.3.4, 4.7.3.1 to 4.7.3.6 | Biology — The development of understanding of genetics and evolution; Biodiversity and the effect of human interaction on ecosystems (derived, round 2) | Extinction; Evolutionary tree; MRSA; Antibiotic resistant strain | 11 / 0 |
+| 103 | unit | 5.1.2.2 to 5.1.2.3 | Chemistry — The periodic table (derived, round 2) | Non-metal; Periodic table; Isotopes; Periodicity | 10 / 0 |
+| 104 | unit | 6.1.3 | Physics — National and global energy resources (derived, round 2) | Hydro-electricity; Renewable energy resource; Geothermal; Bio-fuel | 12 / 0 |
+| 105 | unit | 5.2.2.4 to 5.2.2.8 | Chemistry — How bonding and structure are related to the properties of substances (derived, round 2) | State symbol; Boiling point; Giant ionic lattice; Bulk property | 12 / 0 |
+| 106 | unit | 6.3.1.1 to 6.3.1.2 | Physics — Changes of state and the particle model (derived, round 2) | Density; Condensation; Sublimation; Changes of state | 12 / 0 |
+| 107 | unit | 5.9.2.3 to 5.9.2.4 | Chemistry — Carbon dioxide and methane as greenhouse gases (derived, round 2) | full life cycle; global climate change; carbon footprint; Methane | 8 / 0 |
+| 108 | unit | 6.5.2 | Physics — Work done and energy transfer (derived, round 2) | Joule; Work done; Friction; Displacement | 12 / 0 |
+| 109 | unit | 6.5.4.1.3 to 6.5.4.1.4 | Physics — Describing motion along a line (derived, round 2) | Average acceleration; Deceleration; Distance-time graph; Acceleration of free fall | 9 / 2 |
+| 110 | unit | 6.5.4.3.3 to 6.5.4.3.4 | Physics — Forces and braking (derived, round 2) | Deceleration; Braking distance; Friction; Kinetic energy | 11 / 2 |
+| 111 | unit | 6.6.2.4 | Physics — Electromagnetic waves (derived, round 2) | Radio waves; Visible light; Wavelength; Normal | 11 / 2 |
+| 112 | unit | 6.7.1.2 | Physics — Permanent and induced magnetism, magnetic forces and fields (derived, round 2) | Poles; Magnetic field; Field lines; Magnetic material | 12 / 0 |
+
+Worlds 102 to 112 (17 Dec 2026): derived packs mended after round 1 and passed by a second independent review.

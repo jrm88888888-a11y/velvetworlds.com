@@ -1,0 +1,263 @@
+{
+ "id": "gcse-combined-science-w109",
+ "title": "Physics — Describing motion along a line",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.5.4.1.3 to 6.5.4.1.4",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.5.6.1-c22 bank term, clue written for the game from the bank's definition; 4.5.6.1-c24 bank term, clue written for the game from the bank's definition; 4.5.6.1-c31 bank term, clue written for the game from the bank's definition; 4.5.6.1-c18 bank term, clue written for the game from the bank's definition. Questions: 4.5.6.1-q05, 4.5.6.1-q20, 4.5.6.1-q17, 4.5.6.1-q21, 4.5.6.1-q18, 4.5.6.1-q22, 4.5.6.1-q24, 4.5.6.1-q19, 4.5.6.1-q23. Round 2 (17 Dec 2026): Acceleration of free fall: reviewer's clue.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.5.6.1-c22",
+    "label": "Average acceleration",
+    "symbol": "Average acceleration",
+    "clue": "Change in velocity divided by the time taken.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.6.1-c24",
+    "label": "Deceleration",
+    "symbol": "Deceleration",
+    "clue": "A negative rate of change of velocity: slowing down.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.6.1-c18",
+    "label": "Distance-time graph",
+    "symbol": "Distance-time graph",
+    "clue": "Its gradient gives the speed of an object moving along a straight line.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.6.1-c31",
+    "label": "Acceleration of free fall",
+    "symbol": "Acceleration of free fall",
+    "clue": "How quickly the velocity of an object dropped near the Earth's surface increases when only gravity acts on it: about 9.8 m/s^2.",
+    "clueWritten": true,
+    "clueBy": "reviewer, round 1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.5.6.1-q05",
+   "stem": "Two cars travel along the same straight road at 20 m/s, one heading north and the other heading south. Which statement is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Their speeds are equal but their velocities differ",
+     "correct": true
+    },
+    {
+     "text": "Their speeds and their velocities are both equal",
+     "correct": false
+    },
+    {
+     "text": "Their speeds differ, but their velocities match",
+     "correct": false
+    },
+    {
+     "text": "Neither their speeds nor velocities are equal",
+     "correct": false
+    }
+   ],
+   "explanation": "Speed is a scalar, so both are 20 m/s. Velocity is speed in a given direction, and the directions are opposite, so the velocities differ."
+  },
+  {
+   "id": "4.5.6.1-q20",
+   "stem": "What does the gradient of a distance-time graph tell you about the object?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The acceleration at that time",
+     "correct": false
+    },
+    {
+     "text": "The distance moved so far",
+     "correct": false
+    },
+    {
+     "text": "The total time of the trip",
+     "correct": false
+    },
+    {
+     "text": "The speed at that moment",
+     "correct": true
+    }
+   ],
+   "explanation": "The speed of an object can be calculated from the gradient of its distance-time graph: change in distance divided by change in time."
+  },
+  {
+   "id": "4.5.6.1-q17",
+   "stem": "Which statement best describes the velocity of a moving object?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Speed in a given direction",
+     "correct": true
+    },
+    {
+     "text": "Simply another word for speed",
+     "correct": false
+    },
+    {
+     "text": "How far it travels each second",
+     "correct": false
+    },
+    {
+     "text": "How quickly its direction changes",
+     "correct": false
+    }
+   ],
+   "explanation": "The velocity of an object is its speed in a given direction, which makes velocity a vector quantity."
+  },
+  {
+   "id": "4.5.6.1-q21",
+   "stem": "On a distance-time graph a straight line passes through the origin and through the point (8.0 s, 120 m). What is the speed of the object?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "15 m/s",
+     "correct": true
+    },
+    {
+     "text": "120 m/s",
+     "correct": false
+    },
+    {
+     "text": "0.067 m/s",
+     "correct": false
+    },
+    {
+     "text": "8 m/s",
+     "correct": false
+    }
+   ],
+   "explanation": "The gradient is the change in distance divided by the change in time: 120 m / 8.0 s = 15 m/s."
+  },
+  {
+   "id": "4.5.6.1-q18",
+   "stem": "Which statement correctly classifies distance, displacement, speed and velocity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Distance and displacement are scalars, with the others vectors",
+     "correct": false
+    },
+    {
+     "text": "Distance and speed are scalars; displacement and velocity are vectors",
+     "correct": true
+    },
+    {
+     "text": "Distance and velocity are scalars, displacement and speed vectors",
+     "correct": false
+    },
+    {
+     "text": "All four are vectors, since each one has a size and a unit",
+     "correct": false
+    }
+   ],
+   "explanation": "Distance and speed carry no direction, so they are scalars; displacement and velocity each include a direction, so they are vectors."
+  },
+  {
+   "id": "4.5.6.1-q22",
+   "stem": "Part of a distance-time graph for a car is a horizontal straight line. What is the car doing during that part?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "It is moving at a steady speed there",
+     "correct": false
+    },
+    {
+     "text": "It is stationary and staying put",
+     "correct": true
+    },
+    {
+     "text": "It is going back towards the start",
+     "correct": false
+    },
+    {
+     "text": "It is speeding up all the time",
+     "correct": false
+    }
+   ],
+   "explanation": "A horizontal line has zero gradient, so the distance is not changing and the speed is zero."
+  },
+  {
+   "id": "4.5.6.1-q24",
+   "stem": "On a distance-time graph the line curves upwards and becomes steeper as time goes on. What does this show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The object is slowing down as time goes on",
+     "correct": false
+    },
+    {
+     "text": "The object moves at a steady high speed",
+     "correct": false
+    },
+    {
+     "text": "The object is moving away from the start",
+     "correct": false
+    },
+    {
+     "text": "The object is speeding up as time goes on",
+     "correct": true
+    }
+   ],
+   "explanation": "An increasing gradient means the distance covered each second is growing, so the object is speeding up."
+  },
+  {
+   "id": "4.5.6.1-q19",
+   "stem": "A car is driven round a roundabout at a steady 8 m/s. Which statement about its motion is correct?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "Both its speed and its velocity stay constant all round",
+     "correct": false
+    },
+    {
+     "text": "Its velocity is constant but its speed is changing",
+     "correct": false
+    },
+    {
+     "text": "Its speed is constant but its velocity keeps changing",
+     "correct": true
+    },
+    {
+     "text": "Neither its speed nor its velocity is constant",
+     "correct": false
+    }
+   ],
+   "explanation": "Motion in a circle involves constant speed but changing velocity, because the direction of motion changes continuously."
+  },
+  {
+   "id": "4.5.6.1-q23",
+   "stem": "The distance-time graph for an accelerating car is a curve. How should the speed of the car at 6 s be found?",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "Join the origin to the point at 6 s and find that gradient",
+     "correct": false
+    },
+    {
+     "text": "Read the distance at 6 s straight off the vertical axis",
+     "correct": false
+    },
+    {
+     "text": "Draw a tangent to the curve at 6 s and measure its gradient",
+     "correct": true
+    },
+    {
+     "text": "Find the area under the curve up to the 6 s point",
+     "correct": false
+    }
+   ],
+   "explanation": "For an accelerating object the speed at a particular time is the gradient of the tangent drawn to the distance-time graph at that time."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

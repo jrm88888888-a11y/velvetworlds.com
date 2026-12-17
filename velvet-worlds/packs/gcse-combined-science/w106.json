@@ -1,0 +1,337 @@
+{
+ "id": "gcse-combined-science-w106",
+ "title": "Physics — Changes of state and the particle model",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.3.1.1 to 6.3.1.2",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.3.1-c01 bank term, clue written for the game from the bank's definition; 4.3.1.2-xt3 term and clue written for the game; 4.3.1-c18 bank term, clue written for the game from the bank's definition; 4.3.1.2-xt2 term and clue written for the game. Questions: 4.3.1-q01, 4.3.1-q18, 4.3.1-q02, 4.3.1-q19, 4.3.1-q03, 4.3.1-q20, 4.3.1-q04, 4.3.1-q05, 4.3.1-q06, 4.3.1-q07, 4.3.1-q08, 4.3.1-q09. Round 2 (17 Dec 2026): Changes of state: reviewer's clue.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.3.1-c01",
+    "label": "Density",
+    "symbol": "Density",
+    "clue": "The mass in each unit of volume of a material.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.3.1.2-xt3",
+    "label": "Condensation",
+    "symbol": "Condensation",
+    "clue": "The change of state in which a gas becomes a liquid.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.3.1.2-xt2",
+    "label": "Sublimation",
+    "symbol": "Sublimation",
+    "clue": "A solid turning directly into a gas without first becoming a liquid.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.3.1-c18",
+    "label": "Changes of state",
+    "symbol": "Changes of state",
+    "clue": "Physical processes, such as melting or boiling, in which a substance goes between solid, liquid and gas while its mass is conserved.",
+    "clueWritten": true,
+    "clueBy": "reviewer, round 1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.3.1-q01",
+   "stem": "Which of these is the definition of the density of a material?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The volume the sample fills divided by its own mass.",
+     "correct": false
+    },
+    {
+     "text": "The mass of the sample multiplied by the volume.",
+     "correct": false
+    },
+    {
+     "text": "The mass of the sample divided by its volume.",
+     "correct": true
+    },
+    {
+     "text": "The total mass the sample happens to have.",
+     "correct": false
+    }
+   ],
+   "explanation": "This is the definition the specification gives: density = mass / volume."
+  },
+  {
+   "id": "4.3.1-q18",
+   "stem": "A sealed container holds 200 g of ice. The container is left until all the ice has melted. What does the balance read now?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "200 g, because melting rearranges the particles but removes none.",
+     "correct": true
+    },
+    {
+     "text": "Less than 200 g, because some of the ice gets used up as it melts.",
+     "correct": false
+    },
+    {
+     "text": "More than 200 g, since liquid water is denser than solid ice.",
+     "correct": false
+    },
+    {
+     "text": "100 g, since the water takes up far less room than the ice.",
+     "correct": false
+    }
+   ],
+   "explanation": "Mass is conserved in a change of state. The container is sealed, so nothing can enter or leave."
+  },
+  {
+   "id": "4.3.1-q02",
+   "stem": "In the equation ρ = m/V, what do the symbols m and V stand for?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "m stands for mass and V stands for volume.",
+     "correct": true
+    },
+    {
+     "text": "m stands for metres and V stands for volume.",
+     "correct": false
+    },
+    {
+     "text": "m stands for mass and V is the speed it moves.",
+     "correct": false
+    },
+    {
+     "text": "m stands for the weight and V for the volume.",
+     "correct": false
+    }
+   ],
+   "explanation": "These are the quantities the specification lists for this equation: mass, m, in kilograms and volume, V, in metres cubed."
+  },
+  {
+   "id": "4.3.1-q19",
+   "stem": "Solid carbon dioxide sublimates in an open dish on a balance and the reading falls to zero. Has any mass been destroyed?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Yes, subliming uses the solid up, so that mass has gone for good now.",
+     "correct": false
+    },
+    {
+     "text": "No, but gases weigh nothing at all, so the reading had to fall away.",
+     "correct": false
+    },
+    {
+     "text": "Yes, because a gas is a new substance made out of that solid.",
+     "correct": false
+    },
+    {
+     "text": "No, the gas has spread into the room and is not on the balance.",
+     "correct": true
+    }
+   ],
+   "explanation": "Sublimation is a change of state, so mass is conserved. The balance reads zero only because the carbon dioxide is no longer on the pan."
+  },
+  {
+   "id": "4.3.1-q03",
+   "stem": "Which unit does the specification use for density?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "kilograms times metres cubed, kg m³",
+     "correct": false
+    },
+    {
+     "text": "kilograms per metre squared, kg/m²",
+     "correct": false
+    },
+    {
+     "text": "kilograms per metre cubed, written kg/m³",
+     "correct": true
+    },
+    {
+     "text": "grams per centimetre cubed, g/cm³",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification gives density, ρ, in kilograms per metre cubed, kg/m^3, which follows from dividing a mass in kg by a volume in m^3."
+  },
+  {
+   "id": "4.3.1-q20",
+   "stem": "Why is boiling water classed as a physical change rather than a chemical change?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Steam is a new substance, but a very easy one to turn back.",
+     "correct": false
+    },
+    {
+     "text": "Physical changes are reversible and chemical changes are not.",
+     "correct": false
+    },
+    {
+     "text": "Boiling can be undone, so it cannot be a chemical change.",
+     "correct": false
+    },
+    {
+     "text": "The steam is still water; cooling gives the liquid back.",
+     "correct": true
+    }
+   ],
+   "explanation": "In a physical change no new substance is formed, and reversing the change recovers the original properties."
+  },
+  {
+   "id": "4.3.1-q04",
+   "stem": "A cube of steel has sides of 0.10 m and a mass of 7.8 kg. What is its density?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "0.0078 kg/m³",
+     "correct": false
+    },
+    {
+     "text": "7800 kg/m³",
+     "correct": true
+    },
+    {
+     "text": "780 kg/m³",
+     "correct": false
+    },
+    {
+     "text": "78 kg/m³",
+     "correct": false
+    }
+   ],
+   "explanation": "The volume is 0.10 x 0.10 x 0.10 = 0.001 m^3, so ρ = 7.8 / 0.001 = 7800 kg/m^3."
+  },
+  {
+   "id": "4.3.1-q05",
+   "stem": "A liquid has a density of 800 kg/m³. What volume is occupied by 2.0 kg of the liquid?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "0.0025 m³",
+     "correct": true
+    },
+    {
+     "text": "0.025 m³",
+     "correct": false
+    },
+    {
+     "text": "1600 m³",
+     "correct": false
+    },
+    {
+     "text": "400 m³",
+     "correct": false
+    }
+   ],
+   "explanation": "Rearranging ρ = m/V gives V = m/ρ = 2.0 / 800 = 0.0025 m^3."
+  },
+  {
+   "id": "4.3.1-q06",
+   "stem": "Aluminium has a density of 2.7 g/cm³. What is this density in kg/m³?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "0.0027 kg/m³",
+     "correct": false
+    },
+    {
+     "text": "2.7 kg/m³",
+     "correct": false
+    },
+    {
+     "text": "2700 kg/m³",
+     "correct": true
+    },
+    {
+     "text": "27 kg/m³",
+     "correct": false
+    }
+   ],
+   "explanation": "One g/cm^3 is 1000 kg/m^3, so 2.7 g/cm^3 x 1000 = 2700 kg/m^3."
+  },
+  {
+   "id": "4.3.1-q07",
+   "stem": "A rectangular block measures 0.30 m by 0.20 m by 0.10 m. What is its volume?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "0.06 m³",
+     "correct": false
+    },
+    {
+     "text": "0.006 m³",
+     "correct": true
+    },
+    {
+     "text": "0.6 m³",
+     "correct": false
+    },
+    {
+     "text": "6 m³",
+     "correct": false
+    }
+   ],
+   "explanation": "Volume of a cuboid = length x width x height = 0.30 x 0.20 x 0.10 = 0.006 m^3."
+  },
+  {
+   "id": "4.3.1-q08",
+   "stem": "A balance shows the mass of a block as 250 g. Which value should be used for m to obtain a density in kg/m³?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "250 000 kg, the reading multiplied by 1000",
+     "correct": false
+    },
+    {
+     "text": "250 kg, the balance reading itself",
+     "correct": false
+    },
+    {
+     "text": "2.5 N, the weight the balance is showing",
+     "correct": false
+    },
+    {
+     "text": "0.25 kg, the reading divided by 1000",
+     "correct": true
+    }
+   ],
+   "explanation": "The equation needs mass in kilograms, and 250 g is 250 / 1000 = 0.25 kg."
+  },
+  {
+   "id": "4.3.1-q09",
+   "stem": "A solid aluminium bar is cut exactly in half. What is the density of each half?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Half the original value, since each piece has half the mass.",
+     "correct": false
+    },
+    {
+     "text": "A quarter of the original value, since mass times volume is used.",
+     "correct": false
+    },
+    {
+     "text": "A little lower, since each half now weighs less.",
+     "correct": false
+    },
+    {
+     "text": "The same as the whole bar, because mass and volume both halve.",
+     "correct": true
+    }
+   ],
+   "explanation": "Density is a property of the material. Halving the mass and the volume together leaves the ratio unchanged."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

@@ -1,0 +1,337 @@
+{
+ "id": "gcse-combined-science-w108",
+ "title": "Physics — Work done and energy transfer",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.5.2",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.5.2-xt2 term and clue written for the game; 4.5.2-c01 bank term, clue written for the game from the bank's definition; 4.5.2-xt4 term and clue written for the game; 4.5.2-xt3 term and clue written for the game. Questions: 4.5.2-q01, 4.5.2-q02, 4.5.2-q03, 4.5.2-q04, 4.5.2-q05, 4.5.2-q06, 4.5.2-q07, 4.5.2-q08, 4.5.2-q09, 4.5.2-q10, 4.5.2-q11, 4.5.2-q12. Round 2 (17 Dec 2026): Displacement: reviewer's clue.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.5.2-xt2",
+    "label": "Joule",
+    "symbol": "Joule",
+    "clue": "The unit of energy that is equal to one newton-metre.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.5.2-c01",
+    "label": "Work done",
+    "symbol": "Work done",
+    "clue": "Energy transferred when a force moves an object through a distance.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.2-xt4",
+    "label": "Friction",
+    "symbol": "Friction",
+    "clue": "A resistive force; moving against it causes a rise in the temperature of the object.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.5.2-xt3",
+    "label": "Displacement",
+    "symbol": "Displacement",
+    "clue": "The straight-line distance from an object's start point to its finish point, together with the direction of that line.",
+    "clueWritten": true,
+    "clueBy": "reviewer, round 1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.5.2-q01",
+   "stem": "In which of these situations is work done on the object by the force described?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A sledge is dragged forwards and slides 5 m over snow",
+     "correct": true
+    },
+    {
+     "text": "A cleaner pushes hard on a crate that does not move",
+     "correct": false
+    },
+    {
+     "text": "A waiter carries a tray level across a room",
+     "correct": false
+    },
+    {
+     "text": "A student holds a bag of books still for a minute",
+     "correct": false
+    }
+   ],
+   "explanation": "The pulling force causes a displacement of the sledge along its own line of action, so work is done on the sledge."
+  },
+  {
+   "id": "4.5.2-q02",
+   "stem": "A student holds a box of weight 40 N still at chest height for 15 s. How much work does the student's upward force do on the box?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "600 J",
+     "correct": false
+    },
+    {
+     "text": "0 J",
+     "correct": true
+    },
+    {
+     "text": "2.67 J",
+     "correct": false
+    },
+    {
+     "text": "40 J",
+     "correct": false
+    }
+   ],
+   "explanation": "The box has no displacement, so s = 0 and W = 40 × 0 = 0 J."
+  },
+  {
+   "id": "4.5.2-q03",
+   "stem": "In the equation work done = force × distance, what is meant by the distance?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The total length of the path that the object takes",
+     "correct": false
+    },
+    {
+     "text": "The distance the object moves, in any direction",
+     "correct": false
+    },
+    {
+     "text": "The distance moved along the line of action of the force",
+     "correct": true
+    },
+    {
+     "text": "The time for which the force carries on acting",
+     "correct": false
+    }
+   ],
+   "explanation": "The specification defines the distance as the distance moved along the line of action of the force."
+  },
+  {
+   "id": "4.5.2-q04",
+   "stem": "A force of 25 N pushes a trolley 8 m along the line of action of the force. How much work is done on the trolley?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "3.125 joules",
+     "correct": false
+    },
+    {
+     "text": "0.32 joules",
+     "correct": false
+    },
+    {
+     "text": "33 joules",
+     "correct": false
+    },
+    {
+     "text": "200 joules",
+     "correct": true
+    }
+   ],
+   "explanation": "W = F s = 25 × 8 = 200 J, with the distance measured along the line of action of the force."
+  },
+  {
+   "id": "4.5.2-q05",
+   "stem": "A crane does 3000 J of work on a load using a force of 250 N. How far does the load move along the line of action of the force?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "12 m",
+     "correct": true
+    },
+    {
+     "text": "750 000 m",
+     "correct": false
+    },
+    {
+     "text": "0.083 m",
+     "correct": false
+    },
+    {
+     "text": "2750 m",
+     "correct": false
+    }
+   ],
+   "explanation": "Rearranging W = F s gives s = W ÷ F = 3000 ÷ 250 = 12 m."
+  },
+  {
+   "id": "4.5.2-q06",
+   "stem": "Which row gives the correct units for the quantities in W = F s?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "work in newtons, force in newtons, distance in metres",
+     "correct": false
+    },
+    {
+     "text": "work in joules, force in newtons, distance in metres",
+     "correct": true
+    },
+    {
+     "text": "work in watts, force in newtons, distance in metres",
+     "correct": false
+    },
+    {
+     "text": "work in joules, force in newtons, time in seconds",
+     "correct": false
+    }
+   ],
+   "explanation": "Work done, W, in joules, J; force, F, in newtons, N; distance, s, in metres."
+  },
+  {
+   "id": "4.5.2-q07",
+   "stem": "A motor does 6000 N m of work. What is this work done in joules?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "6 000 000 J",
+     "correct": false
+    },
+    {
+     "text": "600 J",
+     "correct": false
+    },
+    {
+     "text": "6000 J",
+     "correct": true
+    },
+    {
+     "text": "6 J",
+     "correct": false
+    }
+   ],
+   "explanation": "1 joule = 1 newton-metre, so the number is unchanged: 6000 N m = 6000 J."
+  },
+  {
+   "id": "4.5.2-q08",
+   "stem": "Which statement correctly defines one joule of work?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The work done when a force of 1 N acts for a time of 1 s",
+     "correct": false
+    },
+    {
+     "text": "The force of 1 N needed to move an object through 1 m",
+     "correct": false
+    },
+    {
+     "text": "The work done when 1 N of energy is given to a body",
+     "correct": false
+    },
+    {
+     "text": "The work done when a force of 1 N causes a displacement of 1 m",
+     "correct": true
+    }
+   ],
+   "explanation": "This is the specification definition: one joule of work is done when a force of one newton causes a displacement of one metre."
+  },
+  {
+   "id": "4.5.2-q09",
+   "stem": "A crane lifts a steel beam steadily upwards. Which statement best describes what happens as the crane's force does work on the beam?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Energy is transferred to the beam by the crane's force",
+     "correct": true
+    },
+    {
+     "text": "New energy is created by the crane and passed to the beam",
+     "correct": false
+    },
+    {
+     "text": "Energy is used up by the crane, so none reaches it",
+     "correct": false
+    },
+    {
+     "text": "Force is stored inside the beam as it is lifted",
+     "correct": false
+    }
+   ],
+   "explanation": "Doing work is a way of transferring energy; the joules of work done equal the joules transferred to the beam."
+  },
+  {
+   "id": "4.5.2-q10",
+   "stem": "A crate is pushed at a steady speed across a rough floor. What is the main effect of the work done against the frictional forces on the crate?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The energy transferred is destroyed by friction",
+     "correct": false
+    },
+    {
+     "text": "The temperature of the crate rises steadily",
+     "correct": true
+    },
+    {
+     "text": "The kinetic energy of the crate keeps rising",
+     "correct": false
+    },
+    {
+     "text": "The friction only slows the crate down",
+     "correct": false
+    }
+   ],
+   "explanation": "Work done against the frictional forces acting on an object causes a rise in the temperature of the object."
+  },
+  {
+   "id": "4.5.2-q11",
+   "stem": "A student rubs their hands together quickly and the hands become warmer. Which statement best explains this?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The movement energy is used up and lost as heat",
+     "correct": false
+    },
+    {
+     "text": "Warm air trapped between the hands heats them",
+     "correct": false
+    },
+    {
+     "text": "Work is done against friction at the hands",
+     "correct": true
+    },
+    {
+     "text": "New heat energy is made by the rubbing",
+     "correct": false
+    }
+   ],
+   "explanation": "Work done against the frictional forces acting on the hands causes a rise in their temperature."
+  },
+  {
+   "id": "4.5.2-q12",
+   "stem": "A force does 250 J of work on a trailer as the trailer is pulled along a track. What does this tell you?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "250 J of new energy was created by the pulling",
+     "correct": false
+    },
+    {
+     "text": "250 J of energy was used up and cannot return",
+     "correct": false
+    },
+    {
+     "text": "A force of 250 N acted on the trailer as it moved",
+     "correct": false
+    },
+    {
+     "text": "250 J of energy has been transferred to it",
+     "correct": true
+    }
+   ],
+   "explanation": "The work done by a force equals the energy it transfers, so the trailer gained 250 J."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}

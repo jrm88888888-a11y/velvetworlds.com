@@ -1,0 +1,334 @@
+{
+ "id": "gcse-combined-science-w105",
+ "title": "Chemistry — How bonding and structure are related to the properties of substances",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "5.2.2.4 to 5.2.2.8",
+ "kind": "unit",
+ "termsFrom": "its section",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Chemistry (8462) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.2.2-c11 bank term, clue written for the game from the bank's definition; 4.2.2-c05 bank term, clue written for the game from the bank's definition; 4.2.2-c13 bank term, clue written for the game from the bank's definition; 4.2.2-c25 bank term, first sentence of the bank's definition. Questions: 4.2.2-q20, 4.2.2-q26, 4.2.2-q28, 4.2.2-q30, 4.2.2-q32, 4.2.2-q21, 4.2.2-q27, 4.2.2-q29, 4.2.2-q31, 4.2.2-q22, 4.2.2-q23, 4.2.2-q24. Round 2 (17 Dec 2026): Examples of giant covalent structures: no better clue; new term: Bulk property.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.2.2-c11",
+    "label": "State symbol",
+    "symbol": "State symbol",
+    "clue": "Letters in brackets after a formula, such as (s), (l) and (g).",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.2-c05",
+    "label": "Boiling point",
+    "symbol": "Boiling point",
+    "clue": "The single temperature at which a substance both condenses and bubbles into vapour.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.2-c13",
+    "label": "Giant ionic lattice",
+    "symbol": "Giant ionic lattice",
+    "clue": "A regular, repeating three-dimensional arrangement of oppositely charged particles.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.2.2-c10",
+    "label": "Bulk property",
+    "symbol": "Bulk property",
+    "clue": "Belongs to a large collection of particles, not to a single atom: hardness or colour, for example.",
+    "clueWritten": true
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.2.2-q20",
+   "stem": "Why are substances made of small molecules usually gases or liquids at room temperature?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Their covalent bonds are weak and break very easily",
+     "correct": false
+    },
+    {
+     "text": "Their molecules are light enough to float away",
+     "correct": false
+    },
+    {
+     "text": "There are no forces at all between the molecules",
+     "correct": false
+    },
+    {
+     "text": "Only weak forces hold the molecules together",
+     "correct": true
+    }
+   ],
+   "explanation": "Substances made of small molecules have only weak intermolecular forces, so little energy is needed to separate the molecules."
+  },
+  {
+   "id": "4.2.2-q26",
+   "stem": "Why is poly(ethene) a solid at room temperature?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Covalent bonds join each polymer chain to the next one",
+     "correct": false
+    },
+    {
+     "text": "It is a giant covalent structure just like diamond",
+     "correct": false
+    },
+    {
+     "text": "Its molecules are far too heavy to move at all",
+     "correct": false
+    },
+    {
+     "text": "Its very large molecules attract each other strongly",
+     "correct": true
+    }
+   ],
+   "explanation": "Because polymer molecules are very large, the intermolecular forces between them are relatively strong."
+  },
+  {
+   "id": "4.2.2-q28",
+   "stem": "Why does silicon dioxide have a very high melting point?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its intermolecular forces are very strong",
+     "correct": false
+    },
+    {
+     "text": "Strong covalent bonds must be overcome",
+     "correct": true
+    },
+    {
+     "text": "Strong forces hold its oppositely charged ions",
+     "correct": false
+    },
+    {
+     "text": "Its atoms are heavy and hard to pull apart",
+     "correct": false
+    }
+   ],
+   "explanation": "All the atoms in a giant covalent structure are linked by strong covalent bonds, which must be overcome to melt it."
+  },
+  {
+   "id": "4.2.2-q30",
+   "stem": "Why do most metals have high melting points and boiling points?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The metallic bonding in the giant structure is strong",
+     "correct": true
+    },
+    {
+     "text": "The atoms in a metal are heavy and packed very tightly",
+     "correct": false
+    },
+    {
+     "text": "Metals are hard, and hard materials melt slowly",
+     "correct": false
+    },
+    {
+     "text": "Delocalised electrons stop the atoms escaping",
+     "correct": false
+    }
+   ],
+   "explanation": "Metals have giant structures of atoms with strong metallic bonding, so most have high melting and boiling points."
+  },
+  {
+   "id": "4.2.2-q32",
+   "stem": "Why are metals good conductors of electricity and of thermal energy?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The metal ions are free to move around the metal",
+     "correct": false
+    },
+    {
+     "text": "The atoms are packed so tightly that energy passes",
+     "correct": false
+    },
+    {
+     "text": "Delocalised electrons carry charge and energy",
+     "correct": true
+    },
+    {
+     "text": "Protons in the metal carry the electric charge along",
+     "correct": false
+    }
+   ],
+   "explanation": "The delocalised electrons carry electrical charge through the metal and also transfer thermal energy."
+  },
+  {
+   "id": "4.2.2-q21",
+   "stem": "When liquid water boils, what is overcome?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The covalent bonds between hydrogen and oxygen",
+     "correct": false
+    },
+    {
+     "text": "The intermolecular forces between the water molecules",
+     "correct": true
+    },
+    {
+     "text": "Both the covalent bonds and the forces between them",
+     "correct": false
+    },
+    {
+     "text": "The molecules split into hydrogen and oxygen",
+     "correct": false
+    }
+   ],
+   "explanation": "It is the intermolecular forces, not the covalent bonds, that are overcome when a substance boils."
+  },
+  {
+   "id": "4.2.2-q27",
+   "stem": "A diagram shows a long chain of carbon atoms joined by covalent bonds, with the chain continuing at both ends. What does it show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A polymer built from large molecules",
+     "correct": true
+    },
+    {
+     "text": "A giant covalent structure such as silica",
+     "correct": false
+    },
+    {
+     "text": "A metal, since the atoms lie in a line",
+     "correct": false
+    },
+    {
+     "text": "A small molecule such as ethene gas",
+     "correct": false
+    }
+   ],
+   "explanation": "Continuation marks and a repeating covalently bonded chain identify a polymer molecule."
+  },
+  {
+   "id": "4.2.2-q29",
+   "stem": "A diagram shows every carbon atom bonded to four other carbon atoms in a continuous network. What does the diagram show?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A very large molecule of carbon, like C60",
+     "correct": false
+    },
+    {
+     "text": "A giant metallic lattice of carbon atoms",
+     "correct": false
+    },
+    {
+     "text": "A lattice of oppositely charged ions",
+     "correct": false
+    },
+    {
+     "text": "A giant covalent structure, such as diamond",
+     "correct": true
+    }
+   ],
+   "explanation": "Every atom linked to other atoms by covalent bonds throughout the structure identifies a giant covalent structure."
+  },
+  {
+   "id": "4.2.2-q31",
+   "stem": "Why is an alloy usually harder than the pure metal it is made from?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The two metals react to make a new compound entirely",
+     "correct": false
+    },
+    {
+     "text": "Atoms of different sizes stop the layers sliding",
+     "correct": true
+    },
+    {
+     "text": "The alloy contains far more delocalised electrons",
+     "correct": false
+    },
+    {
+     "text": "The added atoms are heavier and much harder",
+     "correct": false
+    }
+   ],
+   "explanation": "In a pure metal the atoms are arranged in layers that can slide; different sized atoms disrupt those layers."
+  },
+  {
+   "id": "4.2.2-q22",
+   "stem": "Which statement about a substance made of small molecules is correct?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Covalent bonds are the weakest forces in the substance",
+     "correct": false
+    },
+    {
+     "text": "Intermolecular forces act inside each molecule",
+     "correct": false
+    },
+    {
+     "text": "Intermolecular forces are weaker than covalent bonds",
+     "correct": true
+    },
+    {
+     "text": "There are no forces at all between the molecules",
+     "correct": false
+    }
+   ],
+   "explanation": "The intermolecular forces between molecules are weak compared with the covalent bonds inside them."
+  },
+  {
+   "id": "4.2.2-q23",
+   "stem": "Methane, CH4, boils at -162 degrees C while octane, C8H18, boils at 126 degrees C. Why is octane's boiling point so much higher?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Octane molecules are heavier, so they need more heat energy",
+     "correct": false
+    },
+    {
+     "text": "Octane has more covalent bonds that must be broken first",
+     "correct": false
+    },
+    {
+     "text": "Octane is a liquid, and liquids always boil high",
+     "correct": false
+    },
+    {
+     "text": "Its molecules are larger, so the forces are stronger",
+     "correct": true
+    }
+   ],
+   "explanation": "Intermolecular forces increase with the size of the molecules, so larger molecules have higher boiling points."
+  },
+  {
+   "id": "4.2.2-q24",
+   "stem": "Why does liquid octane not conduct electricity?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Its molecules have no overall electric charge",
+     "correct": true
+    },
+    {
+     "text": "It has no metal atoms to carry the charge along",
+     "correct": false
+    },
+    {
+     "text": "Liquids are not able to conduct electricity at all",
+     "correct": false
+    },
+    {
+     "text": "Its electrons are locked inside the atoms themselves",
+     "correct": false
+    }
+   ],
+   "explanation": "Conduction needs charged particles free to move, and molecules are neutral overall."
+  }
+ ],
+ "derivedFrom": "gcse-chemistry"
+}

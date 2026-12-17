@@ -1,0 +1,313 @@
+{
+ "id": "gcse-combined-science-w110",
+ "title": "Physics — Forces and braking",
+ "qualification": "AQA GCSE Combined Science: Trilogy (8464)",
+ "specRef": "6.5.4.3.3 to 6.5.4.3.4",
+ "kind": "unit",
+ "termsFrom": "its own sub-sections",
+ "source": "Derived on 16 Dec 2026 from the AQA GCSE Physics (8463) material (questions, terms and clues as used by that course's game library), kept to Trilogy sub-sections that had no pack. Questions and terms copied unchanged from the site's bank, except where marked for AQA GCSE Combined Science: Trilogy (8464) (status of the source: authored-gated-unreviewed). Terms and clues: 4.5.6.3-c17 bank term, clue written for the game from the bank's definition; 4.5.6.3.4-xt1 term and clue written for the game; 4.5.6.3.4-xt2 term and clue written for the game; 4.5.6.3.3-xt1 term and clue written for the game. Questions: 4.5.6.3-q14, 4.5.6.3-q19, 4.5.6.3-q15, 4.5.6.3-q20, 4.5.6.3-q16, 4.5.6.3-q21, 4.5.6.3-q17, 4.5.6.3-q22, 4.5.6.3-q18, 4.5.6.3-q23, 4.5.6.3-q24. Round 2 (17 Dec 2026): Friction: reviewer's clue; Kinetic energy: reviewer's clue.",
+ "assemble": {
+  "type": "match",
+  "prompt": "Match each term to its definition.",
+  "items": [
+   {
+    "id": "4.5.6.3-c17",
+    "label": "Deceleration",
+    "symbol": "Deceleration",
+    "clue": "The rate at which the velocity of a vehicle decreases.",
+    "clueWritten": true
+   },
+   {
+    "id": "4.5.6.3.3-xt1",
+    "label": "Braking distance",
+    "symbol": "Braking distance",
+    "clue": "How far a vehicle travels while it is being slowed to a stop; longer on wet or icy roads.",
+    "clueWritten": true,
+    "termWritten": true
+   },
+   {
+    "id": "4.5.6.3.4-xt1",
+    "label": "Friction",
+    "symbol": "Friction",
+    "clue": "A contact force that opposes the motion of one surface over another; in brakes it slows the wheel and heats the brake pads.",
+    "clueWritten": true,
+    "clueBy": "reviewer, round 1"
+   },
+   {
+    "id": "4.5.6.3.4-xt2",
+    "label": "Kinetic energy",
+    "symbol": "Kinetic energy",
+    "clue": "The store belonging to a moving object, which depends on its mass and its speed; it falls as a vehicle brakes.",
+    "clueWritten": true,
+    "clueBy": "reviewer, round 1"
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "4.5.6.3-q14",
+   "stem": "Which pair of causes does the specification give for a longer braking distance?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A worn-out engine and an ageing gearbox in the car",
+     "correct": false
+    },
+    {
+     "text": "Wet or icy roads, and worn brakes or worn tyres",
+     "correct": true
+    },
+    {
+     "text": "Fog and darkness, which hide the hazard ahead",
+     "correct": false
+    },
+    {
+     "text": "Driver tiredness and having drunk alcohol",
+     "correct": false
+    }
+   ],
+   "explanation": "Adverse road conditions are given as wet or icy conditions, and poor condition of the vehicle is limited to the vehicle's brakes or tyres."
+  },
+  {
+   "id": "4.5.6.3-q19",
+   "stem": "A force is applied to the brakes of a moving car. Which statement describes what happens to the energy?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Kinetic energy is destroyed by the friction in the brake pads",
+     "correct": false
+    },
+    {
+     "text": "Kinetic energy is stored in the brakes ready for later reuse",
+     "correct": false
+    },
+    {
+     "text": "Friction does work, heating the brakes and slowing the car",
+     "correct": true
+    },
+    {
+     "text": "The kinetic energy simply disappears when the car stops",
+     "correct": false
+    }
+   ],
+   "explanation": "Work done by the friction force between the brakes and the wheel reduces the kinetic energy of the vehicle, and the temperature of the brakes increases."
+  },
+  {
+   "id": "4.5.6.3-q15",
+   "stem": "A car is driven on an icy road at the same speed as it was on a dry road. Why is its braking distance longer on the ice?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The ice makes the vehicle heavier, so it takes far longer",
+     "correct": false
+    },
+    {
+     "text": "The brakes themselves stop working when the road is icy",
+     "correct": false
+    },
+    {
+     "text": "There is less grip, so a smaller braking force can act",
+     "correct": true
+    },
+    {
+     "text": "The driver's reaction time is longer on an icy road",
+     "correct": false
+    }
+   ],
+   "explanation": "Ice reduces the friction available where the tyres meet the road, so the largest braking force that can be applied before the wheels lock is smaller and more distance is needed."
+  },
+  {
+   "id": "4.5.6.3-q20",
+   "stem": "Two identical cars must each stop within the same distance, one from 12 m/s and the other from 24 m/s. Which needs the greater braking force, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The car at 12 m/s, as a slow car is harder to stop",
+     "correct": false
+    },
+    {
+     "text": "The car at 24 m/s needs less force, having more time",
+     "correct": false
+    },
+    {
+     "text": "The 24 m/s car needs less force, with more road",
+     "correct": false
+    },
+    {
+     "text": "The car at 24 m/s: more kinetic energy to remove",
+     "correct": true
+    }
+   ],
+   "explanation": "The greater the speed of a vehicle the greater the braking force needed to stop the vehicle in a certain distance. Four times as much kinetic energy must be removed over the same distance."
+  },
+  {
+   "id": "4.5.6.3-q16",
+   "stem": "A car has badly worn tyres. Which part of the stopping distance is increased, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The thinking distance, because the driver is more cautious",
+     "correct": false
+    },
+    {
+     "text": "The thinking distance, because tyres are part of the car",
+     "correct": false
+    },
+    {
+     "text": "Neither, provided the driver brakes gently and early",
+     "correct": false
+    },
+    {
+     "text": "The braking distance: the tyres grip the road less",
+     "correct": true
+    }
+   ],
+   "explanation": "Worn tread cannot clear water or bite into the road surface, so the friction force available for braking is smaller and the car travels further under braking."
+  },
+  {
+   "id": "4.5.6.3-q21",
+   "stem": "A driver brakes very hard to avoid a collision, producing a very large deceleration. Why is this dangerous?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "A very large braking force is needed, risking loss of control",
+     "correct": true
+    },
+    {
+     "text": "A large deceleration always means a longer stopping distance",
+     "correct": false
+    },
+    {
+     "text": "It is not dangerous, since stopping sooner is safer",
+     "correct": false
+    },
+    {
+     "text": "The kinetic energy is destroyed at once, harming the car",
+     "correct": false
+    }
+   ],
+   "explanation": "The greater the braking force the greater the deceleration, and large decelerations may lead to the brakes overheating and to loss of control, for example if the wheels lock and the car skids."
+  },
+  {
+   "id": "4.5.6.3-q17",
+   "stem": "Heavy rain begins during a motorway journey. Which action best reflects the physics of stopping distance, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "Slow down and leave a bigger gap, as braking needs more road",
+     "correct": true
+    },
+    {
+     "text": "Keep the same gap, since the reaction time is unchanged",
+     "correct": false
+    },
+    {
+     "text": "Brake as hard as possible each time, to stop sooner",
+     "correct": false
+    },
+    {
+     "text": "Drive faster, to spend less time out in the rain",
+     "correct": false
+    }
+   ],
+   "explanation": "Wet conditions reduce grip and so lengthen the braking distance, while the thinking distance is unchanged. Driving more slowly and leaving a larger gap restores the safety margin."
+  },
+  {
+   "id": "4.5.6.3-q22",
+   "stem": "A lorry driver brakes heavily and repeatedly on a long, steep hill. What is the most likely consequence, and why?",
+   "tier": "both",
+   "options": [
+    {
+     "text": "The brakes cool down, as the lorry is slowing",
+     "correct": false
+    },
+    {
+     "text": "The brakes overheat, so they become less effective",
+     "correct": true
+    },
+    {
+     "text": "The kinetic energy of the lorry rises as it descends",
+     "correct": false
+    },
+    {
+     "text": "The kinetic energy is stored in the brakes",
+     "correct": false
+    }
+   ],
+   "explanation": "Work done by the friction force raises the temperature of the brakes. Repeated heavy braking gives them no chance to cool, and overheated brakes lose their effectiveness."
+  },
+  {
+   "id": "4.5.6.3-q18",
+   "stem": "On a dry road a car travelling at 31 m/s (about 70 mph) has a stopping distance of roughly 96 m, of which about 22 m is thinking distance. Estimate its stopping distance at the same speed on a wet road.",
+   "tier": "both",
+   "options": [
+    {
+     "text": "About 96 m, because the driver reacts just as quickly",
+     "correct": false
+    },
+    {
+     "text": "About 170 m, since the braking part roughly doubles",
+     "correct": true
+    },
+    {
+     "text": "About 48 m, as water lubricates the road well",
+     "correct": false
+    },
+    {
+     "text": "About 31 m, one metre for each metre per second",
+     "correct": false
+    }
+   ],
+   "explanation": "The thinking distance of about 22 m is unchanged, but the braking distance of about 74 m roughly doubles on a wet surface, taking the total to somewhere near 170 m."
+  },
+  {
+   "id": "4.5.6.3-q23",
+   "stem": "(HT only) A car of mass 1200 kg travelling at 24 m/s brakes in an emergency and comes to rest in 3.0 s. Estimate the braking force acting on the car.",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "28 800 N, from the mass times the car's velocity",
+     "correct": false
+    },
+    {
+     "text": "3600 N, from mass x the 3.0 s stopping time",
+     "correct": false
+    },
+    {
+     "text": "9600 N, from a = 8.0 m/s2 and then F = m a",
+     "correct": true
+    },
+    {
+     "text": "150 N, from mass divided by deceleration",
+     "correct": false
+    }
+   ],
+   "explanation": "Deceleration a = change in velocity / time = 24 / 3.0 = 8.0 m/s2. Then F = m a = 1200 x 8.0 = 9600 N, a typical order of magnitude for emergency braking of a family car."
+  },
+  {
+   "id": "4.5.6.3-q24",
+   "stem": "(HT only) A van of mass 2000 kg slows from 18 m/s to 6 m/s in 4.0 s while braking on a public road. Estimate the braking force acting on the van.",
+   "tier": "higher",
+   "options": [
+    {
+     "text": "9000 N, taking the change as the full 18 m/s",
+     "correct": false
+    },
+    {
+     "text": "36 000 N, from mass x the starting speed",
+     "correct": false
+    },
+    {
+     "text": "500 N, which is a gentle everyday braking force",
+     "correct": false
+    },
+    {
+     "text": "6000 N, from a deceleration of 3.0 m/s2",
+     "correct": true
+    }
+   ],
+   "explanation": "The velocity changes by 12 m/s in 4.0 s, so a = 12 / 4.0 = 3.0 m/s2. Then F = m a = 2000 x 3.0 = 6000 N, a plausible value for firm braking on a public road."
+  }
+ ],
+ "derivedFrom": "gcse-physics"
+}
