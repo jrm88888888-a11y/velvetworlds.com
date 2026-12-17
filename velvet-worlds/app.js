@@ -1092,12 +1092,16 @@
     return "<h3>Particles</h3><p>1 particle = " + coinTxt(PARTICLE_PRICE) + '. Free in the worlds.</p><div class="row">' +
       ["p", "n", "e"].map(function (t) { var k = "buy:" + t; return sure === k ? btn(k, "Spend " + coinTxt(cost, 14) + "?", "sure") : btn(k, "5 " + PNAME[t].toLowerCase() + " &middot; " + cost, "", bal < cost); }).join("") + "</div>";
   }
+  /* An element opened from the Weapons or Shop pop-up remembers it (17 Dec 2026, Billy): closing the element goes back
+     there, so a player can check a few elements and build atoms without starting again from the lobby. */
+  function backTo() { return !drawer ? "" : drawer.kind === "forge" || drawer.kind === "shop" ? drawer.kind : drawer.back || ""; }
+  function closeDrawer() { drawer = drawer && drawer.back ? { kind: drawer.back } : null; sure = ""; render(); }
   function renderDrawer() {
     var d = $("drawer");
     document.body.classList.toggle("vw-drawer", !!drawer);
     d.setAttribute("data-kind", drawer ? drawer.kind : "");
     if (!drawer) { d.classList.remove("open"); return; }
-    d.innerHTML = '<div class="dnav">' + (!FULL || (drawer.kind !== "forge" && drawer.kind !== "shop") ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + '<button type="button" class="x" data-k="close" aria-label="Close">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : drawer.kind === "credits" ? '<h2>Credits and notes</h2><div class="cnotes">' + CREDITS_HTML + "</div>" : shopPanel());
+    d.innerHTML = '<div class="dnav">' + (!FULL || (drawer.kind !== "forge" && drawer.kind !== "shop") ? "" : '<button type="button" data-k="open:forge"' + (drawer.kind === "forge" ? ' class="cur"' : "") + '>Weapons</button><button type="button" data-k="open:shop"' + (drawer.kind === "shop" ? ' class="cur"' : "") + '>Shop</button>') + (drawer.back ? '<button type="button" data-k="close">&larr; Back to ' + (drawer.back === "forge" ? "Weapons" : "the Shop") + "</button>" : "") + '<button type="button" class="x" data-k="close" aria-label="' + (drawer.back ? "Back" : "Close") + '">&times;</button></div>' + (drawer.kind === "el" ? elementPanel(drawer.n) : drawer.kind === "forge" ? forgePanel() : drawer.kind === "course" ? coursePanel() : drawer.kind === "topics" ? topicsPanel(drawer.n) : drawer.kind === "credits" ? '<h2>Credits and notes</h2><div class="cnotes">' + CREDITS_HTML + "</div>" : shopPanel());
     d.classList.add("open");
   }
   function render() {
@@ -1129,7 +1133,7 @@
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("[data-k]"); if (!b || b.disabled) return;
     var k = b.getAttribute("data-k"), parts = k.split(":");
-    if (k === "close") { drawer = null; sure = ""; render(); return; }
+    if (k === "close") { closeDrawer(); return; }
     if (k === "fb") { fbOpen("lobby"); return; }
     if (k === "fbclose") { fbClose(); return; }
     if (k === "fbsend") { fbSend(); return; }
@@ -1137,12 +1141,12 @@
     if (parts[0] === "ft") { fbTicks[parts[1]] = !fbTicks[parts[1]]; fbRender(); return; }
     if (parts[0] === "course") { var change = {}; change[parts[1]] = parts[2]; setCourse(change); render(); return; }
     if (parts[0] === "open") { drawer = { kind: parts[1] }; sure = ""; track("drawer", { which: parts[1] }); render(); return; }
-    if (parts[0] === "el") { drawer = { kind: "el", n: +parts[1] }; sure = ""; render(); return; }
-    if (parts[0] === "elatom") { drawer = { kind: "el", n: +parts[1] }; sure = ""; render(); var ea = $("elAtoms"); if (ea) ea.scrollIntoView({ block: "start" }); return; }
+    if (parts[0] === "el") { drawer = { kind: "el", n: +parts[1], back: backTo() }; sure = ""; render(); return; }
+    if (parts[0] === "elatom") { drawer = { kind: "el", n: +parts[1], back: backTo() }; sure = ""; render(); var ea = $("elAtoms"); if (ea) ea.scrollIntoView({ block: "start" }); return; }
     if (parts[0] === "wsel" || parts[0] === "ssel") { showDet(parts.slice(1).join(":"), true); return; }
     if (parts[0] === "play") { var pl = +parts[2] || 1; if (worldOpen(+parts[1]) && pl <= levelsOf(+parts[1]) && levelOpen(+parts[1], pl)) { setWorld(parts[1]); LEVEL = pl; PRACTICE = null; drawer = null; render(); play(); } return; }
-    if (parts[0] === "topics") { drawer = { kind: "topics", n: +parts[1] }; sure = ""; track("drawer", { which: "topics" }); render(); return; }
-    if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); drawer = +parts[2] ? { kind: "el", n: +parts[2] } : null; render(); return; }
+    if (parts[0] === "topics") { drawer = { kind: "topics", n: +parts[1], back: backTo() }; sure = ""; track("drawer", { which: "topics" }); render(); return; }
+    if (parts[0] === "topic") { setTopic(parts[1] === "none" ? "" : parts[1]); track("topic chosen", { course: courseLib(), topic: parts[1], world: parts[2] }); var tb = backTo(); drawer = +parts[2] ? { kind: "el", n: +parts[2], back: tb } : tb ? { kind: tb } : null; render(); return; }
     if (k === "lvwhy") { toast(b.getAttribute("data-why") || ""); return; }   // a level that cannot be played says why (touch screens have no hover)
     if (parts[0] === "practise") {   // a practice run: the chosen topic in this world, at a level already open
       var pn = +parts[1], pL = +parts[2] || 1, ptc = practiceTopic(pn);
@@ -1172,7 +1176,7 @@
     var t = ev.target.closest("[data-wh], [data-sh]");
     showDet(t ? (t.getAttribute("data-wh") || t.getAttribute("data-sh")) : drawer.kind === "forge" ? wSel : sSel, false);
   });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && drawer && !started) { drawer = null; render(); } });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && drawer && !started) closeDrawer(); });
   document.addEventListener("input", function (ev) {   // the topic list's "Find a topic" box
     if (!ev.target || ev.target.id !== "topicFind") return;
     var q = ev.target.value.trim().toLowerCase();
