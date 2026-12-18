@@ -77,6 +77,20 @@ body.vg-playing #aism-auth-corner{display:none}
 .look.on{border-color:var(--green);color:var(--green)}
 .soonlist{color:var(--dim);font-size:13px;margin-top:10px}
 footer{text-align:center;margin-top:26px;color:var(--dim);font-size:14px}
+/* the course chooser (17 Dec 2026): a pop-up in the middle over a faded page, as on the Blaster page. It closes on a click outside, Esc or the cross. */
+.qline{margin:10px 0 0}
+.qline b{color:var(--text)}
+.linkbtn{font:600 14px var(--disp);color:var(--cyan);background:none;border:0;box-shadow:none;padding:0 2px;text-decoration:underline;cursor:pointer}
+.linkbtn:active{transform:none;box-shadow:none}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(4,4,22,.76)}
+.pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:41;width:min(520px,94vw);max-height:90vh;overflow:auto;background:var(--panel);border:3px solid var(--cyan);border-radius:22px;padding:18px 20px 20px}
+.pop h2{font-size:22px;font-weight:600;margin-right:40px}
+.pop h3{font:600 12px var(--disp);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+.pop .hint{color:var(--dim);font-size:14px;margin-top:14px}
+.pop .x{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;font-size:22px;line-height:1;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;padding:7px 14px;border-radius:99px}
+.chip[aria-pressed="true"]{background:var(--yellow);color:#1a1300;border-color:#fff3b0}
 /* the game, over the whole window */
 #stage{position:fixed;inset:0;background:#06061c;z-index:50;display:flex;align-items:center;justify-content:center}
 #stage[hidden]{display:none}
@@ -87,3 +101,33 @@ footer{text-align:center;margin-top:26px;color:var(--dim);font-size:14px}
 @media (max-width:860px){.cols{grid-template-columns:1fr}}
 @media (max-width:640px){.top{margin-top:52px}}
 @media (max-width:520px){.sm{gap:5px}.sm .head{font-size:9px;letter-spacing:0}.tile{border-width:2px;border-radius:10px}.tile .lock{display:none}.balls{grid-template-columns:repeat(3,minmax(0,1fr))}.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 18 Dec 2026 (Jim): the lobby with less text, as on the Blaster page. Coins show in the account chip, top right. */
+.qchip{font-size:13px;padding:6px 14px;border-radius:99px;border-width:2.5px}
+.earn{display:inline-flex;align-items:center;gap:7px;font:600 14px var(--disp);color:var(--text);text-decoration:none;background:var(--panel);border:2.5px solid var(--line);border-radius:99px;padding:5px 14px 5px 8px;box-shadow:0 4px 0 var(--drop)}
+.earn:hover{filter:brightness(1.15)}
+.marquee{margin:4px 0 14px}
+.cn{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:-2px}
+.info h3{cursor:help;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.info h3 .place{margin:0}
+.tw{display:inline-block;font:600 13px var(--disp);border:2px solid var(--line);border-radius:99px;padding:3px 12px;cursor:help;margin-top:4px}
+.info .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.info .row .hint{margin:0;font-size:14px;color:var(--dim)}
+.info .soonline{margin-top:14px}
+.lvs{display:flex;justify-content:center;gap:22px;margin:22px 0 6px}
+.lvc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lvc .star{font-size:30px;line-height:1}
+.lvb{position:relative;width:78px;height:60px;padding:0;border:2.5px solid var(--cyan);border-radius:14px;background:#0a0a28;font:700 26px var(--disp);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.lvb.next{background:var(--yellow);border-color:#fff3b0;color:#1a1300;box-shadow:0 0 16px #ffe60066}
+.lvb.next::before{content:"\25B6";font-size:14px}
+.lvb.off{border-color:var(--line);color:var(--dim);cursor:help}
+.lvb:active{transform:none;box-shadow:none}
+.lvb .lk{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--dim)}
+.info .hint.save{text-align:center;margin:10px 0 0;cursor:help}
+.shop h2 + .hint{margin-bottom:0}
+.buyrow .t{cursor:help}
+.buyrow .t small{display:inline;font:600 14px var(--disp);margin-left:6px}
+footer details{display:inline}
+footer summary{display:inline;cursor:pointer;color:var(--cyan);text-decoration:underline;list-style:none}
+footer summary::-webkit-details-marker{display:none}
+footer details[open] p{max-width:640px;margin:8px auto 0}

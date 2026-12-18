@@ -9,7 +9,7 @@
   var SITE = window.AISM_SITE || "https://aistudymethod.com";
   var ENGINE = "/velvet-worlds/game/index", ENGINE_BYTES = 39514754;   // the same engine files as Velvet Blaster
   var PCK = "/golf/game/golf.pck", PCK_V = "20261211a", PCK_BYTES = 5764636;
-  var PACKS = "/velvet-worlds/packs/", PACKS_V = "20261122c";
+  var PACKS = "/velvet-worlds/packs/", PACKS_V = "20261216a";
   var LS_LOCAL = "vg-local", LS_SEL = "vg-course";
 
   /* The same two tables as the accounts server (GOLF_COURSES and GOLF_ITEMS in aism-accounts-edge-script.ts).
@@ -105,10 +105,18 @@
       "flag-gold": { name: "Gold", pack: "goldflag", fact: "For the finest golfers." } }
   };
   var LOOK_PACK_BYTES = { cradle: 387656, fork: 209956, magnet: 547208, tesla: 417684, pendulum: 388140, goldclub: 496364, quark: 278132, lepton: 381304, boson: 402836, higgs: 371972, graviton: 449404, goldflag: 291980 };
-  var LIBS = { ks3: { chemistry: "ks3-science" }, gcse: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics" },
+  var LIBS = { ks3: { chemistry: "ks3-science" }, gcse: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics", "combined-science": "gcse-combined-science" },
     ib: { biology: "ib-biology", chemistry: "ib-chemistry", physics: "ib-physics" }, alevel: { biology: "alevel-biology", chemistry: "alevel-chemistry", physics: "alevel-physics" },
     ap: { biology: "ap-biology", chemistry: "ap-chemistry", "physics-1": "ap-physics-1", "physics-2": "ap-physics-2", "physics-c-mechanics": "ap-physics-c-mechanics", "physics-c-em": "ap-physics-c-em" } };
   var LEVEL_NAMES = { ks3: "KS3", gcse: "GCSE", ib: "IB", alevel: "A-level", ap: "AP" };
+  /* The course chooser (17 Dec 2026). The same choices as "Your course" in Velvet Blaster, kept in the same places ("vw-course"
+     on this device, op "course" on the account), so the two games share one course. These tables must match LEVELS in
+     /velvet-worlds/app.js. */
+  var LEVEL_PICK = [["ks3", "KS3"], ["gcse", "GCSE"], ["ib", "IB Diploma"], ["alevel", "A-level"], ["ap", "AP"]];
+  var SUBJECT_NAMES = { biology: "Biology", chemistry: "Chemistry", physics: "Physics", "combined-science": "Combined Science", "physics-1": "Physics 1", "physics-2": "Physics 2", "physics-c-mechanics": "Physics C: Mechanics", "physics-c-em": "Physics C: E&M" };
+  var BOARDS = { gcse: [["aqa", "AQA"], ["other", "Another board"]], alevel: [["aqa", "AQA"], ["ocr", "OCR A"], ["edexcel", "Edexcel"], ["eduqas", "Eduqas"], ["ccea", "CCEA"]] };
+  var TIERS = { gcse: [["foundation", "Foundation"], ["higher", "Higher"]], ib: [["foundation", "SL"], ["higher", "HL"]] };
+  var LEVEL_NOTES = { ks3: "Chemistry topics only so far.", gcse: "These questions follow the AQA specifications. Much of the content is shared with other boards, but some of it will differ from yours." };
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -120,7 +128,7 @@
 
   var game = null, golf = emptyGolf(), saving = true;   // saving = the server understands the golf ops
   var local = lsGet(LS_LOCAL, { best: {} });            // signed out: fewest strokes per course and level, on this device
-  var sel = lsGet(LS_SEL, "electron"), busy = false, note = "", playing = false, engine = null;
+  var sel = lsGet(LS_SEL, "electron"), busy = false, note = "", playing = false, engine = null, picking = false;
   if (!GOLF_COURSES[sel]) sel = "electron";
 
   /* ---- the accounts server ---- */
@@ -166,18 +174,69 @@
     return h;
   }
   function starWord(s) { return s === 3 ? "Gold star" : s === 2 ? "Silver star" : s === 1 ? "Bronze star" : "No star yet"; }
+  /* 18 Dec 2026 (Jim): the lobby with less text, as on the Blaster page. Sentences became hover text, the levels are three
+     squares with their stars, and the coin picture stands for coins. The account chip (top right) shows the balance. */
+  function coinPic(size) { return auth && auth._coin ? auth._coin(size || 14) : ""; }
+  function coinTxt(n, size) { var c = coinPic(size); return c ? '<span class="cn">' + c + n + "</span>" : n + " \u25cf"; }
+  var LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+  var SHORT = { "electron": "Charged posts", "up": "Uphill", "down": "Downhill \u00b7 mine carts", "photon": "Mirrors", "charm": "Bridges and streams",
+    "top": "Heavy ball \u00b7 gaps", "gluon": "Elastic tether", "higgs": "Mass gates", "graviton": "Planets with gravity", "strange": "Tiny you \u00b7 toy cars",
+    "bottom": "Under water", "muon": "Short-lived ball", "tau": "Crumbling tiles", "z-boson": "Boost pads and loops", "electron-neutrino": "Through walls",
+    "muon-neutrino": "Colour gates", "tau-neutrino": "Ghost walls on ice", "w-boson": "Change pads" };
 
   /* ---- the questions: the chosen course's pack for this golf course's number ---- */
-  function chosenCourse() {
-    var c = (game && game.course) || lsGet("vw-course", null) || {};
+  function storedCourse() { return (game && game.course) || lsGet("vw-course", null) || {}; }
+  function normCourse(c) {   // a whole, valid course from whatever is stored; golf's own default is GCSE Physics
     var level = LIBS[c.level] ? c.level : "gcse", subject = LIBS[level][c.subject] ? c.subject : (level === "ks3" ? "chemistry" : level === "ap" ? "physics-1" : "physics");
-    var lib = LIBS[level][subject]; if (level === "alevel") lib += "-" + (/^(aqa|ocr|edexcel|eduqas|ccea)$/.test(c.board) ? c.board : "aqa");
-    return { lib: lib, tier: c.tier === "higher" ? "higher" : "", label: LEVEL_NAMES[level] + " " + subject.replace(/-/g, " ").replace(/\b[a-z]/, function (x) { return x.toUpperCase(); }), chosen: !!(c.level && LIBS[c.level]) };
+    var bs = BOARDS[level], ts = TIERS[level];
+    return { level: level, subject: subject, board: bs ? (bs.some(function (b) { return b[0] === c.board; }) ? c.board : bs[0][0]) : "", tier: ts ? (c.tier === "higher" ? "higher" : "foundation") : "" };
+  }
+  function chosenCourse() {
+    var raw = storedCourse(), c = normCourse(raw), lib = LIBS[c.level][c.subject]; if (c.level === "alevel") lib += "-" + c.board;
+    var t = (TIERS[c.level] || []).filter(function (x) { return x[0] === c.tier; })[0], b = c.level === "alevel" ? BOARDS.alevel.filter(function (x) { return x[0] === c.board; })[0] : null;
+    return { c: c, lib: lib, tier: c.tier === "higher" ? "higher" : "", chosen: !!(raw.level && LIBS[raw.level]),
+      label: (b ? b[1] + " " : "") + LEVEL_NAMES[c.level] + " " + (c.level === "ks3" ? "Science" : SUBJECT_NAMES[c.subject]) + (t ? " \u00b7 " + t[1] : "") };
+  }
+  function setCourse(group, key) {
+    var c = normCourse(storedCourse()); c[group] = key; c = normCourse(c);
+    var save = { level: c.level, subject: c.subject, board: c.board, tier: c.tier, chosen: true };
+    lsSet("vw-course", save); if (game) game.course = save;
+    track("course chosen", { course: chosenCourse().lib, tier: c.tier || "none", board: c.board || "none" });
+    paint();
+    var again = root.querySelector('[data-pick="' + group + ":" + key + '"]'); if (again) again.focus();
+    if (signedIn()) api("POST", { op: "course", level: c.level, subject: c.subject, board: c.board, tier: c.tier });   // an accounts server from before courses answers bad-op: harmless
+  }
+  function coursePop() {
+    var c = chosenCourse().c;
+    var chips = function (title, group, list, on) { return "<h3>" + title + '</h3><div class="chips">' + list.map(function (x) { return '<button type="button" class="chip" data-pick="' + group + ":" + x[0] + '" aria-pressed="' + (x[0] === on) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>"; };
+    var h = '<div class="veil" data-close="1"></div><div class="pop" role="dialog" aria-modal="true" aria-label="Your course"><button type="button" class="x" data-close="1" aria-label="Close">\u00d7</button><h2>Your course</h2>';
+    h += chips("Level", "level", LEVEL_PICK, c.level);
+    h += chips("Subject", "subject", Object.keys(LIBS[c.level]).map(function (s) { return [s, c.level === "ks3" ? "Science" : SUBJECT_NAMES[s]]; }), c.subject);
+    if (BOARDS[c.level]) h += chips("Exam board", "board", BOARDS[c.level], c.board);
+    if (TIERS[c.level]) h += chips(c.level === "ib" ? "SL or HL" : "Tier", "tier", TIERS[c.level], c.tier);
+    if (LEVEL_NOTES[c.level] && (c.level !== "gcse" || c.board !== "aqa")) h += '<p class="hint">' + LEVEL_NOTES[c.level] + "</p>";
+    return h + "</div>";
+  }
+  /* Where the "earn coins" links go (17 Dec 2026): the lessons page of the chosen course on the site. The site's home page when
+     no course is chosen, or the course has no lessons page of its own (GCSE with another board, Combined Science). The same
+     table is in /index.html. */
+  function lessonsUrl() {
+    var cc = chosenCourse(), c = cc.c, s = c.subject, page = "";
+    if (cc.chosen) {
+      if (c.level === "ks3") page = "science-ks3-general";
+      else if (c.level === "gcse") page = c.board === "aqa" && s !== "combined-science" ? s + "-gcse-aqa" : "";
+      else if (c.level === "alevel") page = s + "-a-level-" + c.board;
+      else if (c.level === "ib") page = s + "-ibdp-" + (c.tier === "higher" ? "hl" : "sl");
+      else if (c.level === "ap") page = s === "biology" || s === "chemistry" ? s + "-ap-collegeboard" : "physics-ap-" + s;
+    }
+    return SITE + (page ? "/lessons/" + page + ".html" : "/");
   }
   async function loadQuestions(course) {
     var cc = chosenCourse(), n = ORDER.indexOf(course) + 1;
     try {
-      var r = await fetch(PACKS + cc.lib + "/w" + n + ".json?v=" + PACKS_V); if (!r.ok) return [];
+      var r = await fetch(PACKS + cc.lib + "/w" + n + ".json?v=" + PACKS_V);
+      if (!r.ok && cc.lib === "gcse-chemistry") r = await fetch(PACKS + cc.lib + "/baked-w" + n + ".json?v=" + PACKS_V);   // 17 Dec 2026: that course's first sets are kept under this name, and golf found no questions for it
+      if (!r.ok) return [];
       var pack = await r.json(), qs = (pack.questions || []).filter(function (q) { return q && q.stem && q.options && q.options.length > 1 && (cc.tier === "higher" || q.tier !== "higher"); });
       return qs.map(function (q) { return { id: q.id, stem: q.stem, options: q.options.map(function (o) { return { text: o.text, correct: !!o.correct }; }), explanation: q.explanation || "" }; });
     } catch (e) { return []; }
@@ -186,39 +245,46 @@
   /* ---- painting ---- */
   function tile(course) {
     var i = INFO[course], c = GOLF_COURSES[course], cls = "tile " + i.fam + (built(course) ? (open(course) ? " open" : "") : " soon") + (course === sel ? " sel" : "");
-    var lock = !built(course) ? "soon" : open(course) ? "" : c.price + " ●";
+    var lock = !built(course) ? "soon" : open(course) ? "" : coinTxt(c.price, 11);
     return '<button type="button" class="' + cls + '" data-course="' + course + '" style="grid-row:' + (i.row + 1) + ";grid-column:" + i.col + '" aria-label="' + esc(i.name) + (built(course) ? "" : ", coming soon") + '">'
       + '<span class="num">' + (ORDER.indexOf(course) + 1) + '</span><span class="lock">' + lock + '</span><span class="sym">' + esc(i.sym) + '</span><span class="nm">' + esc(i.name) + '</span><span class="st">' + stars3(course) + "</span></button>";
   }
   function infoPanel() {
-    var i = INFO[sel], c = GOLF_COURSES[sel], h = '<div class="info"><h3>' + esc(i.name) + '</h3><div class="place">Course ' + (ORDER.indexOf(sel) + 1) + " · " + esc(i.place) + "</div>";
-    h += '<div class="facts"><span>' + FAM[i.fam] + "</span><span>Charge " + i.charge + "</span><span>Spin " + i.spin + "</span>" + (i.hyp ? '<span class="hyp">Hypothetical: not part of the Standard Model, never observed</span>' : "") + "</div>";
-    h += "<p>" + esc(i.twist) + "</p>";
-    if (!built(sel)) return h + '<p class="hint">This course is not built yet.</p></div>';
+    var i = INFO[sel], c = GOLF_COURSES[sel];
+    var facts = FAM[i.fam] + " \u00b7 charge " + i.charge + " \u00b7 spin " + i.spin + (i.hyp ? " \u00b7 hypothetical: not part of the Standard Model, never observed" : "");
+    var h = '<div class="info"><h3 title="' + esc(facts) + '">' + esc(i.name) + ' <span class="place">' + esc(i.place) + "</span></h3>";
+    h += '<span class="tw" title="' + esc(i.twist) + '">' + esc(SHORT[sel] || i.twist) + "</span>";
+    if (!built(sel)) return h + '<p class="hint soonline">Coming soon</p></div>';
     if (!open(sel)) {
-      h += '<div class="lv"><div class="t">Open this course<small>' + c.price + " Velvet Coins</small></div>";
-      h += signedIn() ? '<button type="button" class="go" data-open="' + sel + '"' + (coins() < c.price || busy ? " disabled" : "") + ">Open</button>" : '<button type="button" data-signin="1">Sign in</button>';
-      return h + "</div>" + (signedIn() && coins() < c.price ? '<p class="hint">You need ' + (c.price - coins()) + ' more coins. <a href="' + SITE + '/">Do a lesson</a> to earn them.</p>' : "") + "</div>";
+      h += '<div class="row">';
+      if (!signedIn()) h += '<button type="button" class="go" data-signin="1">Sign in</button>';
+      else if (coins() >= c.price) h += '<button type="button" class="go" data-open="' + sel + '" aria-label="Open this course for ' + c.price + ' coins"' + (busy ? " disabled" : "") + ">" + coinTxt(c.price, 18) + " Open</button>";
+      else h += '<button type="button" disabled aria-label="' + c.price + ' coins">' + coinTxt(c.price, 18) + '</button><span class="hint">' + coinTxt(c.price - coins()) + ' more needed \u00b7 <a href="' + lessonsUrl() + '" data-out="lessons">Earn</a></span>';
+      return h + "</div></div>";
     }
+    var nextL = 0;
+    for (var L = 1; L <= 3 && !nextL; L++) if (c.pars[L - 1] && (L === 1 || starOf(sel, L - 1) > 0) && !starOf(sel, L)) nextL = L;
+    h += '<div class="lvs" role="group" aria-label="Levels">';
     for (var l = 1; l <= 3; l++) {
       var par = c.pars[l - 1], s = starOf(sel, l), b = bestOf(sel, l), can = par && (l === 1 || starOf(sel, l - 1) > 0);
-      h += '<div class="lv"><span class="big star' + (s === 3 ? " g" : s === 2 ? " s" : s === 1 ? " b" : "") + '">★</span><div class="t">Level ' + l + " · holes " + (l * 3 - 2) + " to " + (l * 3)
-        + "<small>" + (par ? "Par " + par + " · " + starWord(s) + (b ? " · best " + b + " strokes" : "") : "Coming soon") + (par && !can ? " · finish level " + (l - 1) + " first" : "") + "</small></div>"
-        + (par ? '<button type="button" class="go" data-play="' + l + '"' + (can && !busy ? "" : " disabled") + ">Play</button>" : "") + "</div>";
+      var why = !par ? "Coming soon" : !can ? "Finish level " + (l - 1) + " first" : "";
+      var lab = "Level " + l + " \u00b7 holes " + (l * 3 - 2) + " to " + (l * 3) + (par ? " \u00b7 par " + par : "") + (s ? " \u00b7 " + starWord(s).toLowerCase() : "") + (b ? " \u00b7 best " + b : "") + (why ? " \u00b7 " + why.toLowerCase() : "");
+      h += '<div class="lvc"><span class="star' + (s === 3 ? " g" : s === 2 ? " s" : s === 1 ? " b" : "") + '" aria-hidden="true">\u2605</span>'
+        + '<button type="button" class="lvb' + (why ? " off" : l === nextL ? " next" : "") + '"' + (why ? ' data-why="' + esc(why) + '"' : ' data-play="' + l + '"' + (busy ? " disabled" : ""))
+        + ' title="' + esc(lab) + '" aria-label="' + esc(lab) + '">' + l + (why && par ? LOCK : "") + "</button></div>";
     }
-    var cc = chosenCourse();
-    h += '<p class="hint" style="margin-top:10px">Questions for mulligans: ' + esc(cc.label) + (cc.chosen ? "" : " (choose your own course in <a href=\"/blaster/\">Velvet Blaster</a>)") + ".</p>";
-    if (!signedIn()) h += '<p class="hint">Stars are kept on this device. <a href="#" data-signin="1">Sign in</a> to keep them on your account.</p>';
+    h += "</div>";
+    if (!signedIn()) h += '<p class="hint save" title="Stars are kept on this device. Sign in to keep them on your account.">Not saved \u00b7 <a href="#" data-signin="1">Sign in</a></p>';
     return h + "</div>";
   }
   function shopPanel() {
-    var h = '<div class="shop"><h2>Golf Shop</h2><div class="hint">Spend Velvet Coins on your game.' + (signedIn() ? "" : ' <a href="#" data-signin="1">Sign in</a> to buy.') + "</div>";
+    var h = '<div class="shop"><h2>Golf Shop</h2>' + (signedIn() ? "" : '<div class="hint"><a href="#" data-signin="1">Sign in</a> to buy</div>');
     var wearing = golf.equip.ball || "";
     h += "<h3>Balls</h3><div class=\"balls\">";
     [""].concat(Object.keys(GOLF_ITEMS).filter(function (k) { return GOLF_ITEMS[k].slot === "ball"; })).forEach(function (id) {
       var have = id === "" || owned(id), on = wearing === id, price = id ? GOLF_ITEMS[id].price : 0;
-      var label = on ? "Wearing" : have ? "Wear" : price + " ●";
-      h += '<button type="button" class="ball' + (on ? " on" : "") + '" data-ball="' + id + '"' + ((on || busy || !signedIn() || (!have && coins() < price)) ? " disabled" : "") + ' aria-label="' + BALL_NAMES[id] + " ball: " + label + '"><i style="background:' + BALL_COLOURS[id] + '"></i>' + BALL_NAMES[id] + "<span>" + label + "</span></button>";
+      var said = on ? "Wearing" : have ? "Wear" : price + " coins", label = on || have ? said : coinTxt(price);
+      h += '<button type="button" class="ball' + (on ? " on" : "") + '" data-ball="' + id + '"' + ((on || busy || !signedIn() || (!have && coins() < price)) ? " disabled" : "") + ' aria-label="' + BALL_NAMES[id] + " ball: " + said + '"><i style="background:' + BALL_COLOURS[id] + '"></i>' + BALL_NAMES[id] + "<span>" + label + "</span></button>";
     });
     h += "</div>";
     [["club", "Putters"], ["flag", "Flags"]].forEach(function (sl) {
@@ -226,39 +292,40 @@
       h += "<h3>" + sl[1] + '</h3><div class="looks">';
       Object.keys(LOOKS[slot]).forEach(function (id) {
         var L = LOOKS[slot][id], have = id === "" || owned(id), price = id ? GOLF_ITEMS[id].price : 0, wearing = on === id;
-        var label = wearing ? "Wearing" : have ? "Wear" : price + " ●";
+        var said = wearing ? "Wearing" : have ? "Wear" : price + " coins", label = wearing || have ? said : coinTxt(price);
         h += '<button type="button" class="look' + (wearing ? " on" : "") + '" data-look="' + id + '" data-slot="' + slot + '"' + ((wearing || busy || !signedIn() || (!have && coins() < price)) ? " disabled" : "")
-          + ' title="' + esc(L.fact) + '" aria-label="' + esc(L.name) + " " + (slot === "club" ? "putter" : "flag") + ": " + label + '"><img src="/golf/img/looks/' + (L.img || id) + '.webp" alt="" width="56" height="56" loading="lazy">'
-          + esc(L.name) + "<small>" + esc(L.fact) + "</small><span>" + label + "</span></button>";
+          + ' title="' + esc(L.fact) + '" aria-label="' + esc(L.name) + " " + (slot === "club" ? "putter" : "flag") + ": " + said + '"><img src="/golf/img/looks/' + (L.img || id) + '.webp" alt="" width="56" height="56" loading="lazy">'
+          + esc(L.name) + "<span>" + label + "</span></button>";
       });
       h += "</div>";
     });
     h += "<h3>Help on the course</h3>";
     var mull = golf.items["boost-mulligan"] || 0, mp = GOLF_ITEMS["boost-mulligan"].price;
-    h += '<div class="buyrow"><div class="t">Mulligan<small>Take back one putt. You have ' + mull + '. You can also win them by answering questions.</small></div>'
-      + '<button type="button" data-buy="boost-mulligan" data-count="1"' + (!signedIn() || busy || coins() < mp ? " disabled" : "") + ">1 for " + mp + " ●</button>"
-      + '<button type="button" data-buy="boost-mulligan" data-count="5"' + (!signedIn() || busy || coins() < mp * 5 ? " disabled" : "") + ">5 for " + mp * 5 + " ●</button></div>";
+    h += '<div class="buyrow"><div class="t" title="Take back one putt. You can also win them by answering questions.">Mulligan<small>\u00d7 ' + mull + "</small></div>"
+      + '<button type="button" data-buy="boost-mulligan" data-count="1" aria-label="Buy 1 mulligan for ' + mp + ' coins"' + (!signedIn() || busy || coins() < mp ? " disabled" : "") + ">+1 \u00b7 " + coinTxt(mp) + "</button>"
+      + '<button type="button" data-buy="boost-mulligan" data-count="5" aria-label="Buy 5 mulligans for ' + mp * 5 + ' coins"' + (!signedIn() || busy || coins() < mp * 5 ? " disabled" : "") + ">+5 \u00b7 " + coinTxt(mp * 5) + "</button></div>";
     var lv = golf.upgrades["up-aim"] || 0, levels = GOLF_ITEMS["up-aim"].levels, next = levels[lv];
-    h += '<div class="buyrow"><div class="t">Longer aim line<small>Level ' + lv + " of " + levels.length + ". Each level makes the line half as long again.</small></div>"
-      + (lv >= levels.length ? "<button type=\"button\" disabled>Full</button>" : '<button type="button" data-upgrade="up-aim"' + (!signedIn() || busy || coins() < next ? " disabled" : "") + ">Level " + (lv + 1) + " for " + next + " ●</button>") + "</div>";
-    h += '<p class="soonlist">Coming to the shop: ball trails, cup effects and putt sounds.</p>';
+    h += '<div class="buyrow"><div class="t" title="A longer aim line. Each level makes the line half as long again.">Aim line<small>' + lv + " / " + levels.length + "</small></div>"
+      + (lv >= levels.length ? "<button type=\"button\" disabled>Full</button>" : '<button type="button" data-upgrade="up-aim" aria-label="Aim line level ' + (lv + 1) + " for " + next + ' coins"' + (!signedIn() || busy || coins() < next ? " disabled" : "") + ">+1 \u00b7 " + coinTxt(next) + "</button>") + "</div>";
     return h + "</div>";
   }
   function paint() {
     if (playing) return;
-    var h = '<div class="wrap"><div class="top"><a class="back" href="/">← Velvet Worlds</a></div>';
-    h += '<header class="marquee"><div class="over">VELVET WORLDS PRESENTS</div><h1>VELVET GOLF</h1><div class="sub">One course for each particle of the Standard Model</div></header>';
-    h += '<div class="deal"><p>Do lessons on <a href="' + SITE + '/" data-out="lessons">aistudymethod.com</a> to earn Velvet Coins. Spend them here to open courses and buy things for your game.</p>'
-      + (signedIn() ? '<div class="coins" id="coinBox"><span aria-hidden="true">●</span><span id="coinNum">' + coins() + "</span><small>your coins</small></div>" : "") + "</div>";
+    var cc = chosenCourse();
+    var h = '<div class="wrap"><div class="top"><a class="back" href="/">← Velvet Worlds</a>'
+      + '<button type="button" class="qchip" data-coursepick="1" title="' + esc("Questions win mulligans. " + (cc.chosen ? "Velvet Blaster uses the same course." : "Choose your course: Velvet Blaster uses the same one.")) + '">' + esc(cc.label) + ' <span aria-hidden="true">\u25be</span></button>'
+      + '<a class="earn" href="' + lessonsUrl() + '" data-out="lessons" title="Do lessons on aistudymethod.com to earn Velvet Coins">' + coinPic(18) + 'Earn coins <span aria-hidden="true">\u2197</span></a></div>';
+    h += '<header class="marquee"><h1>VELVET GOLF</h1></header>';
     h += '<div class="note" id="note"' + (note ? "" : " hidden") + ">" + esc(note) + "</div>";
-    h += '<div class="cols"><section class="card"><h2>Choose a course</h2><div class="hint">Each course has three levels of three holes. A level gives a bronze, silver or gold star.</div><div class="sm">';
+    h += '<div class="cols"><section class="card"><h2>Choose a course</h2><div class="sm">';
     ["I", "II", "III", "Forces", "Higgs", "Gravity"].forEach(function (t, k) { h += '<div class="head" style="grid-row:1;grid-column:' + (k + 1) + '">' + t + "</div>"; });
     ORDER.forEach(function (c) { h += tile(c); });
-    h += '</div><div class="key"><span><i style="background:var(--quark)"></i>Quarks</span><span><i style="background:var(--lepton)"></i>Leptons</span><span><i style="background:var(--gauge)"></i>Gauge bosons</span><span><i style="background:var(--scalar)"></i>Higgs boson</span><span><i style="background:var(--tensor)"></i>Graviton (hypothetical)</span></div></section>';
+    h += "</div></section>";
     h += '<section class="card">' + infoPanel() + shopPanel() + "</section></div>";
-    h += '<footer>Velvet Golf is made by <a href="' + SITE + '/">Velvet Study</a>. <a href="' + SITE + '/privacy.html">Privacy</a>'
-      + '<br>Models and sounds: <a href="https://kenney.nl/" rel="noopener">Kenney</a>, <a href="https://quaternius.com/" rel="noopener">Quaternius</a> and <a href="https://www.kaylousberg.com/" rel="noopener">Kay Lousberg (KayKit)</a>, given to the public domain (CC0). Fonts: Fredoka and Nunito (SIL Open Font License).</footer></div>';
+    h += '<footer><a href="' + SITE + '/">Velvet Study</a> \u00b7 <a href="' + SITE + '/privacy.html">Privacy</a> \u00b7 <details class="credits"><summary>Credits</summary>'
+      + '<p>Models and sounds: <a href="https://kenney.nl/" rel="noopener">Kenney</a>, <a href="https://quaternius.com/" rel="noopener">Quaternius</a> and <a href="https://www.kaylousberg.com/" rel="noopener">Kay Lousberg (KayKit)</a>, given to the public domain (CC0). Fonts: Fredoka and Nunito (SIL Open Font License).</p></details></footer></div>';
     h += '<div id="stage" hidden><canvas id="canvas" tabindex="0"></canvas><div id="loading"><div id="loadText">Loading Velvet Golf…</div><progress id="loadBar" max="100" value="0"></progress></div></div>';
+    if (picking) h += coursePop();
     root.innerHTML = h;
   }
   function say(text) { note = text; paint(); }
@@ -276,8 +343,12 @@
 
   /* ---- clicks ---- */
   root.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-course],[data-play],[data-open],[data-ball],[data-look],[data-buy],[data-upgrade],[data-signin],[data-out]") : null;
+    var t = e.target.closest ? e.target.closest("[data-course],[data-play],[data-open],[data-ball],[data-look],[data-buy],[data-upgrade],[data-signin],[data-out],[data-coursepick],[data-pick],[data-close],[data-why]") : null;
     if (!t) return;
+    if (t.hasAttribute("data-close")) { picking = false; paint(); var opener = root.querySelector("[data-coursepick]"); if (opener) opener.focus(); return; }
+    if (t.hasAttribute("data-coursepick")) { picking = true; note = ""; paint(); var first = root.querySelector('.pop .chip[aria-pressed="true"]'); if (first) first.focus(); track("course chooser opened"); return; }
+    if (t.hasAttribute("data-why")) { say(t.getAttribute("data-why")); return; }   // a locked level says why (touch screens have no hover)
+    if (t.hasAttribute("data-pick")) { var pk = t.getAttribute("data-pick").split(":"); setCourse(pk[0], pk[1]); return; }
     if (t.hasAttribute("data-out")) { track("go to lessons"); return; }
     if (t.hasAttribute("data-signin")) { e.preventDefault(); if (auth && auth.open) auth.open("login", { source: "golf" }); return; }
     if (t.disabled) return;
@@ -300,6 +371,8 @@
     if (t.hasAttribute("data-upgrade")) { var u = t.getAttribute("data-upgrade"); act({ op: "golf-upgrade", item: u }, function (r) { track("upgraded", { item: u, level: String(r.data.level) }); }); return; }
   });
 
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && picking && !playing) { picking = false; paint(); var opener = root.querySelector("[data-coursepick]"); if (opener) opener.focus(); } });
+
   /* ---- the game ---- */
   function stateForGame(course, level, questions) {
     return { page: true, signedIn: signedIn(), course: course, level: level, golf: { equip: golf.equip, upgrades: golf.upgrades, items: golf.items }, questions: questions };
@@ -309,7 +382,10 @@
   function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.appendChild(s); }); }
   async function play(course, level) {
     if (playing || !built(course) || !open(course)) return;
-    playing = true; cur = { course: course, level: level, questions: [] };
+    /* 17 Dec 2026: without WebGL 2 the engine put up a browser alert and left a blank screen. Check first, and say so on the page. */
+    var gl2 = false; try { gl2 = !!document.createElement("canvas").getContext("webgl2"); } catch (e0) {}
+    if (!gl2) { track("load failed", { error: "missing features" }); picking = false; say(NO_GL); window.scrollTo(0, 0); return; }
+    playing = true; picking = false; cur = { course: course, level: level, questions: [] };
     document.body.classList.add("vg-playing");   // the account chip would sit on top of the game's own buttons
     var stage = document.getElementById("stage"); stage.hidden = false; document.body.style.overflow = "hidden";
     track("play", { course: course, level: String(level), signed_in: signedIn() ? "yes" : "no" });
@@ -317,6 +393,8 @@
       cur.questions = await loadQuestions(course);
       window.vgState = stateForGame(course, level, cur.questions);
       if (!window.Engine) await loadScript(ENGINE + ".js");
+      var missing = window.Engine.getMissingFeatures({ threads: false });   // the engine's own list, as in Velvet Blaster
+      if (missing.length) { var m = new Error("missing features"); m.missing = missing; throw m; }
       var sizes = {}; sizes[ENGINE + ".wasm"] = ENGINE_BYTES; sizes[PCK] = PCK_BYTES;
       var lookPacks = ["club", "flag"].map(function (slot) { var L = LOOKS[slot][golf.equip[slot] || ""]; return L && L.pack; }).filter(Boolean);
       lookPacks.forEach(function (p) { sizes["/golf/game/looks/look-" + p + ".pck"] = LOOK_PACK_BYTES[p]; });
@@ -326,9 +404,12 @@
         .concat(lookPacks.map(function (p) { return engine.preloadFile("/golf/game/looks/look-" + p + ".pck?v=" + PCK_V, "look-" + p + ".pck").catch(function () { track("look pack failed", { pack: p }); }); })));   // the default putter or flag is better than no game
       await engine.start({ args: ["--main-pack", "index.pck"] });
     } catch (err) {
-      track("load failed"); playing = false; document.body.style.overflow = ""; document.body.classList.remove("vg-playing"); say("The game could not load. Check your connection and try again.");
+      var miss = err && err.missing;
+      track("load failed", { error: miss ? "missing features" : String((err && err.message) || err).slice(0, 80) }); playing = false; document.body.style.overflow = ""; document.body.classList.remove("vg-playing");
+      say(miss ? "This browser is missing something the game needs: " + miss.join("; ") : "The game could not load. Check your connection and try again."); window.scrollTo(0, 0);
     }
   }
+  var NO_GL = "This browser cannot run the game: it has no WebGL 2. Try an up-to-date Chrome, Firefox, Edge or Safari on a computer.";
   var queue = Promise.resolve();
   window.vgEvent = function (ev) {
     if (typeof ev === "string") { try { ev = JSON.parse(ev); } catch (e) { return; } }
