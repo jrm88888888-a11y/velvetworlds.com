@@ -8,7 +8,7 @@
   var root = document.getElementById("vg-app");
   var SITE = window.AISM_SITE || "https://aistudymethod.com";
   var ENGINE = "/velvet-worlds/game/index", ENGINE_BYTES = 39514754;   // the same engine files as Velvet Blaster
-  var PCK = "/golf/game/golf.pck", PCK_V = "20261211a", PCK_BYTES = 5764636;
+  var PCK = "/golf/game/golf.pck", PCK_V = "20261218a", PCK_BYTES = 5954320;
   var PACKS = "/velvet-worlds/packs/", PACKS_V = "20261216a";
   var LS_LOCAL = "vg-local", LS_SEL = "vg-course";
 
@@ -19,20 +19,20 @@
     "up": { price: 10, pars: [8, 11, 10] },
     "down": { price: 20, pars: [8, 10, 11] },
     "photon": { price: 30, pars: [7, 9, 10] },
-    "gluon": { price: 30, pars: [] },
-    "strange": { price: 30, pars: [] },
-    "charm": { price: 40, pars: [] },
-    "muon": { price: 40, pars: [] },
-    "tau": { price: 40, pars: [] },
-    "electron-neutrino": { price: 40, pars: [] },
-    "muon-neutrino": { price: 40, pars: [] },
-    "tau-neutrino": { price: 40, pars: [] },
-    "bottom": { price: 50, pars: [] },
-    "top": { price: 50, pars: [] },
-    "w-boson": { price: 50, pars: [] },
-    "z-boson": { price: 50, pars: [] },
-    "higgs": { price: 75, pars: [] },
-    "graviton": { price: 100, pars: [] },
+    "gluon": { price: 30, pars: [7, 9, 9] },
+    "strange": { price: 30, pars: [7, 9, 10] },
+    "charm": { price: 40, pars: [7, 12, 11] },
+    "muon": { price: 40, pars: [8, 9, 11] },
+    "tau": { price: 40, pars: [7, 10, 11] },
+    "electron-neutrino": { price: 40, pars: [8, 11, 9] },
+    "muon-neutrino": { price: 40, pars: [7, 9, 11] },
+    "tau-neutrino": { price: 40, pars: [7, 9, 10] },
+    "bottom": { price: 50, pars: [7, 9, 11] },
+    "top": { price: 50, pars: [7, 11, 9] },
+    "w-boson": { price: 50, pars: [7, 9, 10] },
+    "z-boson": { price: 50, pars: [7, 9, 10] },
+    "higgs": { price: 75, pars: [7, 11, 12] },
+    "graviton": { price: 100, pars: [8, 9, 11] },
   };
   var GOLF_ITEMS = {
     "ball-red": { price: 5, keep: true, slot: "ball" },
@@ -63,23 +63,23 @@
      figures shown; anything more must be checked against the Particle Data Group's tables before it is added. */
   var INFO = {
     "up": { sym: "u", name: "Up quark", fam: "quark", row: 1, col: 1, charge: "+⅔", spin: "½", place: "Summit Trail", twist: "Every hole climbs. A putt that is too soft rolls back down." },
-    "charm": { sym: "c", name: "Charm quark", fam: "quark", row: 1, col: 2, charge: "+⅔", spin: "½", place: "Storybook Village", twist: "Moving bridges and a stream that carries the ball." },
-    "top": { sym: "t", name: "Top quark", fam: "quark", row: 1, col: 3, charge: "+⅔", spin: "½", place: "Rooftops", twist: "The heaviest ball, and gaps between the towers." },
-    "gluon": { sym: "g", name: "Gluon", fam: "gauge", row: 1, col: 4, charge: "0", spin: "1", place: "Sweet Factory", twist: "The ball is on an elastic tether." },
-    "higgs": { sym: "H", name: "Higgs boson", fam: "scalar", row: 1, col: 5, charge: "0", spin: "0", place: "Crystal Vault", twist: "Gates that change the ball's mass." },
-    "graviton": { sym: "G", name: "Graviton", fam: "tensor", row: 1, col: 6, charge: "0", spin: "2", place: "Deep Space", twist: "Small planets with their own gravity.", hyp: true },
+    "charm": { sym: "c", name: "Charm quark", fam: "quark", row: 1, col: 2, charge: "+⅔", spin: "½", place: "Storybook Village", twist: "A windmill, drawbridges and a roundabout: time your putt." },
+    "top": { sym: "t", name: "Top quark", fam: "quark", row: 1, col: 3, charge: "+⅔", spin: "½", place: "Rooftops", twist: "The heaviest ball: smash crates and tip see-saws." },
+    "gluon": { sym: "g", name: "Gluon", fam: "gauge", row: 1, col: 4, charge: "0", spin: "1", place: "Sweet Factory", twist: "An elastic string pulls the ball back. Putt past the ring to snap it." },
+    "higgs": { sym: "H", name: "Higgs boson", fam: "scalar", row: 1, col: 5, charge: "0", spin: "0", place: "Crystal Vault", twist: "Pads make the ball heavy or light, against fans and crystals." },
+    "graviton": { sym: "G", name: "Graviton", fam: "tensor", row: 1, col: 6, charge: "0", spin: "2", place: "Deep Space", twist: "Low gravity, and small planets that bend your putt.", hyp: true },
     "down": { sym: "d", name: "Down quark", fam: "quark", row: 2, col: 1, charge: "−⅓", spin: "½", place: "The Mine", twist: "Every hole descends. Mine carts cross on rails: wait for a gap." },
-    "strange": { sym: "s", name: "Strange quark", fam: "quark", row: 2, col: 2, charge: "−⅓", spin: "½", place: "Giant's Bedroom", twist: "You are tiny, and toy cars cross the track." },
-    "bottom": { sym: "b", name: "Bottom quark", fam: "quark", row: 2, col: 3, charge: "−⅓", spin: "½", place: "Sea Floor", twist: "Water drag, currents and bubble vents." },
+    "strange": { sym: "s", name: "Strange quark", fam: "quark", row: 2, col: 2, charge: "−⅓", spin: "½", place: "Giant's Bedroom", twist: "In at one mouse hole, out at another, and a toy train to dodge." },
+    "bottom": { sym: "b", name: "Bottom quark", fam: "quark", row: 2, col: 3, charge: "−⅓", spin: "½", place: "Sea Floor", twist: "Currents carry the ball and bubble vents lift it." },
     "photon": { sym: "γ", name: "Photon", fam: "gauge", row: 2, col: 4, charge: "0", spin: "1", place: "Night Funfair", twist: "Mirrors: the ball leaves at the angle it arrived. The pale blue line shows the bounce." },
     "electron": { sym: "e", name: "Electron", fam: "lepton", row: 3, col: 1, charge: "−1", spin: "½", place: "Circuit City", twist: "Charged posts. Your ball is negative: red + posts pull it, blue − posts push it away." },
     "muon": { sym: "μ", name: "Muon", fam: "lepton", row: 3, col: 2, charge: "−1", spin: "½", place: "Pyramid Dig", twist: "The ball lasts only seconds, and a faster ball lasts longer." },
-    "tau": { sym: "τ", name: "Tau", fam: "lepton", row: 3, col: 3, charge: "−1", spin: "½", place: "Volcano Ruins", twist: "A heavy ball, and tiles that crumble behind it." },
+    "tau": { sym: "τ", name: "Tau", fam: "lepton", row: 3, col: 3, charge: "−1", spin: "½", place: "Volcano Ruins", twist: "Tiles crumble into the lava behind the ball." },
     "z-boson": { sym: "Z", name: "Z boson", fam: "gauge", row: 3, col: 4, charge: "0", spin: "1", place: "Collider Ring", twist: "Boost pads, loops and long tunnels." },
-    "electron-neutrino": { sym: "νₑ", name: "Electron neutrino", fam: "lepton", row: 4, col: 1, charge: "0", spin: "½", place: "Haunted Graveyard", twist: "The ball passes through most walls." },
+    "electron-neutrino": { sym: "νₑ", name: "Electron neutrino", fam: "lepton", row: 4, col: 1, charge: "0", spin: "½", place: "Haunted Graveyard", twist: "The ball passes through most walls. Iron railings are real." },
     "muon-neutrino": { sym: "νμ", name: "Muon neutrino", fam: "lepton", row: 4, col: 2, charge: "0", spin: "½", place: "Sky Islands", twist: "The ball cycles through three colours; a gate opens only to its own." },
-    "tau-neutrino": { sym: "ντ", name: "Tau neutrino", fam: "lepton", row: 4, col: 3, charge: "0", spin: "½", place: "South Pole Ice Station", twist: "Ghost walls, on ice." },
-    "w-boson": { sym: "W", name: "W boson", fam: "gauge", row: 4, col: 4, charge: "±1", spin: "1", place: "The Foundry", twist: "Pads that change the ball into another kind." }
+    "tau-neutrino": { sym: "ντ", name: "Tau neutrino", fam: "lepton", row: 4, col: 3, charge: "0", spin: "½", place: "South Pole Ice Station", twist: "Slippery ice. Light every sensor to win a mulligan." },
+    "w-boson": { sym: "W", name: "W boson", fam: "gauge", row: 4, col: 4, charge: "±1", spin: "1", place: "The Foundry", twist: "Pads change the ball's charge, and charged posts push or pull it." }
   };
   var FAM = { quark: "Quark", lepton: "Lepton", gauge: "Gauge boson", scalar: "Scalar boson", tensor: "Tensor boson" };
   var ORDER = Object.keys(GOLF_COURSES);
@@ -104,6 +104,8 @@
       "flag-graviton": { name: "Graviton", pack: "graviton", fact: "A hypothetical particle that would carry gravity." },
       "flag-gold": { name: "Gold", pack: "goldflag", fact: "For the finest golfers." } }
   };
+  /* The scenery models of the courses of Dec 2026, one pack each: only the course being played is fetched. */
+  var COURSE_PACK_BYTES = { "gluon": 181584, "strange": 2272288, "charm": 2698192, "muon": 1611280, "tau": 1917628, "electron-neutrino": 725068, "muon-neutrino": 3661612, "tau-neutrino": 3348376, "bottom": 5624760, "top": 2185764, "w-boson": 4339580, "z-boson": 1203116, "higgs": 4090688, "graviton": 3973456 };
   var LOOK_PACK_BYTES = { cradle: 387656, fork: 209956, magnet: 547208, tesla: 417684, pendulum: 388140, goldclub: 496364, quark: 278132, lepton: 381304, boson: 402836, higgs: 371972, graviton: 449404, goldflag: 291980 };
   var LIBS = { ks3: { chemistry: "ks3-science" }, gcse: { biology: "gcse-biology", chemistry: "gcse-chemistry", physics: "gcse-physics", "combined-science": "gcse-combined-science" },
     ib: { biology: "ib-biology", chemistry: "ib-chemistry", physics: "ib-physics" }, alevel: { biology: "alevel-biology", chemistry: "alevel-chemistry", physics: "alevel-physics" },
@@ -179,10 +181,10 @@
   function coinPic(size) { return auth && auth._coin ? auth._coin(size || 14) : ""; }
   function coinTxt(n, size) { var c = coinPic(size); return c ? '<span class="cn">' + c + n + "</span>" : n + " \u25cf"; }
   var LOCK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
-  var SHORT = { "electron": "Charged posts", "up": "Uphill", "down": "Downhill \u00b7 mine carts", "photon": "Mirrors", "charm": "Bridges and streams",
-    "top": "Heavy ball \u00b7 gaps", "gluon": "Elastic tether", "higgs": "Mass gates", "graviton": "Planets with gravity", "strange": "Tiny you \u00b7 toy cars",
-    "bottom": "Under water", "muon": "Short-lived ball", "tau": "Crumbling tiles", "z-boson": "Boost pads and loops", "electron-neutrino": "Through walls",
-    "muon-neutrino": "Colour gates", "tau-neutrino": "Ghost walls on ice", "w-boson": "Change pads" };
+  var SHORT = { "electron": "Charged posts", "up": "Uphill", "down": "Downhill \u00b7 mine carts", "photon": "Mirrors", "charm": "Windmill \u00b7 drawbridges",
+    "top": "Heavy ball \u00b7 crates", "gluon": "Elastic tether", "higgs": "Heavy or light ball", "graviton": "Planets with gravity", "strange": "Mouse holes \u00b7 toy train",
+    "bottom": "Currents and vents", "muon": "Short-lived ball", "tau": "Crumbling tiles", "z-boson": "Boost pads and loops", "electron-neutrino": "Through walls",
+    "muon-neutrino": "Colour gates", "tau-neutrino": "Ice and sensors", "w-boson": "Charge pads" };
 
   /* ---- the questions: the chosen course's pack for this golf course's number ---- */
   function storedCourse() { return (game && game.course) || lsGet("vw-course", null) || {}; }
@@ -398,9 +400,12 @@
       var sizes = {}; sizes[ENGINE + ".wasm"] = ENGINE_BYTES; sizes[PCK] = PCK_BYTES;
       var lookPacks = ["club", "flag"].map(function (slot) { var L = LOOKS[slot][golf.equip[slot] || ""]; return L && L.pack; }).filter(Boolean);
       lookPacks.forEach(function (p) { sizes["/golf/game/looks/look-" + p + ".pck"] = LOOK_PACK_BYTES[p]; });
+      var coursePack = COURSE_PACK_BYTES[course] ? "/golf/game/courses/course-" + course + ".pck" : "";
+      if (coursePack) sizes[coursePack] = COURSE_PACK_BYTES[course];
       engine = new window.Engine({ canvas: document.getElementById("canvas"), executable: ENGINE, canvasResizePolicy: 2, focusCanvas: true, fileSizes: sizes, args: [],
         onProgress: function (c, t) { if (t > 0) document.getElementById("loadBar").value = Math.min(100, Math.round(100 * c / t)); } });
       await Promise.all([engine.init(ENGINE), engine.preloadFile(PCK + "?v=" + PCK_V, "index.pck")]
+        .concat(coursePack ? [engine.preloadFile(coursePack + "?v=" + PCK_V, "course-" + course + ".pck").catch(function () { track("course pack failed", { pack: course }); })] : [])   // the holes play without their scenery
         .concat(lookPacks.map(function (p) { return engine.preloadFile("/golf/game/looks/look-" + p + ".pck?v=" + PCK_V, "look-" + p + ".pck").catch(function () { track("look pack failed", { pack: p }); }); })));   // the default putter or flag is better than no game
       await engine.start({ args: ["--main-pack", "index.pck"] });
     } catch (err) {
