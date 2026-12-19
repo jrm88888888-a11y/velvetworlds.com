@@ -108,7 +108,10 @@
   };
   if (!FULL) {   /* 17 Dec 2026: it said "Each element you collect also opens a world", which is true only of the worlds built so far */
     var mapWorlds = document.getElementById("mapWorlds");
-    if (mapWorlds) mapWorlds.innerHTML = " The first " + Object.keys(GAME_WORLDS).length + ' elements also open a world in <a href="' + GAME_URL + '">Velvet Worlds</a>, our game for home.';
+    if (mapWorlds) mapWorlds.innerHTML = " The first " + Object.keys(GAME_WORLDS).length + ' also have playable worlds in <a href="' + GAME_URL + '">Velvet Worlds</a>, our game for home: look for <b>\u25B6 Has a world</b>.';
+    /* 18 Dec 2026: which elements have a world shows before any coins are spent: a mark on the tile, the key, a filter, and a line in the panel */
+    var shopKey = document.querySelector("#lobby .key");
+    if (shopKey) shopKey.insertAdjacentHTML("afterbegin", '<span><i class="ks built"></i>Has a world</span>');
   }
   var GAME_ATOMS = {
     H: { z: 1, n: 0 },
@@ -687,6 +690,7 @@
   function matches(el) {
     if (fCat !== "all" && el.cat !== fCat) return false;
     if (fView === "owned") return ownsEl(el.n);
+    if (fView === "worlds") return !!GAME_WORLDS[String(el.n)];
     if (fView === "afford") return signedIn() && !ownsEl(el.n) && coins() >= el.n;
     return true;
   }
@@ -698,7 +702,7 @@
         Object.keys(CATS).map(function (k) { return '<option value="' + k + '"' + (fCat === k ? " selected" : "") + ">" + CATS[k].label + "</option>"; }).join("") + "</select>";
       return;
     }
-    $("filters").innerHTML = chip("view", "all", "All") + chip("view", "owned", "Collected", "#39ff14") + chip("view", "afford", "Can afford", "#00f0ff") + '<span class="sep"></span>' + chip("cat", "all", "All 118") +
+    $("filters").innerHTML = chip("view", "all", "All") + chip("view", "worlds", "Playable worlds (" + Object.keys(GAME_WORLDS).length + ")", "#ffd83d") + chip("view", "owned", "Collected", "#39ff14") + chip("view", "afford", "Can afford", "#00f0ff") + '<span class="sep"></span>' + chip("cat", "all", "All 118") +
       Object.keys(CATS).map(function (k) { return chip("cat", k, CATS[k].label, CATS[k].color); }).join("");
   }
   function toast(msg, bad, isHtml) { var t = $("vwToast"); if (isHtml) t.innerHTML = msg; else t.textContent = msg; t.className = (bad ? "err " : "") + "show"; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = bad ? "err" : ""; }, 2600); }
@@ -841,7 +845,8 @@
       if (own) cls += " own"; else if (si && bal >= el.n) cls += " can";
       if (FULL && worldOpen(el.n)) cls += " world";
       var hasW = FULL && !!GAME_WORLDS[String(el.n)] && !worldOpen(el.n);   // 17 Dec 2026: a world is built for this element but not open to this student: a small mark, so it shows before any coins are spent
-      if (hasW) cls += " built";
+      var shopW = !FULL && !!GAME_WORLDS[String(el.n)];   // the Element Shop marks every element with a world, collected or not
+      if (hasW || shopW) cls += " built";
       if (FULL && el.n === 1 && newPlayer()) cls += " start";
       if (drawer && drawer.kind === "el" && drawer.n === el.n) cls += " sel";
       if (!matches(el)) cls += " dim";
@@ -855,9 +860,9 @@
         t.innerHTML = (own ? '<img loading="lazy" alt="" src="' + ART + velvetArtPath(el) + '">' : "") + '<span class="no">' + el.n + '</span><span class="sy">' + el.sym + "</span>" +
           (gs.length ? '<span class="tstars" aria-hidden="true">' + gs.map(function (g) { return '<i class="g' + g + '">' + (g ? "\u2605" : "\u2606") + "</i>"; }).join("") + "</span>" : "");
       }
-      var lab = el.name + (hasW ? ". Has a world to open" : "") + (gs.length ? ". Stars: " + gs.map(function (g, i) { return "level " + (i + 1) + " " + (g ? GRADES[g].toLowerCase() : "not finished"); }).join(", ") : "");
+      var lab = el.name + (hasW ? ". Has a world to open" : shopW ? ". Has a world" : "") + (gs.length ? ". Stars: " + gs.map(function (g, i) { return "level " + (i + 1) + " " + (g ? GRADES[g].toLowerCase() : "not finished"); }).join(", ") : "");
       if (t.getAttribute("aria-label") !== lab) t.setAttribute("aria-label", lab);
-      var tip = FULL && !own ? el.name + " \u00b7 collect for " + plural(el.n, "coin") + (hasW ? " \u00b7 opens a world" : "") : el.name;
+      var tip = FULL && !own ? el.name + " \u00b7 collect for " + plural(el.n, "coin") + (hasW ? " \u00b7 opens a world" : "") : el.name + (shopW ? " \u00b7 has a world" : "");
       if (t.getAttribute("title") !== tip) t.setAttribute("title", tip);
       t.className = cls;
     });
@@ -935,8 +940,12 @@
     h += '<div class="soft">No. ' + el.n + " &middot; " + esc(cat.label || "") + " &middot; " + esc(el.state) + "</div><h2>" + esc(el.name) + "</h2>";
     h += '<div class="art" style="--c:' + (cat.color || "") + '">' + (own ? '<img alt="" src="' + ART + velvetArtPath(el) + '">' : '<span class="q">?</span>') + "</div>";
     h += '<div class="stats"><div><div class="k">Number</div><b>' + el.n + '</b></div><div><div class="k">Mass</div><b>' + esc(el.mass) + '</b></div><div><div class="k">Group</div><b>' + (el.group == null ? "&ndash;" : el.group) + "</b></div></div>";
-    if (own) h += "<p>" + esc(el.fact) + "</p>";
-    else {
+    if (own) {
+      h += "<p>" + esc(el.fact) + "</p>";
+      if (!FULL && w && wi) h += '<p><b>\u25B6 Has a world.</b> Play ' + esc(wi.name) + ' in <a href="' + GAME_URL + '">Velvet Worlds</a>.</p>';
+    } else {
+      if (!FULL) h += "<p><b>" + plural(n, "coin") + " \u00b7 " + (w ? "\u25B6 Includes a playable world" : "Collection only") + "</b><br>" +
+        (w ? (n === 1 ? "The hydrogen world is free to play, even before you collect it." : "Collecting " + esc(el.name.toLowerCase()) + " opens " + esc(wi ? wi.name : "its world") + ' in <a href="' + GAME_URL + '">Velvet Worlds</a>.') : "No playable world yet.") + "</p>";
       h += '<p class="soft">Collect this element to see its picture and fact.</p><div class="row">';
       if (!si) h += btn("signin", "Sign in to collect");
       else if (bal >= n) h += btn("buyel:" + n, vcoin(16) + " Collect &middot; " + n, "go");
