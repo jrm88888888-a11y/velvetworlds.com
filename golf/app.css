@@ -48,6 +48,12 @@ body.vg-playing #aism-auth-corner{display:none}
 .tile.soon{opacity:.5}
 .tile.sel{outline:3px solid var(--cyan);outline-offset:2px}
 .tile.open{background:#12123c}
+.tile.locked{border-color:#3a3a66;box-shadow:0 4px 0 var(--drop)}
+.tile.locked .sym{background:#4a4a72;color:#16163a}
+.tile.locked .nm{color:var(--dim)}
+.tile.locked .st{opacity:.4}
+.tile.locked:hover,.tile.locked:focus-visible,.tile.locked.sel{border-color:color-mix(in srgb,var(--fam) 55%,#3a3a66)}
+.tile.locked:hover .sym,.tile.locked:focus-visible .sym,.tile.locked.sel .sym{background:color-mix(in srgb,var(--fam) 45%,#4a4a72)}
 .star{color:#33336e} .star.b{color:var(--bronze)} .star.s{color:var(--silver)} .star.g{color:var(--gold)}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font:600 12px var(--disp);color:var(--dim)}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}

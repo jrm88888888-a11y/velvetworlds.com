@@ -245,8 +245,9 @@
   }
 
   /* ---- painting ---- */
+  /* 19 Dec 2026 (Jim): courses not bought yet are greyed out; free and bought ones stay bright. */
   function tile(course) {
-    var i = INFO[course], c = GOLF_COURSES[course], cls = "tile " + i.fam + (built(course) ? (open(course) ? " open" : "") : " soon") + (course === sel ? " sel" : "");
+    var i = INFO[course], c = GOLF_COURSES[course], cls = "tile " + i.fam + (built(course) ? (open(course) ? " open" : " locked") : " soon") + (course === sel ? " sel" : "");
     var lock = !built(course) ? "soon" : open(course) ? "" : coinTxt(c.price, 11);
     return '<button type="button" class="' + cls + '" data-course="' + course + '" style="grid-row:' + (i.row + 1) + ";grid-column:" + i.col + '" aria-label="' + esc(i.name) + (built(course) ? "" : ", coming soon") + '">'
       + '<span class="num">' + (ORDER.indexOf(course) + 1) + '</span><span class="lock">' + lock + '</span><span class="sym">' + esc(i.sym) + '</span><span class="nm">' + esc(i.name) + '</span><span class="st">' + stars3(course) + "</span></button>";
