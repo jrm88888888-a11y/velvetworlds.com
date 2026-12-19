@@ -110,7 +110,7 @@ body {
 
 		<script src="/velvet-worlds/game/index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "/velvet-worlds/game/index", "experimentalVK": false, "fileSizes": {"golf.pck": 5954320, "/velvet-worlds/game/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "golf.pck"};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "/velvet-worlds/game/index", "experimentalVK": false, "fileSizes": {"golf.pck": 5955248, "/velvet-worlds/game/index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4, "mainPack": "golf.pck"};
 // ?stub pretends to be the golf page: a signed-in account with a red ball, aim level 1, two bought mulligans and two questions.
 // What the game tells the page is printed to the console as VGEVENT lines.
 if (/[?&]stub\b/.test(location.search)) {
@@ -225,8 +225,8 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		(LOOK_WANTED.length || COURSE_WANTED ? engine.init(GODOT_CONFIG.executable).then(function () {
-			return Promise.all(LOOK_WANTED.map(function (n) { return engine.preloadFile('/golf/game/looks/look-' + n + '.pck?v=20261218a', 'look-' + n + '.pck'); })
-				.concat(COURSE_WANTED ? [engine.preloadFile('/golf/game/courses/course-' + COURSE_WANTED + '.pck?v=20261218a', 'course-' + COURSE_WANTED + '.pck')] : []));
+			return Promise.all(LOOK_WANTED.map(function (n) { return engine.preloadFile('/golf/game/looks/look-' + n + '.pck?v=20261219a', 'look-' + n + '.pck'); })
+				.concat(COURSE_WANTED ? [engine.preloadFile('/golf/game/courses/course-' + COURSE_WANTED + '.pck?v=20261219a', 'course-' + COURSE_WANTED + '.pck')] : []));
 		}) : Promise.resolve()).then(function () { return engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
