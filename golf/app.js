@@ -16,46 +16,46 @@
      golf-server-test.mjs fails if they differ. Change them there first. */
   var GOLF_COURSES = {
     "electron": { price: 0, pars: [9, 10, 12] },
-    "up": { price: 20, pars: [8, 11, 10] },
-    "down": { price: 40, pars: [8, 10, 11] },
-    "photon": { price: 60, pars: [7, 9, 10] },
-    "gluon": { price: 80, pars: [] },
-    "strange": { price: 100, pars: [] },
-    "charm": { price: 120, pars: [] },
-    "muon": { price: 140, pars: [] },
-    "tau": { price: 160, pars: [] },
-    "electron-neutrino": { price: 180, pars: [] },
-    "muon-neutrino": { price: 200, pars: [] },
-    "tau-neutrino": { price: 220, pars: [] },
-    "bottom": { price: 240, pars: [] },
-    "top": { price: 260, pars: [] },
-    "w-boson": { price: 280, pars: [] },
-    "z-boson": { price: 300, pars: [] },
-    "higgs": { price: 320, pars: [] },
-    "graviton": { price: 340, pars: [] },
+    "up": { price: 10, pars: [8, 11, 10] },
+    "down": { price: 20, pars: [8, 10, 11] },
+    "photon": { price: 30, pars: [7, 9, 10] },
+    "gluon": { price: 30, pars: [] },
+    "strange": { price: 30, pars: [] },
+    "charm": { price: 40, pars: [] },
+    "muon": { price: 40, pars: [] },
+    "tau": { price: 40, pars: [] },
+    "electron-neutrino": { price: 40, pars: [] },
+    "muon-neutrino": { price: 40, pars: [] },
+    "tau-neutrino": { price: 40, pars: [] },
+    "bottom": { price: 50, pars: [] },
+    "top": { price: 50, pars: [] },
+    "w-boson": { price: 50, pars: [] },
+    "z-boson": { price: 50, pars: [] },
+    "higgs": { price: 75, pars: [] },
+    "graviton": { price: 100, pars: [] },
   };
   var GOLF_ITEMS = {
-    "ball-red": { price: 50, keep: true, slot: "ball" },
-    "ball-blue": { price: 50, keep: true, slot: "ball" },
-    "ball-lime": { price: 50, keep: true, slot: "ball" },
-    "ball-orange": { price: 50, keep: true, slot: "ball" },
-    "ball-pink": { price: 50, keep: true, slot: "ball" },
-    "ball-violet": { price: 50, keep: true, slot: "ball" },
-    "ball-gold": { price: 300, keep: true, slot: "ball" },
-    "club-cradle": { price: 150, keep: true, slot: "club" },
-    "club-fork": { price: 150, keep: true, slot: "club" },
-    "club-magnet": { price: 150, keep: true, slot: "club" },
-    "club-tesla": { price: 150, keep: true, slot: "club" },
-    "club-pendulum": { price: 150, keep: true, slot: "club" },
-    "club-gold": { price: 400, keep: true, slot: "club" },
-    "flag-quark": { price: 80, keep: true, slot: "flag" },
-    "flag-lepton": { price: 80, keep: true, slot: "flag" },
-    "flag-boson": { price: 80, keep: true, slot: "flag" },
-    "flag-higgs": { price: 80, keep: true, slot: "flag" },
-    "flag-graviton": { price: 80, keep: true, slot: "flag" },
-    "flag-gold": { price: 250, keep: true, slot: "flag" },
-    "boost-mulligan": { price: 5 },              // replay one putt
-    "up-aim": { levels: [100, 200, 300] },       // a longer aim line
+    "ball-red": { price: 5, keep: true, slot: "ball" },
+    "ball-blue": { price: 5, keep: true, slot: "ball" },
+    "ball-lime": { price: 5, keep: true, slot: "ball" },
+    "ball-orange": { price: 5, keep: true, slot: "ball" },
+    "ball-pink": { price: 5, keep: true, slot: "ball" },
+    "ball-violet": { price: 5, keep: true, slot: "ball" },
+    "ball-gold": { price: 100, keep: true, slot: "ball" },
+    "club-cradle": { price: 10, keep: true, slot: "club" },
+    "club-fork": { price: 15, keep: true, slot: "club" },
+    "club-magnet": { price: 30, keep: true, slot: "club" },
+    "club-tesla": { price: 50, keep: true, slot: "club" },
+    "club-pendulum": { price: 20, keep: true, slot: "club" },
+    "club-gold": { price: 150, keep: true, slot: "club" },
+    "flag-quark": { price: 5, keep: true, slot: "flag" },
+    "flag-lepton": { price: 5, keep: true, slot: "flag" },
+    "flag-boson": { price: 10, keep: true, slot: "flag" },
+    "flag-higgs": { price: 15, keep: true, slot: "flag" },
+    "flag-graviton": { price: 20, keep: true, slot: "flag" },
+    "flag-gold": { price: 75, keep: true, slot: "flag" },
+    "boost-mulligan": { price: 2, packs: { 5: 8 } },              // replay one putt
+    "up-aim": { levels: [10, 25, 50] },       // a longer aim line
   };
   var SILVER_OVER = 3;
 
@@ -300,10 +300,10 @@
       h += "</div>";
     });
     h += "<h3>Help on the course</h3>";
-    var mull = golf.items["boost-mulligan"] || 0, mp = GOLF_ITEMS["boost-mulligan"].price;
+    var mull = golf.items["boost-mulligan"] || 0, mp = GOLF_ITEMS["boost-mulligan"].price, mp5 = GOLF_ITEMS["boost-mulligan"].packs[5];
     h += '<div class="buyrow"><div class="t" title="Take back one putt. You can also win them by answering questions.">Mulligan<small>\u00d7 ' + mull + "</small></div>"
       + '<button type="button" data-buy="boost-mulligan" data-count="1" aria-label="Buy 1 mulligan for ' + mp + ' coins"' + (!signedIn() || busy || coins() < mp ? " disabled" : "") + ">+1 \u00b7 " + coinTxt(mp) + "</button>"
-      + '<button type="button" data-buy="boost-mulligan" data-count="5" aria-label="Buy 5 mulligans for ' + mp * 5 + ' coins"' + (!signedIn() || busy || coins() < mp * 5 ? " disabled" : "") + ">+5 \u00b7 " + coinTxt(mp * 5) + "</button></div>";
+      + '<button type="button" data-buy="boost-mulligan" data-count="5" aria-label="Buy 5 mulligans for ' + mp5 + ' coins"' + (!signedIn() || busy || coins() < mp5 ? " disabled" : "") + ">+5 \u00b7 " + coinTxt(mp5) + "</button></div>";
     var lv = golf.upgrades["up-aim"] || 0, levels = GOLF_ITEMS["up-aim"].levels, next = levels[lv];
     h += '<div class="buyrow"><div class="t" title="A longer aim line. Each level makes the line half as long again.">Aim line<small>' + lv + " / " + levels.length + "</small></div>"
       + (lv >= levels.length ? "<button type=\"button\" disabled>Full</button>" : '<button type="button" data-upgrade="up-aim" aria-label="Aim line level ' + (lv + 1) + " for " + next + ' coins"' + (!signedIn() || busy || coins() < next ? " disabled" : "") + ">+1 \u00b7 " + coinTxt(next) + "</button>") + "</div>";
