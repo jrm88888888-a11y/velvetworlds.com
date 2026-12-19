@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Velvet Worlds: science games you unlock by studying</title>
-<meta name="description" content="Browser games for science students. In Velvet Blaster every element of the periodic table is a 3D world; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
+<meta name="description" content="Browser games for science students. In Velvet Blaster the periodic table is the map, and the first 24 elements are 3D worlds; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
 <!-- velvetworlds.com: the hub that lists the game types (22 Nov 2026). Velvet Blaster is at /blaster/. This page belongs to this folder. -->
 <link rel="canonical" href="https://velvetworlds.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Velvet Worlds">
 <meta property="og:title" content="Velvet Worlds: science games you unlock by studying">
-<meta property="og:description" content="Browser games for science students. In Velvet Blaster every element of the periodic table is a 3D world; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
+<meta property="og:description" content="Browser games for science students. In Velvet Blaster the periodic table is the map, and the first 24 elements are 3D worlds; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
 <meta property="og:url" content="https://velvetworlds.com/">
 <meta property="og:image" content="https://velvetworlds.com/assets/og/velvet-worlds.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Velvet Worlds: science games you unlock by studying">
-<meta name="twitter:description" content="Browser games for science students. In Velvet Blaster every element of the periodic table is a 3D world; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
+<meta name="twitter:description" content="Browser games for science students. In Velvet Blaster the periodic table is the map, and the first 24 elements are 3D worlds; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.">
 <meta name="twitter:image" content="https://velvetworlds.com/assets/og/velvet-worlds.jpg">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "@type": "WebSite",
   "name": "Velvet Worlds",
   "url": "https://velvetworlds.com/",
-  "description": "Browser games for science students. In Velvet Blaster every element of the periodic table is a 3D world; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.",
+  "description": "Browser games for science students. In Velvet Blaster the periodic table is the map, and the first 24 elements are 3D worlds; Velvet Golf is mini-golf through the Standard Model. Earn coins from lessons to unlock more.",
   "inLanguage": "en-GB"
 }
 </script>
@@ -72,8 +72,14 @@
   .want{font-family:var(--px);font-size:9px;letter-spacing:1px;color:var(--text);background:rgba(16,16,58,.9);border:2px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 var(--drop)}
   .want:hover{filter:brightness(1.15)} .want[disabled]{color:var(--green);border-color:var(--green);cursor:default;filter:none}
   a.card:focus-visible,.want:focus-visible,.earn a:focus-visible,footer a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  /* 17 Dec 2026: Racing is not being built yet, so it is a strip under the two games and no longer a third card */
+  .card.racing{grid-column:1/-1;aspect-ratio:auto;min-height:92px}
+  .card.racing .grid{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+  .card.racing .shade{background:rgba(9,6,32,.64)}
+  .card.racing .copy{flex-direction:row;flex-wrap:wrap;gap:10px 20px}
+  .card.racing .title{font-size:clamp(12px,1.6vw,17px)}
   footer{text-align:center;margin-top:28px;color:var(--dim);font-size:13px}
-  @media (max-width:640px){.games{grid-template-columns:1fr}.marquee{margin-top:64px}}
+  @media (max-width:640px){.games{grid-template-columns:1fr}.marquee{margin-top:64px}.card.racing{min-height:150px}.card.racing .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
   @media (prefers-reduced-motion:reduce){.grid img{transition:none}}
 </style>
 <!-- Privacy-friendly analytics by Plausible (the velvetworlds.com site) -->
@@ -97,11 +103,11 @@
     </a>
     <a class="card golf" id="playGolf" href="/golf/" aria-label="Play Velvet Golf">
       <span class="grid" aria-hidden="true"><img src="/assets/hub/golf-electron.webp" alt="" width="720" height="405"><img src="/assets/hub/golf-up.webp" alt="" width="720" height="405"><img src="/assets/hub/golf-down.webp" alt="" width="720" height="405"><img src="/assets/hub/golf-photon.webp" alt="" width="720" height="405"></span><span class="shade" aria-hidden="true"></span>
-      <span class="copy"><span class="title">VELVET<br>GOLF</span><span class="chip play">&#9654; PLAY</span></span>
+      <span class="copy"><span class="title">VELVET<br>GOLF</span><span class="chip play" id="playGolfLabel">&#9654; PLAY</span></span>
     </a>
     <div class="card racing" role="group" aria-label="Velvet Racing, coming soon. Preview pictures.">
       <span class="grid" aria-hidden="true"><img src="/assets/hub/racing-neon.webp" alt="" width="720" height="405"><img src="/assets/hub/racing-desert.webp" alt="" width="720" height="405"><img src="/assets/hub/racing-snow.webp" alt="" width="720" height="405"><img src="/assets/hub/racing-moon.webp" alt="" width="720" height="405"></span><span class="shade" aria-hidden="true"></span>
-      <span class="copy"><span class="chip soon">COMING SOON</span><span class="title">VELVET<br>RACING</span><button class="want" type="button" data-want="Velvet Racing">I WANT THIS ONE</button></span>
+      <span class="copy"><span class="chip soon">COMING SOON</span><span class="title">VELVET RACING</span><button class="want" type="button" data-want="Velvet Racing">I WANT THIS ONE</button></span>
     </div>
   </main>
   <footer><a href="/about/">About</a> &middot; <a href="https://aistudymethod.com/privacy.html">Privacy</a></footer>
@@ -112,10 +118,28 @@ window.VW_SCRIPTS = ["/classcraft/arcade/auth.js?v=20261122b"];
 window.VW_READY = function () {
   function track(name) { try { if (typeof window.plausible === "function") window.plausible(name); } catch (e) {} }
   var played = false; try { played = !!localStorage.getItem("vw-wins") || !!localStorage.getItem("vw-local"); } catch (e) {}
-  document.getElementById("playBlasterLabel").innerHTML = played ? "&#9654; CONTINUE" : "&#9654; PLAY";
+  /* 17 Dec 2026: a visitor who is signed out and has not played sees PLAY FREE: the first world and the first course are free */
+  var auth = window.Arcade && window.Arcade.auth, si = false; try { si = !!(auth && auth.isLoggedIn()); } catch (e) {}
+  var golfed = false; try { var gl = JSON.parse(localStorage.getItem("vg-local") || "null"); golfed = !!(gl && gl.best && Object.keys(gl.best).length); } catch (e) {}
+  document.getElementById("playBlasterLabel").innerHTML = played ? "&#9654; CONTINUE" : si ? "&#9654; PLAY" : "&#9654; PLAY FREE";
+  document.getElementById("playGolfLabel").innerHTML = si || golfed ? "&#9654; PLAY" : "&#9654; PLAY FREE";
+  /* 17 Dec 2026: "Earn coins" goes to the lessons page of the course chosen in the games; the site's home page when none is
+     chosen or the course has no lessons page of its own. The same table is in /golf/app.js (lessonsUrl). */
+  function lessonsUrl() {
+    var c = null, page = "", sci = /^(biology|chemistry|physics)$/; try { c = JSON.parse(localStorage.getItem("vw-course") || "null"); } catch (e) {}
+    if (c && c.chosen && typeof c.subject === "string") {
+      var s = c.subject;
+      if (c.level === "ks3") page = "science-ks3-general";
+      else if (c.level === "gcse") page = c.board === "aqa" && sci.test(s) ? s + "-gcse-aqa" : "";
+      else if (c.level === "alevel") page = sci.test(s) && /^(aqa|ocr|edexcel|eduqas|ccea)$/.test(c.board) ? s + "-a-level-" + c.board : "";
+      else if (c.level === "ib") page = sci.test(s) ? s + "-ibdp-" + (c.tier === "higher" ? "hl" : "sl") : "";
+      else if (c.level === "ap") page = /^(biology|chemistry)$/.test(s) ? s + "-ap-collegeboard" : /^physics-(1|2|c-mechanics|c-em)$/.test(s) ? "physics-ap-" + s : "";
+    }
+    return "https://aistudymethod.com" + (page ? "/lessons/" + page + ".html" : "/");
+  }
   document.getElementById("playBlaster").addEventListener("click", function () { track("Hub: open Velvet Blaster"); });
   document.getElementById("playGolf").addEventListener("click", function () { track("Hub: open Velvet Golf"); });
-  var out = document.querySelector('a[data-out="lessons"]'); if (out) out.addEventListener("click", function () { track("Hub: go to lessons"); });
+  var out = document.querySelector('a[data-out="lessons"]'); if (out) { out.href = lessonsUrl(); out.addEventListener("click", function () { track("Hub: go to lessons"); }); }
   /* "I want this one": counted once per device, as a Plausible event only. Nothing about the visitor is stored. */
   var KEY = "vw-want";
   function wanted() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }

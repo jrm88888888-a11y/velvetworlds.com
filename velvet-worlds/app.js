@@ -31,7 +31,7 @@
     /* 16 Dec 2026 (Billy): less text under the table. The key is three small samples; the credits and the notes on masses moved,
        word for word, into a "Credits and notes" pop-up (CREDITS_HTML). */
     var keyEl = document.querySelector("#lobby .key");
-    if (keyEl) keyEl.innerHTML = '<span><i class="ks world"></i>Play</span><span><i class="ks can"></i>Can afford</span><span><i class="ks own"></i>Collected</span>';
+    if (keyEl) keyEl.innerHTML = '<span><i class="ks world"></i>Play</span><span><i class="ks built"></i>Has a world</span><span><i class="ks can"></i>Can afford</span><span><i class="ks own"></i>Collected</span>';
     [].forEach.call(document.querySelectorAll("#lobby .credits"), function (p, i) {
       CREDITS_HTML += "<p>" + p.innerHTML + "</p>";
       if (i) p.remove(); else { p.removeAttribute("id"); p.innerHTML = '<button type="button" class="linkbtn" data-k="open:credits">Credits and notes</button>'; }
@@ -51,7 +51,7 @@
     document.getElementById("mSub").innerHTML = "COLLECT ALL 118 &middot; EARN COINS IN THE ARCADE &middot; PRICE = ATOMIC NUMBER";
     document.getElementById("mapTitle").textContent = "The periodic table";
     document.getElementById("mapLead").textContent = "Collect an element with Velvet Coins from mini-lessons and the arcade. The price is its atomic number. Choose any element to see it.";
-    document.getElementById("mapLead").insertAdjacentHTML("beforeend", ' Each element you collect also opens a world in <a href="' + GAME_URL + '">Velvet Worlds</a>, our game for home.');
+    document.getElementById("mapLead").insertAdjacentHTML("beforeend", '<span id="mapWorlds"></span>');   // filled below, once GAME_WORLDS is known
   }
   /* ---- where the game files are. The engine (index.js, index.wasm, index.audio*.js) is the
      same for every build made with one Godot version; the pack (index.pck) changes per build. */
@@ -106,6 +106,10 @@
     "23": { p: 25, n: 23, e: 25 },
     "24": { p: 25, n: 24, e: 25 },
   };
+  if (!FULL) {   /* 17 Dec 2026: it said "Each element you collect also opens a world", which is true only of the worlds built so far */
+    var mapWorlds = document.getElementById("mapWorlds");
+    if (mapWorlds) mapWorlds.innerHTML = " The first " + Object.keys(GAME_WORLDS).length + ' elements also open a world in <a href="' + GAME_URL + '">Velvet Worlds</a>, our game for home.';
+  }
   var GAME_ATOMS = {
     H: { z: 1, n: 0 },
     C: { z: 6, n: 6 },
@@ -836,6 +840,8 @@
       var t = $("t" + el.n), own = ownsEl(el.n), cls = "tile";
       if (own) cls += " own"; else if (si && bal >= el.n) cls += " can";
       if (FULL && worldOpen(el.n)) cls += " world";
+      var hasW = FULL && !!GAME_WORLDS[String(el.n)] && !worldOpen(el.n);   // 17 Dec 2026: a world is built for this element but not open to this student: a small mark, so it shows before any coins are spent
+      if (hasW) cls += " built";
       if (FULL && el.n === 1 && newPlayer()) cls += " start";
       if (drawer && drawer.kind === "el" && drawer.n === el.n) cls += " sel";
       if (!matches(el)) cls += " dim";
@@ -849,9 +855,9 @@
         t.innerHTML = (own ? '<img loading="lazy" alt="" src="' + ART + velvetArtPath(el) + '">' : "") + '<span class="no">' + el.n + '</span><span class="sy">' + el.sym + "</span>" +
           (gs.length ? '<span class="tstars" aria-hidden="true">' + gs.map(function (g) { return '<i class="g' + g + '">' + (g ? "\u2605" : "\u2606") + "</i>"; }).join("") + "</span>" : "");
       }
-      var lab = el.name + (gs.length ? ". Stars: " + gs.map(function (g, i) { return "level " + (i + 1) + " " + (g ? GRADES[g].toLowerCase() : "not finished"); }).join(", ") : "");
+      var lab = el.name + (hasW ? ". Has a world to open" : "") + (gs.length ? ". Stars: " + gs.map(function (g, i) { return "level " + (i + 1) + " " + (g ? GRADES[g].toLowerCase() : "not finished"); }).join(", ") : "");
       if (t.getAttribute("aria-label") !== lab) t.setAttribute("aria-label", lab);
-      var tip = FULL && !own ? el.name + " \u00b7 collect for " + el.n + " coins" : el.name;
+      var tip = FULL && !own ? el.name + " \u00b7 collect for " + plural(el.n, "coin") + (hasW ? " \u00b7 opens a world" : "") : el.name;
       if (t.getAttribute("title") !== tip) t.setAttribute("title", tip);
       t.className = cls;
     });
@@ -885,12 +891,14 @@
     var el = ELS[n - 1], cat = CATS[el.cat] || {}, own = ownsEl(n), si = signedIn(), bal = coins(), w = GAME_WORLDS[String(n)], wi = WORLD_INFO[String(n)], h = "";
     h += '<div class="ehead"><div class="art" style="--c:' + (cat.color || "") + '"' + (own ? ' title="' + esc(el.fact) + '"' : "") + ">" + (own ? '<img alt="" src="' + ART + velvetArtPath(el) + '">' : '<span class="q">?</span>') + "</div>" +
       "<div><h2>" + esc(el.name) + '</h2><div class="soft">' + el.n + " \u00b7 " + esc(cat.label || "") + " \u00b7 " + (String(el.mass).charAt(0) === "[" ? '<span class="mnote" title="The mass number of the longest-lived isotope: this element has no stable isotope">' + esc(el.mass) + "</span>" : esc(el.mass)) + "</div></div></div>";
+    var late = !own && worldOpen(n), crow = "";   // 17 Dec 2026: where the world is open without the element (Hydrogen), playing is the main action and collecting comes after the levels
     if (!own) {
-      h += '<div class="row">';
-      if (!si) h += btn("signin", "Sign in to collect", "go");
-      else if (bal >= n) h += btn("buyel:" + n, vcoin(16) + " Collect &middot; " + n, "go");
-      else h += btn("", vcoin(16) + " " + n, "", true) + '<span class="soft">' + coinTxt(n - bal) + " more needed</span>";
-      h += "</div>";
+      crow = '<div class="row' + (late ? " crow" : "") + '">';
+      if (!si) crow += btn("signin", "Sign in to collect", late ? "" : "go");
+      else if (bal >= n) crow += btn("buyel:" + n, vcoin(16) + " Collect &middot; " + n, late ? "" : "go");
+      else crow += btn("", vcoin(16) + " " + n, "", true) + '<span class="soft">' + coinTxt(n - bal) + " more needed</span>";
+      crow += "</div>";
+      if (!late) h += crow;
     }
     if (w && wi) {
       var ms = missionFor(n), pt = practiceTopic(n), nextL = 0;
@@ -901,6 +909,7 @@
         var f = found(String(n)), PSYM = { p: "p<sup>+</sup>", n: "n", e: "e<sup>&minus;</sup>" };
         h += '<div class="pchips" aria-label="Particles found in this world">' + ["p", "n", "e"].map(function (t) { return '<span title="' + PNAME[t] + '"><span class="dot ' + t + '"></span><span class="psym">' + PSYM[t] + "</span>" + f[t] + "<small>/" + w[t] + "</small></span>"; }).join("") + "</div>";
       }
+      if (late) h += crow;
       h += pt ? learnMini(n, pt.lessons, courseIndex.name + ", " + pt.spec) : ms ? learnMini(n, null, ms.spec) : "";
     } else h += '<p class="soft">World coming soon</p>';
     var a = ATOM_OF[n];

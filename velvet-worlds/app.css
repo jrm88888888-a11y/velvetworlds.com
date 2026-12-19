@@ -352,6 +352,11 @@
   .key .ks{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:6px;vertical-align:-3px;border:2px solid var(--line)}
   .key .ks.world{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 0 7px var(--yellow)}
   .key .ks.can{border:2px dashed var(--yellow)}
+  /* 17 Dec 2026: an element with a world that this student has not opened yet */
+  .tile.built::after{content:"\25B6";position:absolute;top:2px;right:3px;font-size:8px;line-height:1;color:var(--yellow)}
+  .key .ks.built{position:relative}
+  .key .ks.built::after{content:"\25B6";position:absolute;top:0;right:1px;font-size:6px;line-height:1.3;color:var(--yellow)}
+  #drawer .row.crow{margin-top:14px}
   .key .ks.own{border-color:#4d9eff;background:color-mix(in srgb,#4d9eff 30%,#10103a)}
   .linkbtn{background:none;border:0;box-shadow:none;padding:0;font:inherit;font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .linkbtn:hover{color:var(--text);filter:none}
