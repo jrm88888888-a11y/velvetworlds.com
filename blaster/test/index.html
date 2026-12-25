@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Blaster: Castle test</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- velvetworlds.com/blaster/test/: a trial of the new display, the pause and settings screen and the boss checkpoint, in the Castle
+     (24 Dec 2026; the monster jobs, first tried here, are in the live game's files since then). Not linked from anywhere. It has its own
+     game file (index.pck here); the live game's is untouched. The engine, voices, friends and guns are the live game's own files.
+     Nothing is saved but the settings, on this device: no account, no stars, no coins, no analytics. Straight to a run: ?level=2&go=1 (add &old=1 for the monsters as
+     they were, &guns=1 for every gun). -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/lesson-fonts.css?v=20261116" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; background: #0d0a24; color: #fff; font-family: Nunito, system-ui, sans-serif; overflow: hidden; }
+#canvas { position: fixed; inset: 0; display: none; outline: none; }
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+h1 { font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; margin: 0; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+button { font: 600 20px Fredoka, sans-serif; color: #fff; background: #2b2160; border: 3px solid transparent; border-radius: 16px; padding: 12px 24px; cursor: pointer; }
+button:hover, button:focus-visible { border-color: #00f0ff; outline: none; }
+button[aria-pressed="true"] { background: #6a42d8; border-color: #b59bff; }
+button.go { background: #0c8f6d; font-size: 26px; padding: 16px 34px; }
+progress { width: 320px; height: 14px; display: none; accent-color: #00f0ff; }
+#say { min-height: 24px; color: #c9c3ff; max-width: 620px; text-align: center; }
+#levels { position: fixed; right: 16px; top: 14px; display: none; font-size: 16px; padding: 8px 16px; }
+#end { position: fixed; left: 0; right: 0; bottom: 6vh; display: none; gap: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser does not support the canvas tag.</canvas>
+<div id="menu">
+  <h1>Castle test</h1>
+  <div class="row" role="group" aria-label="Monsters"><button type="button" data-old="0" aria-pressed="true">New monsters</button><button type="button" data-old="1" aria-pressed="false">Old monsters</button></div>
+  <div class="row" role="group" aria-label="Guns"><button type="button" data-guns="0" aria-pressed="true">Starter gun</button><button type="button" data-guns="1" aria-pressed="false">Every gun</button></div>
+  <div class="row" role="group" aria-label="Level"><button type="button" class="go" data-level="1">Level 1</button><button type="button" class="go" data-level="2">Level 2</button><button type="button" class="go" data-level="3">Level 3</button></div>
+  <progress id="bar" max="100" value="0"></progress>
+  <div id="say" role="status"></div>
+</div>
+<div id="end"><button type="button" class="go" id="carry">&#9654; Carry on (best star: silver)</button><button type="button" id="again">Play again</button></div>
+<button type="button" id="levels">Levels</button>
+<script src="/velvet-worlds/game/index.js"></script>
+<script>
+(function () {
+  "use strict";
+  var V = "20261224b", BASE = "/velvet-worlds/game/", PCK = "/blaster/test/index.pck";
+  var GUNS = { "weapon-methane": "", "weapon-water": "", "weapon-glucose": "", "weapon-co2": "", "weapon-h2s": "", "weapon-nacl": "", "weapon-capsaicin": "", "weapon-h2so4": "", "weapon-epibatidine": "",
+    "weapon-h2o2": "foamer", "weapon-sio2": "quartz", "weapon-nepetalactone": "catnip", "weapon-caffeine": "caffeine", "weapon-melatonin": "melatonin", "weapon-chlorophyll": "chlorophyll",
+    "weapon-al2o3": "ruby", "weapon-caso4": "plaster", "weapon-polythene": "polynet", "weapon-aspirin": "aspirin", "weapon-sf6": "heavygas", "weapon-nahco3": "bicarb", "weapon-cellulose": "bow" };
+  var FRIENDS = ["Wizard", "Cat"];
+  var q = new URLSearchParams(location.search), old = q.get("old") === "1", guns = q.get("guns") === "1", busy = false;
+  var $ = function (id) { return document.getElementById(id); };
+  function show() {
+    document.querySelectorAll("[data-old]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-old") === "1") === old)); });
+    document.querySelectorAll("[data-guns]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-guns") === "1") === guns)); });
+  }
+  async function play(level) {
+    if (busy) return; busy = true;
+    $("bar").style.display = "block"; $("say").textContent = "";
+    window.vwState = { world: "1", level: level, jobs: !old, fps: true, blaster: "", weapons: guns ? Object.keys(GUNS) : [], collected: { p: 0, n: 0, e: 0 }, friends: FRIENDS, subject: "chemistry" };
+    window.vwEvent = function (text) {
+      console.log("VWEVENT " + text);
+      var m = JSON.parse(text), p = m.props || {};
+      if (m.event === "run_finished") { $("carry").style.display = p.can_carry_on ? "" : "none"; $("end").style.display = "flex"; }
+      else if (m.event === "run_continued" || m.event === "level_ready" || m.event === "run_started") $("end").style.display = "none";
+    };
+    try {
+      if (!window.Engine) throw new Error("The engine did not load.");
+      var missing = window.Engine.getMissingFeatures({ threads: false });
+      if (missing.length) throw new Error("This browser is missing something the game needs: " + missing.join("; "));
+      var sizes = {}; sizes[BASE + "index.wasm"] = 39514754; sizes[PCK + "?v=" + V] = 14972192;
+      var engine = new window.Engine({ canvas: $("canvas"), executable: BASE + "index", canvasResizePolicy: 2, focusCanvas: true, fileSizes: sizes, args: [],
+        onProgress: function (now, all) { if (all > 0) $("bar").value = Math.min(100, Math.round(100 * now / all)); } });
+      // a missing voice, friend or gun must not stop the game
+      var extra = [["ambience/castle.ogg", "ambience-castle.ogg"], ["voice/world-01.zip", "voice-world.zip"], ["voice/subject-chemistry.zip", "voice-subject.zip"], ["voice/common.zip", "voice-common.zip"]]
+        .concat(FRIENDS.map(function (f) { return ["friends/friend-" + f + ".pck", "friend-" + f + ".pck"]; }))
+        .concat(guns ? Object.keys(GUNS).filter(function (g) { return GUNS[g]; }).map(function (g) { return ["guns/gun-" + GUNS[g] + ".pck", "gun-" + GUNS[g] + ".pck"]; }) : []);
+      await Promise.all([engine.init(BASE + "index"), engine.preloadFile(PCK + "?v=" + V, "index.pck")]
+        .concat(extra.map(function (f) { return engine.preloadFile(BASE + f[0] + "?v=" + V, f[1]).catch(function (e) { console.warn("left out: " + f[0], e); }); })));
+      $("canvas").style.display = "block";
+      await engine.start({ args: ["--main-pack", "index.pck"] });
+      $("menu").style.display = "none"; $("levels").style.display = "block"; $("canvas").focus();
+    } catch (e) { console.error(e); busy = false; $("canvas").style.display = "none"; $("bar").style.display = "none"; $("say").textContent = String((e && e.message) || e); }
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.id === "carry") { if (window.vwCarryOn) window.vwCarryOn(); $("canvas").focus(); return; }
+    if (b.id === "again") { $("end").style.display = "none"; if (window.vwRestart) window.vwRestart(); $("canvas").focus(); return; }
+    if (b.id === "levels") { location.href = "/blaster/test/" + "?old=" + (old ? 1 : 0) + "&guns=" + (guns ? 1 : 0); return; }
+    if (b.hasAttribute("data-old")) { old = b.getAttribute("data-old") === "1"; show(); }
+    else if (b.hasAttribute("data-guns")) { guns = b.getAttribute("data-guns") === "1"; show(); }
+    else if (b.hasAttribute("data-level")) play(+b.getAttribute("data-level"));
+  });
+  document.addEventListener("pointerlockchange", function () { if (busy) $("levels").style.display = document.pointerLockElement ? "none" : "block"; });   // out of the way while playing
+  show();
+  if (q.get("go") === "1") play(Math.min(3, Math.max(1, +q.get("level") || 1)));
+}());
+</script>
+</body>
+</html>
