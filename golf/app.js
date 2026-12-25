@@ -8,7 +8,7 @@
   var root = document.getElementById("vg-app");
   var SITE = window.AISM_SITE || "https://aistudymethod.com";
   var ENGINE = "/velvet-worlds/game/index", ENGINE_BYTES = 39514754;   // the same engine files as Velvet Blaster
-  var PCK = "/golf/game/golf.pck", PCK_V = "20261219a", PCK_BYTES = 5955248;
+  var PCK = "/golf/game/golf.pck", PCK_V = "20261224a", PCK_BYTES = 5956304;
   var PACKS = "/velvet-worlds/packs/", PACKS_V = "20261216a";
   var LS_LOCAL = "vg-local", LS_SEL = "vg-course";
 
